@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Tlapixqui",
+  "name": "Tlapixqui: protección contra phishing y fraude bancario",
   "short_name": "Tlapixqui",
   "version": "1.1.0",
   "description": "El que guarda: detiene tarjeta, CLABE, CURP, RFC, NSS y clave de elector cuando van a un destino riesgoso.",

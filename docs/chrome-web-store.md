@@ -29,7 +29,11 @@ Las capturas se generan con la extensión real en modo Protección contra el lab
 
 ## Ficha
 
-**Nombre:** Tlapixqui
+**Nombre:** Tlapixqui: protección contra phishing y fraude bancario
+
+Sale del `name` del manifest (52 de 75 caracteres). La marca sola no dice qué hace ni aparece al buscar «phishing»
+o «fraude». El `short_name` sigue siendo «Tlapixqui» para la barra y los menús, donde no cabe uno largo. Sin
+nombres de bancos en el título: podría leerse como imitación o respaldo y es causa de rechazo.
 
 **Resumen** (va en el manifest, 106 de 132 caracteres):
 
