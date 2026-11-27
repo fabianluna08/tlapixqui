@@ -5,7 +5,7 @@
  */
 /* global self, caches */
 'use strict';
-const CACHE = 'tlapixqui-44473c58117d';
+const CACHE = 'tlapixqui-443228ed0938';
 const ASSETS = [
   "./",
   "app.css",
