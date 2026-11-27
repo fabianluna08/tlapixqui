@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1116">
+  <meta name="description" content="Revisa un enlace de SMS, WhatsApp o correo antes de abrirlo. Nada sale de tu teléfono.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Tlapixqui</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-96.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon-96.png" width="36" height="36" alt="">
+    <div>
+      <h1>Tlapixqui</h1>
+      <p class="tag">Revisa el enlace antes de abrirlo</p>
+    </div>
+  </header>
+
+  <main>
+    <form id="form" class="box" autocomplete="off">
+      <label for="input" class="label">Pega el mensaje o el enlace</label>
+      <textarea id="input" rows="4" spellcheck="false" placeholder="BBVA: Tu cuenta fue bloqueada. Verifica en https://bbva-mx-seguridad.com/login"></textarea>
+      <div class="row">
+        <button type="submit" class="btn primary">Revisar</button>
+        <button type="button" id="paste" class="btn">Pegar</button>
+        <button type="button" id="clear" class="btn ghost" aria-label="Borrar">Borrar</button>
+      </div>
+    </form>
+
+    <div id="loading" class="box muted" hidden>Cargando listas de amenazas…</div>
+    <section id="results" aria-live="polite"></section>
+
+    <details class="box how">
+      <summary>¿Cómo lo uso desde un SMS o WhatsApp?</summary>
+      <ol>
+        <li>Instala esta app: menú del navegador → <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
+        <li>En el mensaje, mantén presionado el enlace → <b>Compartir</b> → <b>Tlapixqui</b>.</li>
+        <li>Lee el veredicto <b>antes</b> de abrirlo.</li>
+      </ol>
+      <p>¿No aparece en Compartir? Copia el mensaje y usa el botón <b>Pegar</b>.</p>
+    </details>
+
+    <details class="box how">
+      <summary>Prueba con mensajes de ejemplo</summary>
+      <div id="examples" class="examples"></div>
+    </details>
+  </main>
+
+  <footer>
+    <p><b>Nada sale de tu teléfono.</b> El enlace se revisa aquí mismo, sin internet y sin abrirlo.</p>
+    <p id="data" class="muted"></p>
+    <p id="stale" class="stale" hidden></p>
+  </footer>
+
+  <!-- Motor de Tlapixqui: los mismos archivos que usa la extensión, en el mismo orden -->
+  <script src="engine/core/ns.js" defer></script>
+  <script src="engine/data/clabe-banks.js" defer></script>
+  <script src="engine/data/brands.js" defer></script>
+  <script src="engine/data/hosting.js" defer></script>
+  <script src="engine/core/normalize.js" defer></script>
+  <script src="engine/core/detectors.js" defer></script>
+  <script src="engine/core/psl.js" defer></script>
+  <script src="engine/core/idn.js" defer></script>
+  <script src="engine/core/bloom.js" defer></script>
+  <script src="engine/data/psl-data.js" defer></script>
+  <script src="engine/data/popular.js" defer></script>
+  <script src="engine/data/threats-sample.js" defer></script>
+  <script src="engine/data/threats-openphish.js" defer></script>
+  <script src="engine/data/threats-feed.js" defer></script>
+  <script src="engine/data/dga-model.js" defer></script>
+  <script src="engine/core/dga.js" defer></script>
+  <script src="engine/core/reputation.js" defer></script>
+  <script src="engine/core/policy.js" defer></script>
+  <script src="linkcheck.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
