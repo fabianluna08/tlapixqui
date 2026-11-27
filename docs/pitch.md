@@ -27,7 +27,7 @@ En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te e
 | **Quién decide y paga** | Director de finanzas o dueño, normalmente a través de su proveedor de TI (MSP) |
 | **Canal** | MSPs y despachos que atienden a muchas PyMEs: instalan por GPO o Intune en todos sus clientes |
 | **Por qué ahora** | Nueva LFPDPPP (DOF, 20 mar 2025): medidas de seguridad técnicas obligatorias y multas de 100 a 320,000 UMA |
-| **Precio (hipótesis a validar)** | Por equipo al mes, muy por debajo de una licencia empresarial de DLP; modo sombra gratis 2 semanas |
+| **Modelo** | Suscripción por equipo al mes (ver «Modelo de negocio») |
 | **Persona de ejemplo** | Coordinadora de nómina de una constructora con 200 empleados: sube CLABEs al portal del banco, RFCs al SAT, CURPs al IMSS, y recibe correos «del proveedor» con portales para «actualizar datos» |
 
 **Evidencia de que hay terreno** (citar la fuente si preguntan):
@@ -36,22 +36,53 @@ En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te e
 - Nadie más valida datos mexicanos: Microsoft Purview detecta la CURP solo por patrón, sin dígito verificador, y no trae CLABE ni RFC; Prisma Access Browser no documenta CLABE ni RFC (documentación oficial de cada uno).
 - Cuidado: en la ley, «dato sensible» es el que puede causar discriminación. CLABE y RFC son datos patrimoniales o identificativos: digan «datos personales y financieros», no «sensibles».
 
+## Modelo de negocio: suscripción
+
+| Plan | Para quién | Qué incluye | Precio |
+|---|---|---|---|
+| **Gratis** | Personas | Extensión y app del teléfono. Es la vitrina y genera confianza en la marca | 0 |
+| **Empresa** | PyMEs y despachos, por equipo al mes | Instalación por GPO o Intune, modo sombra, sitios de confianza y bloqueados de la empresa, umbrales por tipo de dato, soporte; después, consola de reportes | Hipótesis: unas decenas de pesos por equipo al mes, a validar |
+| **Socio TI** | Proveedores de TI (MSP) y despachos que atienden a muchas PyMEs | Precio por volumen para revenderlo a sus clientes, con su propia marca en los avisos | Descuento por volumen |
+
+- **Primera venta:** piloto de 2 semanas en **modo sombra**, gratis. La empresa ve cuántas CLABEs, RFCs y CURPs
+  habrían salido a sitios riesgosos sin que se bloquee nada. Con ese reporte se cierra la suscripción.
+- **Costo de operación casi cero:** no hay servidor que mantener; las listas se actualizan con cada versión.
+- **Por qué pagarían:** la nueva LFPDPPP obliga a tener medidas técnicas de seguridad y las multas van de 100 a
+  320,000 UMA. Una licencia empresarial de DLP no la paga una PyME y además no reconoce CLABE ni RFC.
+- **Qué falta validar:** el precio y quién firma. Antes del pitch, pregúntenle a 2 o 3 contadores o proveedores de
+  TI si lo pagarían y cuánto; «2 de 3 dijeron que sí» vale más que cualquier lámina.
+
 ## Demo de 2 minutos
 
-**Preparación:** extensión en **modo Demo**, `npm run lab`, `http://banco-ejemplo.localhost:8787/split.html` en
-pantalla completa, `docs/demo-respaldo.mp4` en otra pestaña por si algo falla, y el popup a la mano.
+**Por qué se ve «fácil» y cómo evitarlo:** una ventana roja al enviar un formulario parece un regex y un `alert()`.
+Lo difícil no se ve. El Red Team lo hace visible: 20 formas reales de sacar una CLABE, primero sin protección
+(todas llegan) y luego con Tlapixqui (18 detenidas, y las 2 que pasan las decimos nosotros).
+
+**Preparación**
+
+- Ventana 1 (con la extensión, en **modo Demo**): `npm run lab` y `http://banco-ejemplo.localhost:8787/split.html`.
+- Ventana 2 (**incógnito**, donde la extensión está apagada por defecto): `http://redteam.localhost:8787/redteam.html`.
+  Comprueben antes que el ícono de Tlapixqui no aparece en esa ventana.
+- Abierta en otra pestaña: `docs/img/redteam-con-extension.png` (marcador 18/20 con Tlapixqui, capturado con la
+  extensión real). Correrlo en vivo con la extensión dispara un aviso por ataque y no cabe en el tiempo.
+- `docs/demo-respaldo.mp4` por si algo falla, y el popup a la mano.
 
 | Tiempo | Acción | Qué decir |
 |---|---|---|
-| 0:00–0:15 | Señalar las dos mitades | «Esta es la persona de nómina. La misma CLABE en las dos ventanas; lo único distinto es a dónde va.» |
-| 0:15–0:35 | Clic **dentro del campo CLABE** de la izquierda | «Ni siquiera escribió. El sitio imita al banco y hay páginas que mandan cada tecla en cuanto la presionas: Tlapixqui avisa antes. CLABE 0.9 por imitación 0.9 = 0.81.» Elegir *Entiendo el riesgo, escribir*. |
-| 0:35–0:55 | Clic en *Confirmar* izquierda | «Si aun así la envía: bloqueado. Y el aviso le explica por qué, con el cálculo.» |
-| 0:55–1:10 | Clic en *Confirmar* derecha | «Misma CLABE al banco real: pasa sin molestar. Por eso nadie lo apaga.» |
-| 1:10–1:40 | Abrir el popup | «Esto es lo que ve TI: modo sombra para medir dos semanas antes de bloquear, sitios de confianza de la empresa, contador sin datos personales. Se instala por GPO o Intune.» |
-| 1:40–2:00 | Abrir `/remate.html` | «Detectar el dato es lo fácil. Lo que decide es a dónde va.» |
+| 0:00–0:10 | Señalar las dos mitades | «Esta es la persona de nómina. La misma CLABE en las dos ventanas; lo único distinto es a dónde va.» |
+| 0:10–0:30 | Clic **dentro del campo CLABE** de la izquierda | «Ni siquiera escribió. El sitio imita al banco y hay páginas que mandan cada tecla en cuanto la presionas: Tlapixqui avisa antes. CLABE 0.9 por imitación 0.9 = 0.81.» Elegir *Entiendo el riesgo, escribir*. |
+| 0:30–0:45 | Clic en *Confirmar* izquierda | «Si aun así la envía: bloqueado. Y el aviso le explica por qué, con el cálculo.» |
+| 0:45–1:05 | Ventana 2 (incógnito): *Atacar todo* | «Ahora, sin protección: 20 técnicas reales que usan los kits de phishing. Campo oculto, fetch, WebSocket, homógrafo, bot de Telegram…» El marcador queda en **0/20**: «Todas llegaron al servidor del atacante.» |
+| 1:05–1:20 | Pestaña con la captura 18/20 | «Con Tlapixqui: 18 de 20 detenidas. Las 2 que pasan, cifrado propio y una tecla por petición, las publicamos nosotros. Un regex no hace esto.» |
+| 1:20–1:45 | Abrir el popup | «Esto es lo que ve TI: modo sombra para medir dos semanas antes de bloquear, sitios de confianza de la empresa, contador sin datos personales. Se instala por GPO o Intune, y se cobra por equipo al mes.» |
+| 1:45–2:00 | Abrir `/remate.html` | «Detectar el dato es lo fácil. Lo que decide es a dónde va.» |
 
-Ensayado en Chromium (modo demo, pantalla dividida): el aviso previo sale en la mitad falsa y no en la oficial;
-*Confirmar* da un aviso en cada mitad y no llega ningún envío.
+Ensayado en Chromium: en modo demo, el aviso previo sale en la mitad falsa y no en la oficial, y *Confirmar* da
+un aviso en cada mitad sin que llegue ningún envío. El Red Team marcó 0/20 sin extensión y 18/20 con ella
+(`docs/img/redteam-sin-extension.png` y `redteam-con-extension.png`). En las pruebas automáticas son 19 de 21:
+el ataque por `location.href` saca de la página y se prueba aparte, por eso en pantalla se ven 20.
+
+Si van justos, se quita el paso del popup y se dice la línea de TI sobre la captura del Red Team.
 
 ## Seis láminas
 
@@ -60,11 +91,11 @@ Ensayado en Chromium (modo demo, pantalla dividida): el aviso previo sale en la 
 3. **Demo en vivo.**
 4. **Por qué funciona** (una fila, un número):
    - Valida con dígito verificador CLABE (con catálogo de Banxico), tarjeta, CURP, RFC, NSS y clave de elector. Nadie más valida CLABE ni RFC.
-   - Red Team: 19 de 21 técnicas de robo de datos detenidas; sin la extensión llegan 19 de 19.
+   - Red Team: 19 de 21 técnicas de robo de datos detenidas; sin la extensión llegan 19 de 19 (imagen: `docs/img/redteam-sin-extension.png` junto a `redteam-con-extension.png`).
    - 0.2% de falsos positivos fuertes en 40 mil sitios legítimos.
    - Ante un sitio que ninguna lista conoce, una CLABE o tarjeta casi nunca sale en silencio (0.1% de 1,146 dominios de phishing nuevos): como mínimo pide confirmación.
    - Ninguna petición de red: nada sale del equipo.
-5. **Para TI:** se instala por GPO o Intune, modo sombra, sitios de confianza de la empresa, sin consola en la nube. Y para los empleados, una app gratis que revisa enlaces de SMS y WhatsApp.
+5. **Para TI y el negocio:** se instala por GPO o Intune, modo sombra, sitios de confianza de la empresa, sin consola en la nube. Suscripción en tres planes (Gratis, Empresa por equipo al mes, Socio TI) y primera venta con un piloto gratis de 2 semanas en modo sombra. Para los empleados, una app gratis que revisa enlaces de SMS y WhatsApp.
 6. **Límites honestos y siguiente paso:** contra phishing internacional ya conocido, las listas de Google y los antivirus son mejores, y somos complemento, no reemplazo. Solo Chrome y Edge de escritorio. Falta una consola central de reportes. **Siguiente paso:** piloto de 2 semanas en modo sombra con un despacho contable.
 
 ## Preguntas difíciles
@@ -86,7 +117,9 @@ Ensayado en Chromium (modo demo, pantalla dividida): el aviso previo sale en la 
 | ¿Qué permisos pide? | `storage` y `activeTab`. Ninguno de red. Corre en todos los sitios para ver formularios, y nada sale del navegador. |
 | ¿De dónde salen las listas y pueden usarlas? | Phishing.Database (MIT), con su aviso. OpenPhish lo quitamos del paquete porque sus términos prohíben redistribuirlo. |
 | ¿Por qué no lo usa todo mundo, si funciona? | Porque el consumidor no paga y vive en el celular. Por eso vamos a empresas: ahí el riesgo está en Chrome de escritorio, hay quién pague y hay una ley que obliga. |
-| ¿Cuál es el modelo de negocio? | Suscripción por equipo vendida a través de proveedores de TI; modo sombra gratis como prueba. El precio es una hipótesis a validar en el piloto. |
+| ¿Cuál es el modelo de negocio? | Suscripción por equipo al mes, en tres planes: Gratis para personas, Empresa para PyMEs y Socio TI para proveedores que lo revenden. La primera venta es un piloto gratis de 2 semanas en modo sombra que muestra cuántos datos habrían salido. No hay servidor, así que el costo de operación es casi cero. El precio es una hipótesis que validamos con el piloto. |
+| ¿Esto no se hace en una tarde? | La ventana roja sí. Lo difícil es que no se la salten: 20 técnicas reales de robo de datos (fetch, WebSocket, campo oculto, homógrafo, Shadow DOM, borrar el aviso…). Sin protección llegan todas; con Tlapixqui se detienen 18 de 20, y las 2 que pasan las publicamos. Más dígitos verificadores, 392 mil dominios en 1.1 MB sin red y 25 pruebas automáticas. |
+| ¿Qué impide que alguien lo copie? | El código se puede leer, pero no usar: licencia de uso académico y no comercial. Lo que cuesta copiar es lo que no se ve: la validación de datos mexicanos, el Red Team y la calibración de falsos positivos. |
 
 ## Para cada jurado
 
