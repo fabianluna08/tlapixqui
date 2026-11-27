@@ -8,6 +8,36 @@ enlaces. No digan cifras de la app que no estén aquí.
 **La historia en una frase:** *Tlapixqui detiene tu dato antes de que llegue a un sitio falso: en la computadora,
 revisa lo que envías; en el teléfono, revisa el enlace antes de que lo abras. Sin servidor: nada sale de tu equipo.*
 
+## Por qué el dato y no solo el dominio (DNS)
+
+En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te están quitando.»*
+
+El daño no ocurre al visitar un sitio, sino cuando el dato sale hacia él. Mirar solo el dominio obliga a elegir
+entre bloquear de más o de menos; sumar el dato permite ser estricto solo cuando importa.
+
+1. **Con solo el dominio se bloquea de más o de menos.** La mayoría de los sitios son desconocidos (tiendas
+   nuevas, negocios pequeños). Bloquearlos rompe medio internet; dejarlos pasar deja pasar el phishing nuevo.
+   Con el dato, el mismo sitio desconocido (0.4) recibe trato distinto:
+
+   | Mismo sitio desconocido | Resultado |
+   |---|---|
+   | Buscar algo o dejar tu nombre | Pasa: no hay dato sensible |
+   | Contraseña (0.7 × 0.4 = 0.28) | Pasa |
+   | Tarjeta (1.0 × 0.4 = 0.40) | Avisa: la persona decide |
+   | Tarjeta hacia un sitio que imita a su banco (1.0 × 0.9) | Bloquea |
+
+2. **El mismo dominio puede ser legítimo o una trampa.** Google Forms tiene millones de formularios legítimos,
+   pero una tarjeta hacia uno es casi siempre fraude. `api.telegram.org` es popular, pero una CLABE hacia
+   `/bot…/sendMessage` es como los kits sacan los datos. DNS solo ve el nombre, no la ruta ni lo que se envía.
+3. **La red ve cada vez menos.** DNS cifrado (DoH) y ECH esconden el destino, y el contenido va cifrado. El único
+   lugar donde se ven juntos el dato y el destino es el navegador.
+4. **No todas las fugas son phishing.** Pegar CURPs en una herramienta web desconocida o mandar la CLABE de la
+   empresa al formulario equivocado: no hay sitio malicioso que bloquear, el problema es qué dato salió (DLP).
+5. **Las reglas dependen del dato.** Una tarjeta la regula PCI DSS; CURP y CLABE, la LFPDPPP. Saber qué dato es
+   permite políticas por tipo y avisos que explican qué se protegió.
+
+El DNS sigue siendo útil como complemento (protege todas las apps, no solo el navegador): es la capa de la v2.
+
 ## Demo de 2 minutos
 
 **Preparación**
@@ -68,6 +98,7 @@ tras `npm run store`, en `dist/store/` (incluye «Antes de escribir» y el menú
 
 | Pregunta | Respuesta corta |
 |---|---|
+| ¿Por qué no basta con bloquear dominios por DNS? | Porque el daño ocurre cuando el dato sale, no al visitar. Solo con el dominio hay que bloquear todos los sitios desconocidos (rompe internet) o dejarlos pasar (pasa el phishing nuevo). Con el dato, el mismo sitio desconocido deja pasar una búsqueda, avisa con una tarjeta y bloquea si además imita a un banco. Y DNS no ve la ruta (Google Forms, bots de Telegram) ni el contenido. «Un filtro DNS te dice a dónde vas; nosotros sabemos qué te están quitando.» |
 | ¿Esto no es solo regex? | El regex encuentra candidatos; Luhn y los dígitos verificadores deciden. Una CLABE al azar con banco válido pasa 1 de cada 10 veces el dígito; además exigimos que el banco exista en el catálogo de Banxico. |
 | ¿Y si el sitio envía por fetch? | Lo cubrimos, y también XHR, sendBeacon, WebSocket, `form.submit()`, imágenes, `window.open`, `location.href` y formularios en Shadow DOM. El Red Team lo demuestra con llegada real al servidor. |
 | ¿Y si manda cada tecla por separado? | Ninguna petición lleva el dato completo, así que la revisión del envío no lo ve. Por eso, si el sitio ya es peligroso, avisamos al dar clic en el campo, antes de la primera tecla. Si la persona decide escribir de todos modos, ese hueco sigue abierto: es un límite declarado. |
