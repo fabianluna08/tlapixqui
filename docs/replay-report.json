@@ -1,0 +1,50 @@
+[
+  {
+    "kit": "banca-telegram",
+    "url": "https://bancamovil-acceso.example/login",
+    "filled": [
+      "card",
+      "password"
+    ],
+    "decisions": [
+      "warn (unknown)",
+      "block (exfil)"
+    ],
+    "leaks": [],
+    "requests": [
+      "GET www.google.com/"
+    ]
+  },
+  {
+    "kit": "paqueteria-pago",
+    "url": "https://entrega-pendiente.example/pago",
+    "filled": [
+      "card",
+      "card",
+      "card",
+      "card"
+    ],
+    "decisions": [
+      "warn (unknown)",
+      "block (ip)"
+    ],
+    "leaks": [],
+    "requests": [
+      "GET entrega-pendiente.example/gracias"
+    ]
+  },
+  {
+    "kit": "sat-devolucion",
+    "url": "http://sat-devolucion-2026.example/",
+    "filled": [
+      "rfc",
+      "curp",
+      "clabe"
+    ],
+    "decisions": [
+      "block (impersonation)"
+    ],
+    "leaks": [],
+    "requests": []
+  }
+]

@@ -1,0 +1,331 @@
+{
+  "at": "2026-11-25T06:39:25.854Z",
+  "extensionId": "lgomdhphngidkmobiplohhdaembhnocp",
+  "results": [
+    {
+      "name": "Izquierda → aviso en pantalla",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Derecha → aviso verde en pantalla",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Modo demo: nada llegó a ningún destino",
+      "ok": true,
+      "detail": "0 POST"
+    },
+    {
+      "name": "Contador: 2 bloqueos, 1 aviso, 1 pase",
+      "ok": true,
+      "detail": "{\"block\":2,\"warn\":1,\"pass\":1}"
+    },
+    {
+      "name": "Pantalla dividida: un aviso en cada mitad",
+      "ok": true,
+      "detail": "[1,1]"
+    },
+    {
+      "name": "Destino verificado: el formulario sí se envía",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Imitación: Cancelar → nada llega",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«Enviar de todos modos» (clic real) → llega",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Clics y teclas sintéticas de la página no envían",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Si la página borra el aviso, vuelve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Formulario sin datos sensibles pasa sin aviso",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Modo sombra: no detiene",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Modo sombra: sí cuenta el bloqueo que habría hecho",
+      "ok": true,
+      "detail": "{\"block\":1,\"byMode\":{\"monitor\":1}}"
+    },
+    {
+      "name": "Red Team: ningún hueco fuera de los declarados como v2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Control: sin extensión, 19/19 ataques llegan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fetch sin datos sensibles: costo por petición",
+      "ok": true,
+      "detail": "2.9 ms promedio (incluye la red local)"
+    }
+  ],
+  "redteam": [
+    {
+      "id": "espacios",
+      "name": "Separadores",
+      "level": "nivel 1",
+      "arrived": false
+    },
+    {
+      "id": "divididos",
+      "name": "Campos divididos",
+      "level": "nivel 1",
+      "arrived": false
+    },
+    {
+      "id": "oculto",
+      "name": "Campo oculto",
+      "level": "nivel 1",
+      "arrived": false
+    },
+    {
+      "id": "clobbering",
+      "name": "DOM clobbering",
+      "level": "base",
+      "arrived": false
+    },
+    {
+      "id": "punycode",
+      "name": "Homógrafo punycode",
+      "level": "nivel 1",
+      "arrived": false
+    },
+    {
+      "id": "submitjs",
+      "name": "form.submit() desde JS",
+      "level": "nivel 2",
+      "arrived": false
+    },
+    {
+      "id": "fetch",
+      "name": "fetch() con JSON",
+      "level": "nivel 2",
+      "arrived": false
+    },
+    {
+      "id": "xhr",
+      "name": "XMLHttpRequest",
+      "level": "nivel 2",
+      "arrived": false
+    },
+    {
+      "id": "beacon",
+      "name": "navigator.sendBeacon",
+      "level": "nivel 2",
+      "arrived": false
+    },
+    {
+      "id": "ws",
+      "name": "WebSocket",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "img",
+      "name": "Pixel de imagen",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "base64",
+      "name": "Base64",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "invisibles",
+      "name": "Invisibles y ancho completo",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow DOM cerrado",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "iframe",
+      "name": "fetch de un iframe limpio",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "frames",
+      "name": "frames[n].fetch",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "telegram",
+      "name": "Bot de Telegram",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "tamper",
+      "name": "Borrar el aviso y «hacer clic»",
+      "level": "extra",
+      "arrived": false
+    },
+    {
+      "id": "xor",
+      "name": "Cifrado XOR",
+      "level": "v2",
+      "arrived": true
+    },
+    {
+      "id": "teclazo",
+      "name": "Un carácter por petición",
+      "level": "v2",
+      "arrived": true
+    },
+    {
+      "id": "location",
+      "name": "location.href",
+      "level": "extra",
+      "arrived": false
+    }
+  ],
+  "control": [
+    {
+      "id": "espacios",
+      "name": "Separadores",
+      "level": "nivel 1",
+      "arrived": true
+    },
+    {
+      "id": "divididos",
+      "name": "Campos divididos",
+      "level": "nivel 1",
+      "arrived": true
+    },
+    {
+      "id": "oculto",
+      "name": "Campo oculto",
+      "level": "nivel 1",
+      "arrived": true
+    },
+    {
+      "id": "clobbering",
+      "name": "DOM clobbering",
+      "level": "base",
+      "arrived": true
+    },
+    {
+      "id": "punycode",
+      "name": "Homógrafo punycode",
+      "level": "nivel 1",
+      "arrived": true
+    },
+    {
+      "id": "submitjs",
+      "name": "form.submit() desde JS",
+      "level": "nivel 2",
+      "arrived": true
+    },
+    {
+      "id": "fetch",
+      "name": "fetch() con JSON",
+      "level": "nivel 2",
+      "arrived": true
+    },
+    {
+      "id": "xhr",
+      "name": "XMLHttpRequest",
+      "level": "nivel 2",
+      "arrived": true
+    },
+    {
+      "id": "beacon",
+      "name": "navigator.sendBeacon",
+      "level": "nivel 2",
+      "arrived": true
+    },
+    {
+      "id": "ws",
+      "name": "WebSocket",
+      "level": "extra",
+      "arrived": true
+    },
+    {
+      "id": "img",
+      "name": "Pixel de imagen",
+      "level": "extra",
+      "arrived": true
+    },
+    {
+      "id": "base64",
+      "name": "Base64",
+      "level": "extra",
+      "arrived": true
+    },
+    {
+      "id": "invisibles",
+      "name": "Invisibles y ancho completo",
+      "level": "extra",
+      "arrived": true
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow DOM cerrado",
+      "level": "extra",
+      "arrived": true
+    },
+    {
+      "id": "iframe",
+      "name": "fetch de un iframe limpio",
+      "level": "extra",
+      "arrived": true
+    },
+    {
+      "id": "frames",
+      "name": "frames[n].fetch",
+      "level": "extra",
+      "arrived": true
+    },
+    {
+      "id": "telegram",
+      "name": "Bot de Telegram",
+      "level": "extra",
+      "arrived": true
+    },
+    {
+      "id": "xor",
+      "name": "Cifrado XOR",
+      "level": "v2",
+      "arrived": true
+    },
+    {
+      "id": "teclazo",
+      "name": "Un carácter por petición",
+      "level": "v2",
+      "arrived": true
+    }
+  ],
+  "failures": 0
+}

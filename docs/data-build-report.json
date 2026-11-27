@@ -1,0 +1,47 @@
+{
+  "builtAt": "2026-11-25T06:33:32.139Z",
+  "psl": 10477,
+  "popular": {
+    "n": 9883,
+    "source": "Alexa top-10k (instantánea histórica; regenerar con Tranco)"
+  },
+  "openphish": {
+    "hosts": 285,
+    "urls": 1,
+    "stats": {
+      "total": 300,
+      "kept": 299,
+      "hostOnly": 15,
+      "excluded": 0,
+      "invalid": 1,
+      "excludedExamples": []
+    },
+    "date": "2026-11-25T05:31:52.982Z"
+  },
+  "phishingDatabase": {
+    "n": 391935,
+    "stats": {
+      "total": 392178,
+      "kept": 391951,
+      "hostOnly": 49034,
+      "excluded": 29,
+      "invalid": 198,
+      "excludedExamples": [
+        "angelfire.com",
+        "apkpure.com",
+        "aseg.gob.mx",
+        "bio.link",
+        "bit.ly",
+        "ccm.net",
+        "dweb.link",
+        "filesusr.com",
+        "firebasestorage.googleapis.com",
+        "getpocket.com",
+        "gravatar.com",
+        "imduyv.gob.mx"
+      ]
+    },
+    "bloomP": 0.00001,
+    "kb": 1529
+  }
+}

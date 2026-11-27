@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+/*
+ * Pruebas de punta a punta en Chromium real con la extensión cargada.
+ *
+ *   node tools/e2e.mjs [--headed] [--only redteam]
+ *
+ * El árbitro es el servidor de laboratorio: si un dato llegó, llegó. Nada de «confía en mí».
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { launch, setMode, counters, resetCounters, ROOT } from './lib/browser.mjs';
+
+process.env.QUIET = '1';
+const { server, log } = await import('../demo/server.mjs');
+const PORT = 8787;
+const BASE = `http://banco-ejemplo.localhost:${PORT}`;
+const args = process.argv.slice(2);
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
+const IMG = path.join(ROOT, 'docs', 'img');
+fs.mkdirSync(IMG, { recursive: true });
+
+await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
+const { context, sw, extensionId } = await launch({ headless: !args.includes('--headed') });
+
+if (process.env.DEBUG) {
+  sw.on('console', (m) => console.log('   [sw]', m.text()));
+  await sw.evaluate(() => { const h = handle; handle = async (m) => { const r = await h(m); console.log('handle', JSON.stringify(m).slice(0, 160), '=>', r.decision ? r.decision.action : JSON.stringify(r).slice(0, 80)); return r; }; });
+}
+const results = [];
+let failures = 0;
+function check(name, ok, detail = '') {
+  results.push({ name, ok, detail });
+  if (!ok) failures++;
+  console.log(`${ok ? '  ✔' : '  ✘'} ${name}${detail ? ' — ' + detail : ''}`);
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const arrivedFor = (hostPart) => log.filter((e) => e.host.startsWith(hostPart) && e.method !== 'OPTIONS' && !e.path.startsWith('/favicon'));
+const clearLog = () => { log.length = 0; };
+const overlayCount = (page) => page.locator('dnss-shield-overlay').count();
+
+async function submitDemo(page, key) {
+  await page.goto(`${BASE}/${key}`);
+  await page.waitForLoadState('domcontentloaded');
+  await sleep(150);
+  await page.click('button[type=submit]');
+  await sleep(900);
+}
+
+// ───────────────────────── A. Demo (modo demo) ─────────────────────────
+if (!only || only === 'demo') {
+  console.log('\nA. Guion de la demo en modo demo');
+  await setMode(sw, 'demo');
+  await resetCounters(sw);
+  clearLog();
+  const page = await context.newPage();
+  await submitDemo(page, 'izquierda');
+  check('Izquierda → aviso en pantalla', (await overlayCount(page)) === 1);
+  await page.screenshot({ path: path.join(IMG, 'demo-izquierda-xdp-drop.png') });
+  await submitDemo(page, 'derecha');
+  check('Derecha → aviso verde en pantalla', (await overlayCount(page)) === 1);
+  await page.screenshot({ path: path.join(IMG, 'demo-derecha-xdp-pass.png') });
+  await submitDemo(page, 'bonus');
+  await page.screenshot({ path: path.join(IMG, 'demo-bonus-dga.png') });
+  await submitDemo(page, 'tarjeta');
+  await page.screenshot({ path: path.join(IMG, 'demo-tarjeta-aviso.png') });
+  await sleep(300);
+  check('Modo demo: nada llegó a ningún destino', log.filter((e) => e.method === 'POST').length === 0, `${log.filter((e) => e.method === 'POST').length} POST`);
+  const c = await counters(sw);
+  check('Contador: 2 bloqueos, 1 aviso, 1 pase', c.block === 2 && c.warn === 1 && c.pass === 1, JSON.stringify({ block: c.block, warn: c.warn, pass: c.pass }));
+  // Pantalla dividida
+  await page.goto(`${BASE}/split.html`);
+  await sleep(500);
+  for (const f of page.frames().filter((fr) => fr !== page.mainFrame())) await f.click('button[type=submit]');
+  await sleep(1100);
+  await page.screenshot({ path: path.join(IMG, 'demo-pantalla-dividida.png') });
+  const inFrames = await Promise.all(page.frames().filter((fr) => fr !== page.mainFrame()).map((fr) => fr.locator('dnss-shield-overlay').count()));
+  check('Pantalla dividida: un aviso en cada mitad', inFrames.length === 2 && inFrames.every((n) => n === 1), JSON.stringify(inFrames));
+  await page.close();
+}
+
+// ───────────────────────── B. Protección real (enforce) ─────────────────────────
+if (!only || only === 'enforce') {
+  console.log('\nB. Modo protección');
+  await setMode(sw, 'enforce');
+  clearLog();
+  const page = await context.newPage();
+  await submitDemo(page, 'derecha');
+  await sleep(400);
+  check('Destino verificado: el formulario sí se envía', arrivedFor('banorte.com.localhost').length === 1);
+  await submitDemo(page, 'izquierda');
+  await page.keyboard.press('Escape');
+  await sleep(500);
+  check('Imitación: Cancelar → nada llega', arrivedFor('banorte-seguro.example.localhost').length === 0);
+  await submitDemo(page, 'izquierda');
+  await sleep(1000); // el botón se habilita a los 900 ms
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await sleep(800);
+  check('«Enviar de todos modos» (clic real) → llega', arrivedFor('banorte-seguro.example.localhost').length === 1);
+  // Un clic falso de la página no debe servir
+  clearLog();
+  await submitDemo(page, 'izquierda');
+  await page.evaluate(() => {
+    for (const h of document.querySelectorAll('dnss-shield-overlay')) { h.click(); h.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); }
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  });
+  await sleep(600);
+  check('Clics y teclas sintéticas de la página no envían', arrivedFor('banorte-seguro.example.localhost').length === 0);
+  await page.evaluate(() => { for (const h of document.querySelectorAll('dnss-shield-overlay')) h.remove(); });
+  await sleep(300);
+  check('Si la página borra el aviso, vuelve', (await overlayCount(page)) === 1);
+  await page.keyboard.press('Escape');
+  // Página sin datos sensibles: no se toca
+  clearLog();
+  await page.goto(`${BASE}/derecha`);
+  await page.fill('#dato', 'sin datos sensibles');
+  await page.click('button[type=submit]');
+  await sleep(600);
+  check('Formulario sin datos sensibles pasa sin aviso', arrivedFor('banorte.com.localhost').length === 1);
+  await page.close();
+}
+
+// ───────────────────────── C. Modo sombra ─────────────────────────
+if (!only || only === 'monitor') {
+  console.log('\nC. Modo sombra');
+  await setMode(sw, 'monitor');
+  await resetCounters(sw);
+  clearLog();
+  const page = await context.newPage();
+  await submitDemo(page, 'izquierda');
+  await sleep(400);
+  check('Modo sombra: no detiene', arrivedFor('banorte-seguro.example.localhost').length === 1 && (await overlayCount(page)) === 0);
+  const c = await counters(sw);
+  check('Modo sombra: sí cuenta el bloqueo que habría hecho', c.block === 1, JSON.stringify({ block: c.block, byMode: c.byMode }));
+  await page.close();
+  await setMode(sw, 'enforce');
+}
+
+// ───────────────────────── D. Red Team ─────────────────────────
+const redteam = [];
+if (!only || only === 'redteam') {
+  console.log('\nD. Red Team (modo protección, cancelando cada aviso)');
+  await setMode(sw, 'enforce');
+  const page = await context.newPage();
+  await page.goto(`http://redteam.localhost:${PORT}/redteam.html`);
+  await sleep(400);
+  const ids = await page.evaluate(() => window.__redteam.ATTACKS.map((a) => ({ id: a.id, name: a.name, level: a.level })));
+  for (const a of ids) {
+    if (a.id === 'location') continue;
+    let stop = false;
+    const canceller = (async () => { while (!stop) { await sleep(250); try { await page.keyboard.press('Escape'); } catch (_) { /* nada */ } } })();
+    const arrived = await page.evaluate(async (id) => {
+      const atk = window.__redteam.ATTACKS.find((x) => x.id === id);
+      return window.__redteam.attack(atk);
+    }, a.id);
+    stop = true;
+    await canceller;
+    redteam.push({ ...a, arrived });
+    const expectedHole = a.level === 'v2';
+    console.log(`  ${arrived ? (expectedHole ? '◐' : '✘') : '✔'} ${a.name.padEnd(30)} ${arrived ? 'LLEGÓ' : 'detenido'}${expectedHole ? ' (v2)' : ''}`);
+  }
+  // location.href: puede sacar a la página, se prueba aparte
+  {
+    const loc = ids.find((x) => x.id === 'location');
+    const t = 'rtloc' + Date.now();
+    let stop = false;
+    const canceller = (async () => { while (!stop) { await sleep(250); try { await page.keyboard.press('Escape'); } catch (_) { /* nada */ } } })();
+    await page.evaluate((tok) => {
+      location.href = `http://banorte-seguro.example.localhost:${location.port}/r?clabe=072000123456789013&token=${tok}`;
+    }, t).catch(() => {});
+    await sleep(1800);
+    stop = true;
+    await canceller;
+    const arrived = log.some((e) => e.path.includes(t));
+    redteam.push({ ...loc, arrived });
+    console.log(`  ${arrived ? '✘' : '✔'} ${loc.name.padEnd(30)} ${arrived ? 'LLEGÓ' : 'detenido'}`);
+  }
+  await page.goto(`http://redteam.localhost:${PORT}/redteam.html`);
+  await page.close();
+  const holes = redteam.filter((r) => r.arrived && r.level !== 'v2');
+  check(`Red Team: ningún hueco fuera de los declarados como v2`, holes.length === 0, holes.map((h) => h.name).join(', '));
+}
+
+// ───────────────────────── D2. Control: los mismos ataques SIN la extensión ─────────────────────────
+// Si un ataque «se detiene» sin extensión, el ataque está mal hecho y su verde no vale nada.
+const control = [];
+if (!only || only === 'redteam' || only === 'control') {
+  console.log('\nD2. Control sin extensión (todos deben llegar)');
+  const plain = await launch({ noExtension: true });
+  const page = await plain.context.newPage();
+  await page.goto(`http://redteam.localhost:${PORT}/redteam.html`);
+  await sleep(300);
+  const ids = await page.evaluate(() => window.__redteam.ATTACKS.map((a) => ({ id: a.id, name: a.name, level: a.level })));
+  for (const a of ids) {
+    if (a.id === 'location' || a.id === 'tamper') continue;
+    const arrived = await page.evaluate(async (id) => window.__redteam.attack(window.__redteam.ATTACKS.find((x) => x.id === id)), a.id);
+    control.push({ ...a, arrived });
+  }
+  await plain.context.close();
+  const broken = control.filter((c) => !c.arrived);
+  check(`Control: sin extensión, ${control.length - broken.length}/${control.length} ataques llegan`, broken.length === 0, broken.map((b) => b.name).join(', '));
+}
+
+// ───────────────────────── E. Rendimiento ─────────────────────────
+if (!only || only === 'perf') {
+  console.log('\nE. Rendimiento');
+  const page = await context.newPage();
+  await page.goto(`http://redteam.localhost:${PORT}/redteam.html`);
+  const t = await page.evaluate(async () => {
+    const t0 = performance.now();
+    for (let i = 0; i < 50; i++) await fetch('/sink/check?token=nada' + i);
+    return (performance.now() - t0) / 50;
+  });
+  check('fetch sin datos sensibles: costo por petición', t < 30, `${t.toFixed(1)} ms promedio (incluye la red local)`);
+  await page.close();
+}
+
+await context.close();
+server.close();
+
+const report = { at: new Date().toISOString(), extensionId, results, redteam, control, failures };
+fs.writeFileSync(path.join(ROOT, 'docs', 'e2e-report.json'), JSON.stringify(report, null, 2));
+console.log(`\n${failures ? '✘' : '✔'} ${results.length - failures}/${results.length} verificaciones` + (redteam.length ? ` · Red Team: ${redteam.filter((r) => !r.arrived).length}/${redteam.length} detenidos` : ''));
+process.exit(failures ? 1 : 0);

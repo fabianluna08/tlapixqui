@@ -1,0 +1,21 @@
+Windows Registry Editor Version 5.00
+
+; Política para DNS Shield DLP en Google Chrome (GPO o Intune con script / ADMX ingestion).
+; Los objetos son subclaves; las listas son subclaves con valores numerados "1", "2"…
+; Los umbrales con decimales (thresholds) van mejor por archivo JSON (Linux/macOS) o como texto.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\3rdparty\extensions\lgomdhphngidkmobiplohhdaembhnocp\policy]
+"mode"="enforce"
+"allowOverride"=dword:00000000
+"counters"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\3rdparty\extensions\lgomdhphngidkmobiplohhdaembhnocp\policy\allowDomains]
+"1"="intranet.miempresa.mx"
+"2"="erp.miempresa.mx"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\3rdparty\extensions\lgomdhphngidkmobiplohhdaembhnocp\policy\blockDomains]
+"1"="dominio-bloqueado.example"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\3rdparty\extensions\lgomdhphngidkmobiplohhdaembhnocp\policy\types]
+"password"=dword:00000001
+"curp"=dword:00000001

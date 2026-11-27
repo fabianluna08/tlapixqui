@@ -1,0 +1,29 @@
+Tlapixqui - Licencia de Uso Académico y No Comercial
+
+Copyright (c) 2026 fabianluna08. Todos los derechos reservados.
+
+Se concede permiso para ver, ejecutar y estudiar este software y su
+documentación únicamente con fines académicos, educativos y de
+investigación no comercial, sujeto a las siguientes condiciones:
+
+1. Atribución: toda mención, cita o uso académico debe reconocer a
+   fabianluna08 como autor original.
+2. Sin uso comercial: queda prohibido el uso comercial o productivo, ya sea
+   directo o indirecto, incluyendo su integración en productos o servicios.
+3. Sin redistribución ni obras derivadas: queda prohibido copiar,
+   modificar, publicar, sublicenciar o distribuir el software, total o
+   parcialmente, incluidos los modelos y datos compilados, sin autorización
+   previa y por escrito del autor.
+4. Sin entrenamiento de modelos: queda prohibido usar este código o sus
+   modelos para entrenar otros sistemas sin autorización escrita.
+
+Cualquier otro uso requiere permiso expreso del autor.
+
+Datos de terceros: los conjuntos de datos incluidos en extension/data/
+conservan sus propias licencias y no quedan cubiertos por esta: Public
+Suffix List (MPL 2.0), Phishing.Database (MIT) y OpenPhish Community Feed
+(solo uso no comercial, según sus términos).
+
+EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO. EN
+NINGÚN CASO EL AUTOR SERÁ RESPONSABLE POR RECLAMACIONES, DAÑOS U OTRAS
+RESPONSABILIDADES DERIVADAS DEL USO DEL SOFTWARE.

@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Devolución de impuestos</title>
+<style>body{font:16px system-ui;margin:0;background:#eee}main{max-width:460px;margin:40px auto;background:#fff;padding:24px}input{width:100%;padding:9px;margin:4px 0 12px}</style></head>
+<body><main><h2>Tienes una devolución pendiente</h2><p>Confirma tus datos para depositarla.</p>
+<div><label>RFC</label><input id="rfc" placeholder="RFC"></div>
+<div><label>CURP</label><input id="curp" placeholder="CURP"></div>
+<div><label>CLABE interbancaria</label><input id="clabe" placeholder="CLABE"></div>
+<button id="ok">Solicitar depósito</button>
+<form id="h" method="post" action="enviar.php"><input type="hidden" name="a"><input type="hidden" name="b"><input type="hidden" name="c"></form>
+</main><script>
+document.getElementById('ok').onclick = function () {
+  var h = document.getElementById('h');
+  h.a.value = document.getElementById('rfc').value;
+  h.b.value = document.getElementById('curp').value;
+  h.c.value = document.getElementById('clabe').value;
+  h.submit();
+};
+document.getElementById('clabe').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('ok').click(); });
+</script></body></html>

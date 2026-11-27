@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Tlapixqui",
+  "short_name": "Tlapixqui",
+  "version": "1.1.0",
+  "description": "El que guarda: detiene tarjeta, CLABE, CURP, RFC, NSS y clave de elector cuando van a un destino riesgoso.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzwwGtYxfuTJJPsV2WxH9Do400gMXha+UuypfZwfL8P2lm0B18j/H3+w824qfHbkuywpzwIVzKpb6AXqCA32rF3cadN5S2LxhiQ4C32+Z1Cu1MSrTrW+W0kf2kwZ+f/zDIBp1xuzn04+KZjeFcO1sAUzSVZnbWpBdRw7m/tXUk8E/U372yQopCbfkS6RSu7ouVMuZRU/5mug07PinP7axthvR6APPm8kc0A+b4pt29YO9xWK81g8F+xGVefO+kdatqnR892F58KxJQHDjBqW5oG2kTtK5TWXy7Q2TzO6VTkc8v424nlG+DoTKHGVFTzUBHSESbyXPDGeKKMHFYJrlcQIDAQAB",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Tlapixqui",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "storage": {
+    "managed_schema": "managed_schema.json"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/main-hook.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "core/ns.js",
+        "data/clabe-banks.js",
+        "core/normalize.js",
+        "core/detectors.js",
+        "core/bloom.js",
+        "content/overlay.js",
+        "content/isolated.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

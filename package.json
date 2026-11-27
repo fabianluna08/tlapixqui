@@ -1,0 +1,26 @@
+{
+  "name": "dns-shield-dlp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Extensión MV3 que detiene datos sensibles mexicanos según el riesgo del destino. Tu dato vale según a dónde va.",
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "lab": "node demo/server.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "e2e": "node tools/e2e.mjs",
+    "eval": "node tools/eval-real.cjs ./rawdata",
+    "data": "node tools/build-data.mjs --raw ./rawdata --fetch",
+    "data:offline": "node tools/build-data.mjs --raw ./rawdata",
+    "dga": "node tools/calibrate-dga.cjs ./rawdata",
+    "video": "node tools/record-demo.mjs",
+    "cage": "node tools/jaula.mjs",
+    "replay": "node tools/replay-kit.mjs",
+    "zip": "node tools/pack.mjs",
+    "pwa": "node tools/build-pwa.mjs",
+    "pwa:serve": "node tools/build-pwa.mjs && node tools/serve-pwa.mjs",
+    "pwa:lan": "node tools/build-pwa.mjs && node tools/serve-pwa.mjs --lan"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

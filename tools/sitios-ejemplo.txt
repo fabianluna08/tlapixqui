@@ -1,0 +1,12 @@
+# Lista para la jaula (tools/jaula.mjs). Una URL por línea; # comenta.
+# Pongan páginas que TENGAN un formulario donde quepa el dato: login, pago, registro, trámite.
+# La jaula carga la página, corta la red y solo entonces escribe datos sintéticos.
+# Objetivo: medir falsos positivos (destinos legítimos) y huecos (peticiones que se nos escapen).
+#
+# Trámites con CURP / RFC (deben pasar: los .gob.mx son de gobierno)
+https://www.gob.mx/curp/
+# Comercio (la tarjeta suele ir a un procesador de pagos, no al dominio de la tienda)
+https://www.mercadolibre.com.mx/
+https://www.amazon.com.mx/
+# Agreguen aquí las páginas de pago / login que quieran revisar.
+# NO pongan sitios de phishing vivos: para eso está tools/replay-kit.mjs con kits capturados.

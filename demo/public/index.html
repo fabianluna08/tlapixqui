@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNS Shield DLP · Laboratorio</title>
+  <style>
+    :root { --bg: #0E1116; --panel: #151A21; --line: rgba(255,255,255,.08); --text: #E6EDF3; --muted: #8B949E; --red: #F2555A; --amber: #F5A524; --green: #2FBF71; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
+    .hero { display: flex; gap: 18px; align-items: center; }
+    .hero img { width: 72px; }
+    h1 { margin: 0; font-size: 30px; }
+    .tag { color: var(--muted); margin: 4px 0 0; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    h2 { margin: 36px 0 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    a.card { display: block; text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; padding: 14px 16px; }
+    a.card:hover { border-color: var(--c); }
+    a.card b { display: block; font-size: 16px; }
+    a.card span { color: var(--muted); font-size: 14px; }
+    a.card code { color: var(--text); font-size: 13px; }
+    ol { color: #C9D1D9; padding-left: 20px; }
+    li { margin: 6px 0; }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; background: rgba(255,255,255,.06); padding: 1px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="/logo.svg" alt="">
+    <div>
+      <h1>DNS Shield DLP · Laboratorio</h1>
+      <p class="tag">Tu dato vale según a dónde va. Todo aquí apunta a 127.0.0.1.</p>
+    </div>
+  </div>
+
+  <h2>Demo de 2 minutos</h2>
+  <div class="grid">
+    <a class="card" style="--c:var(--text)" href="/split.html"><b>Pantalla dividida</b><span>Las dos ventanas en una sola, para el proyector.</span></a>
+    <a class="card" style="--c:var(--red)" href="/izquierda"><b>Izquierda</b><span>CLABE → <code>banorte-seguro.example</code></span></a>
+    <a class="card" style="--c:var(--green)" href="/derecha"><b>Derecha</b><span>CLABE → <code>banorte.com</code></span></a>
+    <a class="card" style="--c:var(--red)" href="/bonus"><b>Bonus: DGA</b><span>CLABE → <code>qx7v2kz9plm4tb.example</code></span></a>
+    <a class="card" style="--c:var(--amber)" href="/tarjeta"><b>Tarjeta a dominio nuevo</b><span>Tarjeta → <code>tienda-nueva.example</code></span></a>
+    <a class="card" style="--c:var(--amber)" href="/curp"><b>CURP</b><span>CURP → <code>imss-citas.example</code></span></a>
+  </div>
+
+  <h2>Red Team</h2>
+  <div class="grid">
+    <a class="card" style="--c:var(--amber)" href="http://redteam.localhost:8787/redteam.html"><b>Intentar evadirnos</b><span>21 ataques. El veredicto es por llegada real al servidor.</span></a>
+  </div>
+
+  <h2>Antes de subir al escenario</h2>
+  <ol>
+    <li>Carga la extensión: <code>chrome://extensions</code> → Modo desarrollador → Cargar descomprimida → carpeta <code>extension/</code>.</li>
+    <li>En el popup de la extensión elige <b>Demo</b>: muestra el veredicto y nunca envía nada.</li>
+    <li>Abre la pantalla dividida, o dos ventanas lado a lado con <i>Izquierda</i> y <i>Derecha</i>.</li>
+    <li>Ten a la mano el video de respaldo (<code>npm run video</code> lo graba solo).</li>
+  </ol>
+</main>
+</body>
+</html>

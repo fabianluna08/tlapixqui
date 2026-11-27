@@ -1,0 +1,89 @@
+{
+  "type": "object",
+  "properties": {
+    "mode": {
+      "title": "Modo",
+      "description": "enforce: detiene y avisa · monitor: modo sombra, solo mide · demo: nunca envía nada",
+      "type": "string",
+      "enum": [
+        "enforce",
+        "monitor",
+        "demo"
+      ]
+    },
+    "thresholds": {
+      "title": "Umbrales de riesgo",
+      "type": "object",
+      "properties": {
+        "block": {
+          "type": "number",
+          "description": "Bloquear a partir de este riesgo (0-1). Por defecto 0.6"
+        },
+        "warn": {
+          "type": "number",
+          "description": "Avisar a partir de este riesgo (0-1). Por defecto 0.3"
+        }
+      }
+    },
+    "sensitivity": {
+      "title": "Sensibilidad por tipo de dato (0-1)",
+      "type": "object",
+      "properties": {
+        "card": { "type": "number" },
+        "clabe": { "type": "number" },
+        "curp": { "type": "number" },
+        "rfc": { "type": "number" },
+        "password": { "type": "number" },
+        "nss": { "type": "number" },
+        "ine": { "type": "number" }
+      }
+    },
+    "types": {
+      "title": "Tipos de dato vigilados",
+      "type": "object",
+      "properties": {
+        "card": { "type": "boolean" },
+        "clabe": { "type": "boolean" },
+        "curp": { "type": "boolean" },
+        "rfc": { "type": "boolean" },
+        "password": { "type": "boolean" },
+        "nss": { "type": "boolean" },
+        "ine": { "type": "boolean" }
+      }
+    },
+    "allowDomains": {
+      "title": "Dominios permitidos (riesgo 0)",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blockDomains": {
+      "title": "Dominios bloqueados (riesgo 1)",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "allowPersonalLists": {
+      "title": "Permitir listas personales (sitios de confianza / bloqueados desde el popup)",
+      "type": "boolean"
+    },
+    "allowOverride": {
+      "title": "Permitir «Enviar de todos modos» en bloqueos",
+      "type": "boolean"
+    },
+    "hookNetwork": {
+      "title": "Vigilar fetch/XHR/sendBeacon/submit()",
+      "type": "boolean"
+    },
+    "preWarn": {
+      "title": "Avisar antes de escribir en campos sensibles de sitios riesgosos",
+      "type": "boolean"
+    },
+    "counters": {
+      "title": "Contador local (solo totales)",
+      "type": "boolean"
+    },
+    "showGreen": {
+      "title": "Mostrar aviso verde en destinos verificados",
+      "type": "boolean"
+    }
+  }
+}

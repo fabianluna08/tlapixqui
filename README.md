@@ -1,10 +1,217 @@
-# Tlapixqui Â· revisa enlaces
+# Tlapixqui (antes DNS Shield DLP)
 
-App web instalable que revisa un enlace de SMS, WhatsApp o correo **antes de abrirlo**.
-Todo se revisa en el telÃ©fono, sin internet: nada sale del dispositivo.
+**Tu dato vale según a dónde va.** *Tlapixqui*, en náhuatl: «el que guarda».
 
-Ãbrela en https://fabianluna08.github.io/tlapixqui/ â†’ menÃº del navegador â†’ *Instalar app*.
-DespuÃ©s, en un SMS: mantÃ©n presionado el enlace â†’ *Compartir* â†’ *Tlapixqui*.
+## Novedades v1.1
 
-Este repositorio solo contiene la versiÃ³n publicada de la app.
-Listas de amenazas: Phishing.Database (MIT) y OpenPhish Community Feed (solo uso no comercial).
+- **Aviso antes de escribir:** al enfocar un campo de tarjeta, CLABE, contraseña, CURP, RFC, NSS o INE en un
+  sitio donde el envío sería bloqueo (≥ 0.6), avisa *antes* de la primera tecla. Cierra el hueco de los kits
+  que mandan tecla por tecla. Se apaga con la política `preWarn: false`; no aplica en modo sombra.
+- **NSS (IMSS)** — 11 dígitos + Luhn, solo con contexto («NSS», «seguro social», «IMSS») para no confundir
+  teléfonos. Sensibilidad 0.7.
+- **Clave de elector (INE)** — 6 letras + fecha real + entidad 01-32 + H/M + 3 dígitos. Sensibilidad 0.7.
+- **Mis sitios** en el popup: «Confiar» (riesgo 0) y «Bloquear» (siempre bloquea). Confiar en un sitio que ya
+  parece peligroso pide un segundo clic. El administrador las apaga con `allowPersonalLists: false`.
+- **Aviso de listas viejas:** si las listas de amenazas tienen más de 30 días, el popup lo dice.
+- Nuevo permiso `activeTab` (sin advertencia al instalar) para rellenar «Mis sitios» con la pestaña actual.
+- El ID de la extensión no cambia (`key` del manifest).
+
+## Tlapixqui en el teléfono (PWA)
+
+En el celular los navegadores no aceptan extensiones, y ahí llega el phishing: por SMS y WhatsApp. La PWA
+(`pwa/`) usa **el mismo motor de reputación** para revisar un enlace *antes* de abrirlo:
+
+- Aparece en **Compartir** de Android: mantén presionado el enlace del SMS → Compartir → Tlapixqui.
+- Veredicto: **PELIGRO** (imita marca, lista de amenazas, canal de robo), **SOSPECHOSO** (IP, DGA, hosting),
+  **PRECAUCIÓN** (desconocido, **enlace acortado**), **SITIO CONOCIDO**, **SITIO OFICIAL**.
+- Trampas de mensaje: `https://bbva.mx@sitio-falso.xyz`, acortadores (bit.ly ya no cuenta como «popular»),
+  frases de presión (bloqueo, premio, paquete retenido).
+- **Funciona sin internet** y nada sale del teléfono: service worker con todo en caché, CSP estricta, y el
+  mensaje compartido se borra de la URL y del historial.
+
+| Comando | Qué hace |
+|---|---|
+| `npm run pwa` | Arma `dist/pwa/` copiando el motor desde `extension/` (una sola fuente de verdad) |
+| `npm run pwa:serve` | La sirve en http://localhost:8790 |
+| `npm run pwa:lan` | También en la red local, para abrirla desde el teléfono |
+
+Publicada en **https://fabianluna08.github.io/tlapixqui/** (rama `gh-pages`). Para actualizarla:
+`npm run pwa` y luego `powershell -File tools/publish-pwa.ps1` (usa GitHub CLI, no necesita git).
+Para probar sin publicar, reenvío de puertos por USB (`chrome://inspect` → Port forwarding
+`8790 → localhost:8790`). Lógica en `pwa/linkcheck.js`, pruebas en `tests/linkcheck.test.cjs`.
+
+Extensión para Chrome (MV3, JS puro, sin backend) que detiene tarjeta, CLABE, CURP, RFC y contraseñas
+cuando van a un destino riesgoso y los deja pasar cuando el destino es confiable.
+
+```
+riesgo = sensibilidad del dato × riesgo del destino
+≥ 0.6 bloquear (XDP_DROP) · ≥ 0.3 avisar · < 0.3 pasar (XDP_PASS)
+```
+
+![Demo en pantalla dividida](docs/img/demo-pantalla-dividida.png)
+
+| Qué se probó | Resultado |
+|---|---|
+| Pruebas unitarias del motor | 16/16 |
+| Pruebas de punta a punta en Chromium con la extensión cargada | 16/16 |
+| Red Team: 21 técnicas de exfiltración, veredicto por llegada real al servidor | 19 detenidas; las 2 que pasan son límites declarados |
+| Control: los mismos ataques **sin** extensión | 19/19 llegan (los ataques sí funcionan) |
+| Kits de phishing reproducidos con la red interceptada | 3/3 sin fuga, aun aceptando el aviso ámbar |
+| Phishing real **sin usar listas** (30 mil dominios de Phishing.Database) | 49.5% con señal concreta; el resto pide confirmación |
+| Phishing que usa marcas mexicanas, sin listas | CLABE bloqueada en 70.1% |
+| Falsos positivos fuertes en 40 mil dominios legítimos | 0.2% |
+| Detector DGA (25 familias de malware) | 52.3% con 0.26% de falsos positivos (la entropía sola: 7.5%) |
+
+Detalle completo en [`docs/evaluacion.md`](docs/evaluacion.md).
+
+---
+
+## Arrancar en 2 minutos
+
+Requisitos: Chrome 116+ y Node 18+ (solo para el laboratorio y las pruebas; la extensión no lo necesita).
+
+1. **Cargar la extensión:** `chrome://extensions` → *Modo de desarrollador* → *Cargar descomprimida* → carpeta `extension/`.
+   El ID siempre es `lgomdhphngidkmobiplohhdaembhnocp` (el manifest trae `key`), útil para las políticas.
+2. **Levantar el laboratorio:** `npm run lab`
+3. **Elegir modo Demo** en el popup de la extensión (muestra el veredicto y nunca envía nada).
+4. Abrir **http://banco-ejemplo.localhost:8787/split.html** y dar clic en *Confirmar* de cada lado.
+
+Todo el laboratorio vive en `*.localhost`, que Chrome resuelve a 127.0.0.1. La extensión evalúa
+`banorte-seguro.example.localhost` como `banorte-seguro.example`, pero el tráfico real va a tu máquina:
+**ningún dato de prueba sale, ni siquiera al banco real**, aunque la extensión no estuviera en modo demo.
+
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `npm run lab` | Laboratorio local: demo, pantalla dividida, Red Team y el «atacante» que registra lo que le llega |
+| `npm test` | Pruebas unitarias del motor (Node, sin navegador) |
+| `npm run e2e` | Punta a punta en Chromium real: demo, protección, modo sombra, Red Team, control sin extensión, rendimiento |
+| `npm run video` | Graba el video de respaldo siguiendo el guion de 2 minutos → `docs/demo-respaldo.mp4` |
+| `npm run eval` | Evaluación contra datos reales (phishing, legítimos, DGA) → `docs/evaluacion.md` |
+| `npm run data` | Descarga y recompila PSL, OpenPhish, Phishing.Database y Tranco; baja también el dataset DGA para `npm run dga` y `npm run eval` (necesita internet) |
+| `npm run dga` | Reentrena y recalibra el detector DGA |
+| `npm run cage -- lista.txt` | **Jaula:** prueba en sitios reales sin que salga un byte de prueba |
+| `npm run replay -- carpeta` | Reproduce kits de phishing capturados con toda la red interceptada |
+| `npm run zip` | Empaqueta la extensión → `dist/` |
+
+Para `e2e`, `video`, `cage` y `replay`: `npm i` y luego `npx playwright install chromium`.
+
+## Cómo decide
+
+**Detección.** El regex solo propone candidatos; la matemática decide.
+
+| Dato | Validación | Sensibilidad | Etiqueta |
+|---|---|---:|---|
+| Tarjeta | Luhn + prefijo de marca (Visa, Mastercard, Amex) | 1.0 | PCI DSS |
+| CLABE | Dígito de control 3-7-1 + clave de banco del catálogo de Banxico (muestra «CLABE de Banorte») | 0.9 | LFPDPPP |
+| CURP | Formato + fecha real + entidad + dígito verificador | 0.7 | LFPDPPP |
+| RFC | Formato + fecha real + dígito verificador (verificado con `SAT970701NN3`) | 0.6 | LFPDPPP |
+| Contraseña | Campo `type=password`, y rastreo del valor si luego sale por `fetch` | 0.7 | LFPDPPP |
+
+Antes de detectar se deshacen los trucos baratos: separadores (`4242-4242 4242.4242`), dígitos de ancho
+completo, caracteres invisibles, URL-encoding y hasta dos capas de base64. Los campos divididos (4 cajas de
+4 dígitos, CLABE en 3+3+11+1) se juntan y los campos ocultos también se revisan.
+
+**Destino.** La señal más alta que dispare, explicada en una frase en el aviso:
+
+| Señal | Riesgo | Ejemplo |
+|---|---:|---|
+| Lista de amenazas | 1.0 | 391,935 dominios de Phishing.Database en un filtro de Bloom + OpenPhish |
+| Imita una marca | 0.9 | `banorte-seguro.example`, `bamorte.com`, `bаnorte.com` (cirílica), `banorte.com.secure-login.xyz` |
+| Canal de exfiltración | 0.9 | `api.telegram.org/bot…`, webhooks de Discord, Google Apps Script |
+| Parece DGA | 0.7 | `qx7v2kz9plm4tb.example` |
+| IP directa | 0.7 | `http://203.0.113.9/post.php` |
+| Hosting de usuarios | 0.6 | `*.github.io`, `*.netlify.app`, Google Forms, `*.duckdns.org` |
+| Sin cifrar (http) | 0.5 | Formulario que envía por http |
+| Desconocido | 0.4 | Cualquier dominio sin otras señales |
+| Popular | 0.1 | Top 10 mil |
+| Verificado | 0.0 | Dominio oficial de 33 marcas, procesadores de pago, `.gob.mx` |
+
+## Qué hay en la carpeta
+
+```
+extension/            la extensión (cárgala tal cual)
+  core/               motor compartido: corre igual en Chrome y en Node
+  data/               PSL, marcas, catálogo CLABE, feeds, popularidad, modelo DGA (generados por tools/)
+  content/            mundo aislado (detecta y decide qué mostrar), mundo MAIN (ganchos), aviso blindado
+  background.js       reputación + decisión + contador; aquí viven los datos pesados
+  popup/              modo, contador exportable, «¿qué tan riesgoso es este dominio?»
+demo/                 laboratorio local, páginas «Banco Ejemplo», Red Team, remate
+tools/                compilar datos, calibrar DGA, e2e, evaluación, jaula, replay de kits, video, zip
+tests/                pruebas unitarias
+docs/                 evaluación, reportes, capturas, políticas GPO/Intune/macOS/Linux, guía de pitch
+```
+
+## Probar contra sitios reales (sin fugar nada)
+
+La regla del plan sigue en pie: **nunca mandar datos de prueba a sitios reales**. Estas cinco formas lo
+respetan. Guía completa en [`docs/probar-en-sitios-reales.md`](docs/probar-en-sitios-reales.md).
+
+1. **La jaula** (`npm run cage`): abre el sitio real, *después* corta la red e intercepta todo, escribe
+   datos sintéticos y envía. Mide qué decide la extensión y si alguna petición con el dato llegó a la red.
+   Ya validada con control positivo: sin extensión, cada envío aparece como fuga; con extensión, cero.
+2. **Replay de kits** (`npm run replay`): carga el HTML de un kit en su URL original con la red 100%
+   interceptada. Los kits reales se bajan de urlscan.io (`tools/urlscan-kits.mjs`), que ya los visitó.
+3. **Modo sombra** (popup → *Sombra*): el equipo navega normal un par de días; la extensión decide pero no
+   detiene y cuenta solo totales. Así se miden falsos positivos con uso real.
+4. **Phishing de mañana** (`tools/eval-nuevos.cjs`): empaqueten hoy, bajen el feed en 3 días y evalúen solo
+   los dominios nuevos. Es la cifra más honesta para el jurado.
+5. **Evaluación por nombre** (`npm run eval`): cientos de miles de dominios reales sin visitar ninguno.
+
+## Permisos, dichos con honestidad
+
+- Pide `storage` (política administrada y contador). No pide `webRequest`, `tabs` ni permisos de red.
+- Sí corre un content script en todos los sitios: Chrome lo muestra como «leer y cambiar tus datos en todos los sitios».
+- El dato completo nunca sale del content script: al service worker solo viaja el tipo y `····1234`.
+- No hace ninguna petición de red. Frase para el jurado: *«Pedimos lo mínimo para ver formularios, y nada sale del navegador».*
+
+## Política administrada (nivel 3)
+
+`chrome.storage.managed` con el esquema de `extension/managed_schema.json`. Ejemplos listos en
+`docs/politica/` para Windows (GPO/Intune), macOS (perfil de configuración) y Linux. Lo que fija el
+administrador gana y aparece con candado en el popup: modo, umbrales, sensibilidad por tipo, tipos activos,
+listas de dominios permitidos y bloqueados, y si se permite «Enviar de todos modos».
+
+## Limitaciones honestas
+
+Díganlas antes de que se las pregunten.
+
+- **Cifrado por la página.** Si el kit cifra el dato (XOR, AES) antes de enviarlo, no hay forma de reconocerlo. El Red Team lo demuestra.
+- **Un carácter por petición.** Si el kit manda cada tecla por separado, ninguna petición lleva el dato completo. Bloquear el último dígito no sirve: el dígito verificador se puede calcular. Esto se resuelve por destino (v2 en red), no por contenido.
+- **Fuera de alcance del navegador:** service workers de la página, WebRTC, apps de escritorio.
+- **Una página puede robar un `fetch` limpio** de formas que aún no cubrimos (detenemos `iframe.contentWindow.fetch` y `frames[n].fetch`, pero un atacante adaptativo puede buscar otra puerta). El gancho MAIN es para kits no adaptativos; el mundo aislado sigue decidiendo.
+- **Formularios con `target="_blank"`:** al reenviar tras aprobar, el bloqueador de ventanas emergentes puede detenerlos.
+- **Avisos dentro de iframes chicos** se ven dentro del iframe.
+- **Reputación no es en tiempo real:** listas con fecha (la del popup) y popularidad de Alexa histórica (regenérenla con Tranco: `npm run data`).
+- **Un dominio nuevo y sin señales** queda en «avisar», no en bloquear. Una CLABE ahí da 0.36.
+- **Política administrada:** Chrome tarda en entregarla al arrancar; durante esos primeros segundos rige la configuración local.
+- Probado en Chromium/Chrome (MV3). No en Edge ni Firefox.
+
+## Qué agregamos respecto al plan v2
+
+- **Canal de exfiltración (0.9):** los kits reales mandan los datos a bots de Telegram y webhooks; `api.telegram.org` es popular, pero `/bot…/sendMessage` no recibe CLABEs legítimas. Salió de reproducir kits.
+- **Hosting derivado del feed real:** 60 plataformas más (DNS dinámico como `duckdns.org`, con 16 mil phishings) y `blogspot.*` por país.
+- **Higiene del feed:** 29 dominios legítimos venían en Phishing.Database (`bit.ly`, `gravatar.com`…). Se excluyen; 49 mil se guardan solo como hostname exacto.
+- **DGA con bigramas:** la entropía sola detecta 7.5% al mismo nivel de error; con bigramas, 52.3%.
+- **Typosquatting calibrado:** Damerau-Levenshtein con presupuesto por longitud y «esqueleto» anti-homógrafos (`banort3`, `rnercadolibre`).
+- **Más canales cubiertos:** `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `<img src>`, `window.open`, `location.href` (Navigation API), formularios en Shadow DOM cerrado, `iframe.contentWindow.fetch`.
+- **Aviso en la «top layer»** (`<dialog>.showModal()`): ningún z-index de la página lo tapa, y si lo borran vuelve.
+- **Anti DOM clobbering:** el destino se lee con `getAttribute`, porque un `<input name="action">` hace mentir a `form.action`.
+- **Canal privado entre mundos:** nodo desconectado pasado en `MouseEvent.relatedTarget` durante `document_start`; síncrono y la página no lo puede escuchar ni falsificar.
+- **Contraseñas** como quinto tipo (0.7): pasan en un sitio desconocido (0.28) y se bloquean en una imitación (0.63).
+- **Modo sombra** para medir con uso real, y **contador exportable** solo con totales.
+- Nota: el plan dice que el dominio DGA de la demo «recibe aviso», pero con la fórmula da CLABE 0.9 × DGA 0.7 = 0.63, que es bloqueo. Si quieren ámbar en ese paso, usen una tarjeta en un dominio desconocido (`/tarjeta`).
+
+## Datos y licencias
+
+- **Tlapixqui:** uso académico y no comercial, con atribución; sin redistribución ni obras derivadas. Ver `LICENSE`.
+- Public Suffix List (MPL 2.0) · Phishing.Database (MIT) · OpenPhish Community Feed (**solo uso no comercial**; revisen sus términos antes de cualquier uso comercial) · popularidad: Alexa top-10k histórico (regenerar con Tranco) · catálogo de bancos: participantes SPEI de Banxico.
+- El modelo DGA se calibró con el dataset de Cucchiarelli et al. (2021); el dataset no se empaqueta.
+- Las etiquetas PCI DSS y LFPDPPP son orientativas, no una opinión legal.
+- Datos de prueba: tarjeta pública de prueba `4242 4242 4242 4242`; CLABE, CURP y RFC sintéticos con dígito verificador válido.
+
+## Para el pitch
+
+Guion, respuestas a preguntas difíciles con los números reales y contenido para las seis láminas en
+[`docs/pitch.md`](docs/pitch.md).

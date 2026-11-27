@@ -1,0 +1,618 @@
+{
+  "at": "2026-11-25T06:33:32.766Z",
+  "sources": {},
+  "openphishNoLists": {
+    "n": 300,
+    "bySignal": {
+      "unknown": 36,
+      "insecure": 15,
+      "hosting": 87,
+      "dga": 159,
+      "impersonation:contains": 1,
+      "popular": 2
+    },
+    "actions": {
+      "clabe": {
+        "block": 160,
+        "warn": 138,
+        "pass": 2
+      },
+      "card": {
+        "block": 247,
+        "warn": 51,
+        "pass": 2
+      }
+    },
+    "examples": {
+      "unknown": [
+        "vh.net.pl",
+        "vh.net.pl",
+        "sso-auth.com",
+        "madethis.website"
+      ],
+      "insecure": [
+        "business-support-partner.com",
+        "business-support-partner.com",
+        "websiteseguro.com",
+        "raeward-mymidasbuy.de5.net"
+      ],
+      "hosting": [
+        "dan-san2006.github.io",
+        "ephemeral-squirrel-f84ee4.netlify.app",
+        "instagramloginpassword.blogspot.com",
+        "netflix-clonepractice.vercel.app"
+      ],
+      "dga": [
+        "ifps62-458rn4tdu-arcadawebapps2.vercel.app",
+        "c1t77f-kehr8a7q8-arcadawebapps2.vercel.app",
+        "ifps62-ag1rcrr19-arcadawebapps2.vercel.app",
+        "klonex-ploko-b8c210-wplm-hfbb.pages.dev"
+      ],
+      "impersonation:contains": [
+        "dhl-deliverylogistic7876.s3.us-east-2.amazonaws.com"
+      ],
+      "popular": [
+        "azure.com",
+        "secureserver.net"
+      ]
+    },
+    "specific": 262
+  },
+  "phishdbNoLists": {
+    "n": 30000,
+    "bySignal": {
+      "unknown": 15091,
+      "impersonation:subdomain": 143,
+      "dga": 2957,
+      "hosting": 11224,
+      "ip": 424,
+      "impersonation:contains": 89,
+      "popular": 47,
+      "idn": 7,
+      "impersonation:typo": 17,
+      "verified": 1
+    },
+    "actions": {
+      "clabe": {
+        "block": 3630,
+        "warn": 26322,
+        "pass": 48
+      },
+      "card": {
+        "block": 14854,
+        "warn": 15098,
+        "pass": 48
+      }
+    },
+    "examples": {
+      "unknown": [
+        "newpayee-unregistered.com",
+        "update-jp.co",
+        "filinlove.com",
+        "terbaru-xxx.social"
+      ],
+      "impersonation:subdomain": [
+        "b4a.app",
+        "amazongd.xyz",
+        "onlinesechsb.com",
+        "g1t.top"
+      ],
+      "dga": [
+        "ccqbkwqklftehjyi-dot-millinium.ey.r.appspot.com",
+        "pub-4e9dcc9c391f449d97cae3d5b9245010.r2.dev",
+        "pub-d4c790896a25480db5862311427a4490.r2.dev",
+        "0fde014a-4027-4b59-b707-d34d74887d64-00-58nmu8j0mgrz.worf.replit.dev"
+      ],
+      "hosting": [
+        "grup-wa-youtuber07.duckdns.org",
+        "blogspot.is",
+        "afcu29n.pages.dev",
+        "kzutpywiodpnmzul-dot-millinium.ey.r.appspot.com"
+      ],
+      "ip": [
+        "51.195.240.164",
+        "124.71.222.255",
+        "52.200.182.217",
+        "3.6.100.218"
+      ],
+      "impersonation:contains": [
+        "amazon-clone-2-8bnr4qpya-swissjake.vercel.app",
+        "hsbc-payee-authorise-security.net",
+        "dhl-package-up.azurewebsites.net",
+        "amazon-clone-gray-psi.vercel.app"
+      ],
+      "popular": [
+        "benchmarkemail.com",
+        "esy.es",
+        "e-autopay.com",
+        "googlegroups.com"
+      ],
+      "idn": [
+        "xn--ntagran-6ya.com",
+        "xn--uir33sk5suea537n.vip",
+        "001.xn--p1acf",
+        "xn--iiqu23luld4on.com"
+      ],
+      "impersonation:typo": [
+        "amazoon.pw",
+        "app-sandander-b5e295.ingress-daribow.ewp.live",
+        "anazon.pics",
+        "amazom-nvio.xyz"
+      ],
+      "verified": [
+        "mercadolibre.com.mx"
+      ]
+    },
+    "specific": 14861
+  },
+  "mexicoTargeted": {
+    "n": 4181,
+    "bySignal": {
+      "dga": 265,
+      "unknown": 1082,
+      "hosting": 156,
+      "impersonation:subdomain": 1812,
+      "impersonation:contains": 800,
+      "impersonation:typo": 54,
+      "popular": 1,
+      "verified": 11
+    },
+    "actions": {
+      "clabe": {
+        "block": 2931,
+        "warn": 1238,
+        "pass": 12
+      },
+      "card": {
+        "block": 3087,
+        "warn": 1082,
+        "pass": 12
+      }
+    },
+    "examples": {
+      "dga": [
+        "000jbjdvvdhjvbdjvndvdv.s3.us-east-2.amazonaws.com",
+        "007a5701-5600-455b-84dc-c684b82e196b.s3.ap-northeast-2.amazonaws.com",
+        "03ssrd3334phd00p4sh0s33drcorequemenxxkjw3450w1jklsha.s3-ap-southeast-1.amazonaws.com",
+        "0a9hvlvwhy.s3.af-south-1.amazonaws.com"
+      ],
+      "unknown": [
+        "01ezdhsga.s3.us-east-1.amazonaws.com",
+        "01fhsghaa.s3.us-east-1.amazonaws.com",
+        "03650873652.s3.eu-west-2.amazonaws.com",
+        "0erfjd.s3.ap-south-1.amazonaws.com"
+      ],
+      "hosting": [
+        "02ahan-mail-recover-382ukakla.s3.amazonaws.com",
+        "0365.s3.amazonaws.com",
+        "0wad3887.s3.amazonaws.com",
+        "0wd3836.s3.amazonaws.com"
+      ],
+      "impersonation:subdomain": [
+        "weebly.com",
+        "accesobnt24.com",
+        "com091-sn92.com",
+        "com24-b4n0873.com"
+      ],
+      "impersonation:contains": [
+        "1-amazon.duckdns.org",
+        "scotiaweb1-online-scotiabank.com",
+        "66a10966b6b74235c06a61f5--amazon-miko-clon.netlify.app",
+        "66f7f53c778c4dcbe3eb412b--amazon-clone-by-sum.netlify.app"
+      ],
+      "impersonation:typo": [
+        "amazonz.workers.dev",
+        "aamazon-11.com",
+        "aamazon-12.com",
+        "aamazon-66.com"
+      ],
+      "popular": [
+        "tumblr.com"
+      ],
+      "verified": [
+        "mercadolibre.com.bo",
+        "mercadolibre.com.mx",
+        "mercadolibre.com.uy",
+        "mercadolibre.com.mx"
+      ]
+    },
+    "specific": 3087,
+    "sample": [
+      "ghjhuji-bhuji-jnijj.s3.ap-south-1.amazonaws.com",
+      "amazon.ase-aq.com",
+      "amazon-caseid2232022.lnk.to",
+      "amazon.co.uk.9yuc.ru",
+      "amazonmk.shop",
+      "amazon-sale.today",
+      "amazonmail.xyz",
+      "amazon.magcb.com",
+      "amazon.aamazon-11.com",
+      "auth-prod-dwsn.auth.us-east-1.amazoncognito.com",
+      "amazon.cintonazz.com",
+      "login-live-comungracious.s3.us-east-2.amazonaws.com",
+      "amazon.jp.qiefin.com",
+      "mcompanytoday.s3.us-east-2.amazonaws.com",
+      "amazon.ntfaec.top",
+      "0wa-account-outlook-co-auth-0ffice178490-admin9457-isdma.s3.ap-northeast-2.amazonaws.com",
+      "amazon.co.jp.00209d707399848451f7c4d6648aa34f9cde7255.trade",
+      "amazon.de.branders.trial.rocks",
+      "fhueoam-i83ucun-948udjkqaow.s3.us-east-2.amazonaws.com",
+      "amazonvcz.co",
+      "amazonn-co-jp.xyz",
+      "amazon.co.jp.ipgroup.ltd",
+      "amazon0ercimciahci.xyz",
+      "santanderauth-newlogin.com",
+      "amazon.co.jp.gofastldprothinkforssr021.top"
+    ]
+  },
+  "withListsSample": {
+    "n": 5000,
+    "bySignal": {
+      "threat": 4996,
+      "unknown": 2,
+      "gov": 1,
+      "hosting": 1
+    },
+    "actions": {
+      "clabe": {
+        "block": 4996,
+        "warn": 3,
+        "pass": 1
+      },
+      "card": {
+        "block": 4997,
+        "warn": 2,
+        "pass": 1
+      }
+    },
+    "examples": {
+      "threat": [
+        "online-secure075a.serveirc.com",
+        "apps-ndax-help.webflow.io",
+        "aparecidadegoianiascc-edde03.ingress-earth.ewp.live",
+        "power-time.com.cn"
+      ],
+      "unknown": [
+        "ec2-54-145-171-24.compute-1.amazonaws.com",
+        "ec2-54-173-69-126.compute-1.amazonaws.com"
+      ],
+      "gov": [
+        "ruiznay.gob.mx"
+      ],
+      "hosting": [
+        "google.com"
+      ]
+    },
+    "specific": 4997
+  },
+  "legitNoLists": {
+    "n": 40000,
+    "bySignal": {
+      "unknown": 37794,
+      "popular": 954,
+      "hosting": 1046,
+      "idn": 96,
+      "dga": 88,
+      "gov": 10,
+      "verified": 1,
+      "impersonation:typo": 3,
+      "impersonation:contains": 8
+    },
+    "actions": {
+      "clabe": {
+        "block": 99,
+        "warn": 38936,
+        "pass": 965
+      },
+      "card": {
+        "block": 1145,
+        "warn": 37890,
+        "pass": 965
+      }
+    },
+    "examples": {
+      "unknown": [
+        "5maseldescuento.es",
+        "poradaprawna.pl",
+        "carrefourkuwait.com",
+        "whitehousemuseum.org"
+      ],
+      "popular": [
+        "tumblr.com",
+        "wapka.mobi",
+        "tumblr.com",
+        "tumblr.com"
+      ],
+      "hosting": [
+        "berry-blossoms.myshopify.com",
+        "blogspot.tw",
+        "blogspot.it",
+        "blogspot.it"
+      ],
+      "idn": [
+        "xn--80aa3apibga0d.xn--90ais",
+        "xn--80aiocnlq.xn--p1ai",
+        "xn--80aidokfob8e.xn--p1ai",
+        "xn--2-99tt94iqlf4k2a84skhjdvbh49c.com"
+      ],
+      "dga": [
+        "dc40b24004fa11f35b7.com",
+        "wkggjmkrkvot.com",
+        "7017042b83a65ea.com",
+        "4download-mp3.com"
+      ],
+      "gov": [
+        "prepasonora.gob.mx",
+        "congresochihuahua2.gob.mx",
+        "ooapas.gob.mx",
+        "conanp.gob.mx"
+      ],
+      "verified": [
+        "mercadolibre.co.cr"
+      ],
+      "impersonation:typo": [
+        "amazo.com",
+        "eta-beta.de",
+        "lancome-usa.com"
+      ],
+      "impersonation:contains": [
+        "sat-integral.org.ua",
+        "sat-flachantennen.de",
+        "sat-support.tv",
+        "santandertrade.com"
+      ]
+    },
+    "specific": 1241
+  },
+  "popularNoLists": {
+    "n": 9883,
+    "bySignal": {
+      "popular": 9821,
+      "verified": 30,
+      "processor": 8,
+      "hosting": 19,
+      "idn": 1,
+      "gov": 4
+    },
+    "actions": {
+      "clabe": {
+        "block": 0,
+        "warn": 20,
+        "pass": 9863
+      },
+      "card": {
+        "block": 19,
+        "warn": 1,
+        "pass": 9863
+      }
+    },
+    "examples": {
+      "popular": [
+        "google.com",
+        "youtube.com",
+        "facebook.com",
+        "baidu.com"
+      ],
+      "verified": [
+        "amazon.com",
+        "fedex.com",
+        "mercadolivre.com.br",
+        "mercadolibre.com.ar"
+      ],
+      "processor": [
+        "paypal.com",
+        "shopify.com",
+        "squareup.com",
+        "stripe.com"
+      ],
+      "hosting": [
+        "blogspot.in",
+        "blogspot.com.br",
+        "blogspot.jp",
+        "blogspot.com.eg"
+      ],
+      "idn": [
+        "xn--igbhe7b5a3d5a.com"
+      ],
+      "gov": [
+        "sep.gob.mx",
+        "www.gob.mx",
+        "df.gob.mx",
+        "curp.gob.mx"
+      ]
+    },
+    "specific": 20
+  },
+  "legitWithLists": {
+    "n": 40000,
+    "bySignal": {
+      "unknown": 37780,
+      "popular": 954,
+      "hosting": 1046,
+      "idn": 96,
+      "dga": 88,
+      "gov": 10,
+      "threat": 14,
+      "verified": 1,
+      "impersonation:typo": 3,
+      "impersonation:contains": 8
+    },
+    "actions": {
+      "clabe": {
+        "block": 113,
+        "warn": 38922,
+        "pass": 965
+      },
+      "card": {
+        "block": 1159,
+        "warn": 37876,
+        "pass": 965
+      }
+    },
+    "examples": {
+      "unknown": [
+        "5maseldescuento.es",
+        "poradaprawna.pl",
+        "carrefourkuwait.com",
+        "whitehousemuseum.org"
+      ],
+      "popular": [
+        "tumblr.com",
+        "wapka.mobi",
+        "tumblr.com",
+        "tumblr.com"
+      ],
+      "hosting": [
+        "berry-blossoms.myshopify.com",
+        "blogspot.tw",
+        "blogspot.it",
+        "blogspot.it"
+      ],
+      "idn": [
+        "xn--80aa3apibga0d.xn--90ais",
+        "xn--80aiocnlq.xn--p1ai",
+        "xn--80aidokfob8e.xn--p1ai",
+        "xn--2-99tt94iqlf4k2a84skhjdvbh49c.com"
+      ],
+      "dga": [
+        "dc40b24004fa11f35b7.com",
+        "wkggjmkrkvot.com",
+        "7017042b83a65ea.com",
+        "4download-mp3.com"
+      ],
+      "gov": [
+        "prepasonora.gob.mx",
+        "congresochihuahua2.gob.mx",
+        "ooapas.gob.mx",
+        "conanp.gob.mx"
+      ],
+      "threat": [
+        "rcssa.org",
+        "sadmatanza.com",
+        "amclicks.com",
+        "ex10.biz"
+      ],
+      "verified": [
+        "mercadolibre.co.cr"
+      ],
+      "impersonation:typo": [
+        "amazo.com",
+        "eta-beta.de",
+        "lancome-usa.com"
+      ],
+      "impersonation:contains": [
+        "sat-integral.org.ua",
+        "sat-flachantennen.de",
+        "sat-support.tv",
+        "santandertrade.com"
+      ]
+    },
+    "specific": 1255
+  },
+  "fp": {
+    "legitNoLists": {
+      "strong": 99,
+      "rate": 0.2475
+    },
+    "legitWithLists": {
+      "strong": 113,
+      "rate": 0.2825
+    },
+    "popular": {
+      "strong": 0,
+      "rate": 0
+    }
+  },
+  "dga": {
+    "dataset": "Cucchiarelli et al. 2021 (25 familias DGA de netlab 360 + Alexa)",
+    "trainLegit": 236111,
+    "holdoutLegit": 101191,
+    "targetFpr": 0.005,
+    "fprLongLabels": 0.0049,
+    "fprAllLegit": 0.0026,
+    "tprOverall": 0.5231,
+    "families": {
+      "rovnix": 0.999,
+      "corebot": 0.998,
+      "qadars": 0.986,
+      "murofet": 0.975,
+      "ranbyus": 0.928,
+      "emotet": 0.928,
+      "tinba": 0.913,
+      "cryptolocker": 0.901,
+      "fobber": 0.869,
+      "ramdo": 0.821,
+      "dircrypt": 0.794,
+      "ramnit": 0.754,
+      "necurs": 0.732,
+      "padcrypt": 0.672,
+      "pykspa": 0.39,
+      "kraken": 0.194,
+      "symmi": 0.176,
+      "vawtrak": 0.03,
+      "simda": 0.012,
+      "nymaim": 0.003,
+      "conficker": 0.002,
+      "gozi": 0,
+      "matsnu": 0,
+      "pushdo": 0,
+      "suppobox": 0
+    },
+    "entropyOnlyThreshold": 3.79,
+    "entropyOnlyTpr": 0.0749
+  },
+  "dataBuild": {
+    "builtAt": "2026-11-25T06:33:32.139Z",
+    "psl": 10477,
+    "popular": {
+      "n": 9883,
+      "source": "Alexa top-10k (instantánea histórica; regenerar con Tranco)"
+    },
+    "openphish": {
+      "hosts": 285,
+      "urls": 1,
+      "stats": {
+        "total": 300,
+        "kept": 299,
+        "hostOnly": 15,
+        "excluded": 0,
+        "invalid": 1,
+        "excludedExamples": []
+      },
+      "date": "2026-11-25T05:31:52.982Z"
+    },
+    "phishingDatabase": {
+      "n": 391935,
+      "stats": {
+        "total": 392178,
+        "kept": 391951,
+        "hostOnly": 49034,
+        "excluded": 29,
+        "invalid": 198,
+        "excludedExamples": [
+          "angelfire.com",
+          "apkpure.com",
+          "aseg.gob.mx",
+          "bio.link",
+          "bit.ly",
+          "ccm.net",
+          "dweb.link",
+          "filesusr.com",
+          "firebasestorage.googleapis.com",
+          "getpocket.com",
+          "gravatar.com",
+          "imduyv.gob.mx"
+        ]
+      },
+      "bloomP": 0.00001,
+      "kb": 1529
+    }
+  },
+  "bloom": {
+    "n": 391935,
+    "kb": 1146,
+    "k": 17,
+    "measuredFp": 0.000005,
+    "targetFp": 0.00001
+  }
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "kit": "banca-telegram",
+    "url": "https://bancamovil-acceso.example/login",
+    "filled": [
+      "card",
+      "password"
+    ],
+    "decisions": [],
+    "leaks": [
+      {
+        "kinds": [
+          "card",
+          "password"
+        ],
+        "type": "fetch",
+        "to": "api.telegram.org/bot7000000001:AAH-kit-ejemplo/sendMessage"
+      }
+    ],
+    "requests": [
+      "POST api.telegram.org/bot7000000001:AAH-kit-ejemplo/sendMessage",
+      "GET www.google.com/"
+    ]
+  },
+  {
+    "kit": "paqueteria-pago",
+    "url": "https://entrega-pendiente.example/pago",
+    "filled": [
+      "card",
+      "card",
+      "card",
+      "card"
+    ],
+    "decisions": [],
+    "leaks": [
+      {
+        "kinds": [
+          "card"
+        ],
+        "type": "xhr",
+        "to": "203.0.113.10/gate.php"
+      }
+    ],
+    "requests": [
+      "POST 203.0.113.10/gate.php",
+      "GET entrega-pendiente.example/gracias"
+    ]
+  },
+  {
+    "kit": "sat-devolucion",
+    "url": "http://sat-devolucion-2026.example/",
+    "filled": [
+      "rfc",
+      "curp",
+      "clabe"
+    ],
+    "decisions": [],
+    "leaks": [
+      {
+        "kinds": [
+          "clabe",
+          "curp",
+          "rfc"
+        ],
+        "type": "document",
+        "to": "sat-devolucion-2026.example/enviar.php"
+      }
+    ],
+    "requests": [
+      "POST sat-devolucion-2026.example/enviar.php"
+    ]
+  }
+]

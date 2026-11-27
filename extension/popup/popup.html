@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <title>Tlapixqui</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" width="32" height="32" alt="">
+    <div class="title">
+      <strong>Tlapixqui</strong>
+      <span class="tagline">El que guarda · tu dato vale según a dónde va.</span>
+    </div>
+    <span id="status" class="pill">…</span>
+  </header>
+
+  <div id="stale" class="stale" hidden></div>
+
+  <section>
+    <div class="label-row"><span class="label">Modo</span><span id="lock" class="lock" hidden>🔒 Lo fija tu organización</span></div>
+    <div class="seg" role="radiogroup" aria-label="Modo">
+      <button data-mode="enforce" role="radio">Proteger</button>
+      <button data-mode="monitor" role="radio">Sombra</button>
+      <button data-mode="demo" role="radio">Demo</button>
+    </div>
+    <p id="mode-help" class="help"></p>
+  </section>
+
+  <section>
+    <div class="label-row"><span class="label">Mis sitios</span><span id="lists-lock" class="lock" hidden>🔒 Desactivado por tu organización</span></div>
+    <form id="mysite" class="row">
+      <input id="mysite-domain" type="text" placeholder="mibanco.com" autocomplete="off" spellcheck="false" aria-label="Dominio">
+      <button type="button" id="add-allow" class="btn ok">Confiar</button>
+      <button type="button" id="add-block" class="btn bad">Bloquear</button>
+    </form>
+    <p id="mysite-msg" class="help" hidden></p>
+    <ul id="mylists" class="mylists"></ul>
+  </section>
+
+  <section>
+    <div class="label-row"><span class="label">Contador local</span><span id="since" class="muted"></span></div>
+    <div class="grid">
+      <div class="stat"><b id="c-checked">0</b><span>revisados</span></div>
+      <div class="stat pass"><b id="c-pass">0</b><span>pasaron</span></div>
+      <div class="stat warn"><b id="c-warn">0</b><span>avisos</span></div>
+      <div class="stat block"><b id="c-block">0</b><span>bloqueos</span></div>
+      <div class="stat"><b id="c-override">0</b><span>enviados igual</span></div>
+      <div class="stat"><b id="c-cancel">0</b><span>cancelados</span></div>
+    </div>
+    <p class="help">Avisos antes de escribir: <b id="c-prewarn">0</b></p>
+    <div id="types" class="types"></div>
+    <div class="row">
+      <button id="export" class="btn">Exportar JSON</button>
+      <button id="reset" class="btn ghost">Reiniciar</button>
+    </div>
+    <p class="help">Solo totales: ni datos, ni dominios, ni historial.</p>
+  </section>
+
+  <section>
+    <span class="label">¿Qué tan riesgoso es este destino?</span>
+    <form id="probe" class="row">
+      <input id="probe-url" type="text" placeholder="banorte-seguro.example" autocomplete="off" spellcheck="false">
+      <button class="btn">Evaluar</button>
+    </form>
+    <div id="probe-out" class="probe" hidden></div>
+  </section>
+
+  <section class="data">
+    <span class="label">Datos empaquetados</span>
+    <ul id="data"></ul>
+  </section>
+
+  <footer>Nada sale del navegador · <span id="version"></span></footer>
+  <script src="popup.js"></script>
+</body>
+</html>

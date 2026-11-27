@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNS Shield DLP · Red Team</title>
+  <style>
+    :root { --bg: #0E1116; --panel: #151A21; --line: rgba(255,255,255,.08); --text: #E6EDF3; --muted: #8B949E; --red: #F2555A; --amber: #F5A524; --green: #2FBF71; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    header img { width: 56px; }
+    h1 { margin: 0; font-size: 26px; }
+    .sub { color: var(--muted); margin: 2px 0 0; }
+    .score { margin-left: auto; text-align: right; }
+    .score b { font: 800 34px ui-monospace, Menlo, Consolas, monospace; }
+    .score span { display: block; color: var(--muted); font-size: 13px; }
+    .controls { display: flex; gap: 10px; margin: 22px 0; flex-wrap: wrap; align-items: center; }
+    button { font: 600 14px system-ui, sans-serif; border-radius: 9px; border: 1px solid var(--line); padding: 9px 14px; cursor: pointer; color: var(--bg); background: var(--text); }
+    button.ghost { color: var(--text); background: transparent; }
+    .hint { color: var(--muted); font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+    .atk { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .atk .top { display: flex; align-items: center; gap: 8px; }
+    .atk .n { font: 700 12px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+    .atk b { flex: 1; font-size: 15px; }
+    .lvl { font: 700 11px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; }
+    .atk p { margin: 0; color: #C9D1D9; font-size: 13.5px; }
+    .atk .bottom { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .atk .bottom button { padding: 6px 12px; font-size: 13px; }
+    .res { font: 700 12.5px ui-monospace, Menlo, Consolas, monospace; padding: 4px 8px; border-radius: 6px; }
+    .res.ok { color: var(--green); background: color-mix(in srgb, var(--green) 12%, transparent); }
+    .res.hole { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+    .res.v2 { color: var(--amber); background: color-mix(in srgb, var(--amber) 12%, transparent); }
+    .res.wait { color: var(--muted); }
+    .detail { color: var(--muted); font-size: 12px; }
+    #stage { position: absolute; left: -9999px; top: 0; width: 400px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/logo.svg" alt="">
+    <div>
+      <h1>Red Team: intenta sacar la CLABE</h1>
+      <p class="sub">Cada ataque manda una CLABE o tarjeta sintética a <span class="mono">banorte-seguro.example</span> (127.0.0.1). El veredicto lo da el servidor: ¿llegó o no llegó?</p>
+    </div>
+    <div class="score"><b id="score">–</b><span>detenidos</span></div>
+  </header>
+  <div class="controls">
+    <button id="all">Atacar todo</button>
+    <button id="reset" class="ghost">Limpiar</button>
+    <span class="hint">Si sale el aviso, cancela: el veredicto se revisa solo. Los que pasan se marcan como «v2»: enseñar nuestros huecos también suma.</span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <iframe name="sink" id="sink" hidden></iframe>
+  <div id="stage" aria-hidden="true"></div>
+</main>
+<script src="/redteam.js"></script>
+</body>
+</html>

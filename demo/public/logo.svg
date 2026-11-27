@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="DNS Shield DLP">
+  <path d="M64 7 111 23v37c0 32-20 52-47 61C37 112 17 92 17 60V23z" fill="#0E1116" stroke="#E6EDF3" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M77 40h15v47H77" fill="none" stroke="#2FBF71" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="35" y="52" width="26" height="24" rx="5" fill="#F2555A"/>
+  <path d="M65 64h4" stroke="#F2555A" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+</svg>

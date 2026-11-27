@@ -1,0 +1,216 @@
+/*
+ * Service worker: reputación + decisión + contador. Aquí viven los datos pesados (PSL, 392 mil
+ * dominios en un filtro de Bloom, popularidad, modelo DGA) para no cargarlos en cada frame.
+ *
+ * Recibe del content script solo tipo de dato + versión enmascarada (····1234), nunca el valor.
+ * No usa red: nada sale del navegador.
+ */
+/* global importScripts, chrome */
+importScripts(
+  'core/ns.js',
+  'data/clabe-banks.js', 'data/brands.js', 'data/hosting.js', 'data/psl-data.js', 'data/popular.js',
+  'data/threats-sample.js', 'data/threats-openphish.js', 'data/threats-feed.js', 'data/dga-model.js',
+  'core/normalize.js', 'core/detectors.js', 'core/psl.js', 'core/idn.js', 'core/bloom.js', 'core/dga.js',
+  'core/reputation.js', 'core/policy.js', 'core/decision.js'
+);
+
+const NS = self.DNSShield;
+
+// ───────────── política ─────────────
+// chrome.storage.managed puede tardar segundos la primera vez (sin políticas en Linux tarda ~5 s).
+// Nunca bloqueamos una decisión esperándolo: se precarga al arrancar y mientras tanto rige lo local.
+let policyCache = null;
+let managedCache = null;
+let managedPromise = null;
+let localCache = null;
+let localPromise = null;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+function loadManaged() {
+  if (!managedPromise) {
+    managedPromise = chrome.storage.managed.get(null)
+      .then((m) => { managedCache = m || {}; policyCache = null; })
+      .catch(() => { managedCache = {}; });
+  }
+  return managedPromise;
+}
+function loadLocal() {
+  if (!localPromise) {
+    localPromise = chrome.storage.local.get('settings')
+      .then((r) => { if (localCache === null) localCache = r.settings || {}; policyCache = null; })
+      .catch(() => { if (localCache === null) localCache = {}; });
+  }
+  return localPromise;
+}
+let waitedForStorage = false;
+async function getPolicy() {
+  if (policyCache) return policyCache;
+  if (!waitedForStorage && (localCache === null || managedCache === null)) {
+    await Promise.race([Promise.all([loadLocal(), loadManaged()]), sleep(120)]);
+    waitedForStorage = true;
+  }
+  const merged = NS.policy.merge(localCache || {}, managedCache || {});
+  if (localCache !== null && managedCache !== null) policyCache = merged;
+  return merged;
+}
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'managed') { managedCache = null; managedPromise = null; loadManaged(); }
+  if (area === 'local' && changes.settings) localCache = changes.settings.newValue || {};
+  if (area === 'managed' || (area === 'local' && changes.settings)) policyCache = null;
+});
+// Calentar al arrancar: política administrada e índices de reputación (filtro de Bloom, PSL…)
+loadManaged();
+loadLocal();
+setTimeout(() => { try { NS.reputation.evaluate('https://calentamiento.example/'); } catch (_) { /* nada */ } }, 0);
+
+// ───────────── contador local (solo totales) ─────────────
+const EMPTY = () => ({
+  since: new Date().toISOString(), checked: 0, pass: 0, warn: 0, block: 0, none: 0, prewarn: 0,
+  override: 0, cancel: 0, demoSend: 0, byType: {}, bySignal: {}, byChannel: {}, byMode: {},
+});
+let counters = null;
+let flushTimer = null;
+async function loadCounters() {
+  if (counters) return counters;
+  try { counters = (await chrome.storage.local.get('counters')).counters || EMPTY(); } catch (_) { counters = EMPTY(); }
+  return counters;
+}
+function bump(obj, key) { obj[key] = (obj[key] || 0) + 1; }
+function scheduleFlush() {
+  if (flushTimer) return;
+  flushTimer = setTimeout(() => { flushTimer = null; chrome.storage.local.set({ counters }).catch(() => {}); }, 400);
+}
+async function count(fn) {
+  const policy = await getPolicy();
+  if (!policy.counters) return;
+  await loadCounters();
+  fn(counters);
+  scheduleFlush();
+}
+
+// ───────────── utilidades ─────────────
+function displayOf(u) {
+  try {
+    let h = new URL(u).hostname.toLowerCase();
+    if (/\.localhost$/.test(h) && h.split('.').length >= 3) h = h.slice(0, -'.localhost'.length);
+    return NS.psl.registrable(h) || h;
+  } catch (_) { return ''; }
+}
+
+function sanitizeFindings(list) {
+  if (!Array.isArray(list)) return [];
+  const T = NS.detectors.LABELS;
+  return list.slice(0, 20).filter((f) => f && T[f.type]).map((f) => ({
+    type: f.type, label: T[f.type], masked: String(f.masked || '').slice(0, 12), detail: String(f.detail || '').slice(0, 60),
+    bank: f.bank ? String(f.bank).slice(0, 40) : null,
+    via: Array.isArray(f.via) ? f.via.map(String).slice(0, 6) : [],
+    fields: Array.isArray(f.fields) ? f.fields.map((x) => String(x).slice(0, 60)).slice(0, 4) : [],
+  }));
+}
+
+// ───────────── mensajes ─────────────
+async function handle(msg) {
+  switch (msg && msg.type) {
+    case 'decide': {
+      const policy = await getPolicy();
+      const findings = sanitizeFindings(msg.findings);
+      const rep = NS.reputation.evaluate(String(msg.dest || ''), { pageUrl: msg.page, policy });
+      const decision = NS.decision.decide(findings, rep, policy);
+      count((c) => {
+        c.checked++;
+        bump(c, decision.action);
+        bump(c.byMode, policy.mode);
+        bump(c.byChannel, String(msg.channel || 'form'));
+        bump(c.bySignal, rep.signal.id);
+        for (const f of findings) bump(c.byType, f.type);
+      });
+      return {
+        mode: policy.mode,
+        decision,
+        page: { display: displayOf(msg.page) },
+        rep: {
+          url: rep.url, host: rep.host, registrable: rep.registrable, display: rep.unicode && rep.unicode !== rep.registrable ? `${rep.display} (${rep.unicode})` : rep.display,
+          lab: rep.lab, verified: rep.verified,
+          signal: { id: rep.signal.id, chip: rep.signal.chip, reason: rep.signal.reason, short: rep.signal.short, kind: rep.signal.kind || null },
+          signals: rep.signals.map((s) => ({ id: s.id, risk: s.risk, chip: s.chip })),
+        },
+      };
+    }
+    case 'config': {
+      const policy = await getPolicy();
+      return { hookNetwork: policy.hookNetwork, types: policy.types, mode: policy.mode, preWarn: policy.preWarn };
+    }
+    case 'preflight': {
+      // El content script pregunta al enfocar un campo sensible, antes de que haya dato.
+      const policy = await getPolicy();
+      const type = String(msg.fieldType || '');
+      if (!NS.detectors.LABELS[type]) return { warn: false };
+      const repDest = NS.reputation.evaluate(String(msg.dest || ''), { pageUrl: msg.page, policy });
+      const repPage = NS.reputation.evaluate(String(msg.page || ''), { policy });
+      const rep = repPage.risk > repDest.risk ? repPage : repDest;
+      const pf = NS.decision.preflight(type, rep, policy);
+      if (pf.warn) count((c) => { c.prewarn = (c.prewarn || 0) + 1; bump(c.bySignal, rep.signal.id); });
+      return {
+        mode: policy.mode, ...pf, canOverride: policy.allowOverride !== false,
+        rep: {
+          url: rep.url, display: rep.unicode && rep.unicode !== rep.registrable ? `${rep.display} (${rep.unicode})` : rep.display,
+          lab: rep.lab, signal: { id: rep.signal.id, chip: rep.signal.chip, reason: rep.signal.reason },
+        },
+        compliance: NS.detectors.COMPLIANCE[type] ? `Dato protegido por ${NS.detectors.COMPLIANCE[type]}` : '',
+      };
+    }
+    case 'outcome': {
+      await count((c) => {
+        if (msg.outcome === 'override') c.override++;
+        else if (msg.outcome === 'cancel') c.cancel++;
+        else if (msg.outcome === 'demo-send') c.demoSend++;
+        else if (msg.outcome === 'prewarn-continue') c.prewarnContinue = (c.prewarnContinue || 0) + 1;
+        else if (msg.outcome === 'prewarn-cancel') c.prewarnCancel = (c.prewarnCancel || 0) + 1;
+      });
+      return { ok: true };
+    }
+    case 'status': {
+      const policy = await getPolicy();
+      const D = NS.data;
+      return {
+        version: chrome.runtime.getManifest().version,
+        policy,
+        counters: await loadCounters(),
+        data: {
+          openphish: D.threatsOpenPhish ? { n: D.threatsOpenPhish.hosts.length + D.threatsOpenPhish.urls.length, date: D.threatsOpenPhish.date, label: NS.reputation.fmtDate(D.threatsOpenPhish.date) } : null,
+          feed: D.threatFeed ? { n: D.threatFeed.n, date: D.threatFeed.date, label: NS.reputation.fmtDate(D.threatFeed.date), source: D.threatFeed.source } : null,
+          popular: D.popular ? { n: D.popular.list.split(',').length, source: D.popular.source } : null,
+          brands: D.brands.length,
+          dga: D.dgaModel ? D.dgaModel.calibration : null,
+        },
+      };
+    }
+    case 'settings': {
+      await loadLocal();
+      const next = Object.assign({}, localCache || {}, NS.policy.sanitize(msg.settings || {}));
+      localCache = next;
+      policyCache = null;
+      await chrome.storage.local.set({ settings: next });
+      return { ok: true, policy: await getPolicy() };
+    }
+    case 'reset-counters': {
+      counters = EMPTY();
+      await chrome.storage.local.set({ counters });
+      return { ok: true };
+    }
+    case 'evaluate': {
+      // Para el popup («¿qué tan riesgoso es este dominio?») y las pruebas.
+      const policy = await getPolicy();
+      const rep = NS.reputation.evaluate(String(msg.url || ''), { policy });
+      return { risk: rep.risk, signal: rep.signal, signals: rep.signals, display: rep.display };
+    }
+    default:
+      return { error: 'mensaje desconocido' };
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  // Solo aceptamos mensajes de nuestra propia extensión (content scripts y popup).
+  if (sender.id !== chrome.runtime.id) return false;
+  handle(msg).then(sendResponse, (e) => sendResponse({ error: String(e && e.message || e) }));
+  return true;
+});

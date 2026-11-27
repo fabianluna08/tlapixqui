@@ -5,36 +5,8 @@
  */
 /* global self, caches */
 'use strict';
-const CACHE = 'tlapixqui-cf0246fc71ce';
-const ASSETS = [
-  "./",
-  "app.css",
-  "app.js",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
-  "icons/icon-96.png",
-  "index.html",
-  "linkcheck.js",
-  "manifest.webmanifest",
-  "engine/core/ns.js",
-  "engine/data/clabe-banks.js",
-  "engine/data/brands.js",
-  "engine/data/hosting.js",
-  "engine/core/normalize.js",
-  "engine/core/detectors.js",
-  "engine/core/psl.js",
-  "engine/core/idn.js",
-  "engine/core/bloom.js",
-  "engine/data/psl-data.js",
-  "engine/data/popular.js",
-  "engine/data/threats-sample.js",
-  "engine/data/threats-openphish.js",
-  "engine/data/threats-feed.js",
-  "engine/data/dga-model.js",
-  "engine/core/dga.js",
-  "engine/core/reputation.js",
-  "engine/core/policy.js"
-];
+const CACHE = 'tlapixqui-__VERSION__';
+const ASSETS = __ASSETS__;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
