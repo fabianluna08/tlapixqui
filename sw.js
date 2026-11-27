@@ -5,7 +5,7 @@
  */
 /* global self, caches */
 'use strict';
-const CACHE = 'tlapixqui-cf0246fc71ce';
+const CACHE = 'tlapixqui-2e80b2ccb390';
 const ASSETS = [
   "./",
   "app.css",
@@ -28,12 +28,12 @@ const ASSETS = [
   "engine/data/psl-data.js",
   "engine/data/popular.js",
   "engine/data/threats-sample.js",
-  "engine/data/threats-openphish.js",
   "engine/data/threats-feed.js",
   "engine/data/dga-model.js",
   "engine/core/dga.js",
   "engine/core/reputation.js",
-  "engine/core/policy.js"
+  "engine/core/policy.js",
+  "THIRD_PARTY_NOTICES.txt"
 ];
 
 self.addEventListener('install', (e) => {

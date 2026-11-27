@@ -1,7 +1,7 @@
 /*
  * Riesgo del destino: la señal más alta que dispare, explicada en una frase.
  *
- *   1.0  lista de amenazas (ejemplo, OpenPhish, Phishing.Database)
+ *   1.0  lista de amenazas (ejemplo del equipo, Phishing.Database; OpenPhish solo si hubiera permiso)
  *   0.9  imita una marca (contiene el nombre, typo, homógrafo, punycode, subdominio)
  *   0.7  parece generado por algoritmo (DGA)  ·  envía a una IP pública
  *   0.6  hosting de contenido de usuarios (github.io, netlify.app, Google Forms…)

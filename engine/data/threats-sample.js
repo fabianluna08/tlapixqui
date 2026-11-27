@@ -1,6 +1,6 @@
 /*
  * Lista de amenazas de ejemplo (nivel base). Dominios .example (RFC 2606): nunca existen.
- * La lista real empaquetada vive en threats-openphish.js y threats-feed.js.
+ * La lista real empaquetada vive en threats-feed.js (Phishing.Database, MIT).
  */
 (function (root) {
   'use strict';

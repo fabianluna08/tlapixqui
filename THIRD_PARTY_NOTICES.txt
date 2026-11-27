@@ -1,0 +1,63 @@
+Tlapixqui - Avisos de terceros
+==============================
+
+Tlapixqui empaqueta los siguientes datos de terceros. Cada uno conserva su
+propia licencia; la licencia de Tlapixqui (LICENSE) no aplica a ellos.
+
+
+1. Phishing.Database  ->  data/threats-feed.js
+--------------------------------------------------------------------------
+Dominios de phishing activos, compilados en un filtro de Bloom.
+Fuente: https://github.com/Phishing-Database/Phishing.Database
+
+MIT License
+
+Copyright (c) 2018-2025 Mitchell Krog
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+2. Public Suffix List  ->  data/psl-data.js
+--------------------------------------------------------------------------
+Fuente: https://publicsuffix.org/list/public_suffix_list.dat
+
+This Source Code Form is subject to the terms of the Mozilla Public License,
+v. 2.0. If a copy of the MPL was not distributed with this file, You can
+obtain one at https://mozilla.org/MPL/2.0/.
+
+La lista original, sin modificar, está disponible en la URL de arriba;
+data/psl-data.js solo cambia su formato (reglas separadas por comas).
+
+
+3. Otros datos
+--------------------------------------------------------------------------
+- data/popular.js: dominios más visitados (lista histórica top-10k de Alexa,
+  vía https://github.com/zer0h/top-1000000-domains). Se puede regenerar con
+  Tranco (https://tranco-list.eu).
+- data/clabe-banks.js: claves de banco de los participantes del SPEI,
+  información pública de Banco de México.
+- data/dga-model.js: modelo propio, calibrado con el dataset de
+  Cucchiarelli et al. (2021). El dataset no se empaqueta.
+
+
+OpenPhish
+--------------------------------------------------------------------------
+Tlapixqui NO incluye datos de OpenPhish. Sus términos
+(https://openphish.com/terms.html) prohíben redistribuir el feed y su uso
+comercial.
