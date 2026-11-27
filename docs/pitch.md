@@ -52,39 +52,59 @@ En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te e
 - **Qué falta validar:** el precio y quién firma. Antes del pitch, pregúntenle a 2 o 3 contadores o proveedores de
   TI si lo pagarían y cuánto; «2 de 3 dijeron que sí» vale más que cualquier lámina.
 
-## Demo de 2 minutos
+## Pitch de 3 minutos (una persona)
+
+Lo dices tú solo, con la demo en vivo. Unas 330 palabras habladas: a ritmo tranquilo caben en 3:00 con las pausas de
+la demo. Ensáyalo con cronómetro dos veces; si te pasas, recorta lo marcado como *(opcional)*.
 
 **Por qué se ve «fácil» y cómo evitarlo:** una ventana roja al enviar un formulario parece un regex y un `alert()`.
-Lo difícil no se ve. El Red Team lo hace visible: 20 formas reales de sacar una CLABE, primero sin protección
-(todas llegan) y luego con Tlapixqui (18 detenidas, y las 2 que pasan las decimos nosotros).
+El Red Team hace visible lo difícil: 20 formas reales de sacar una CLABE, sin protección todas llegan; con Tlapixqui
+se detienen 18 y las 2 que pasan las dices tú.
 
-**Preparación**
+### Preparación (10 minutos antes)
 
-- Ventana 1 (con la extensión, en **modo Demo**): `npm run lab` y `http://banco-ejemplo.localhost:8787/split.html`.
-- Ventana 2 (**incógnito**, donde la extensión está apagada por defecto): `http://redteam.localhost:8787/redteam.html`.
-  Comprueben antes que el ícono de Tlapixqui no aparece en esa ventana.
-- Abierta en otra pestaña: `docs/img/redteam-con-extension.png` (marcador 18/20 con Tlapixqui, capturado con la
-  extensión real). Correrlo en vivo con la extensión dispara un aviso por ataque y no cabe en el tiempo.
-- `docs/demo-respaldo.mp4` por si algo falla, y el popup a la mano.
+Todo abierto y en orden, para no buscar nada en vivo:
 
-| Tiempo | Acción | Qué decir |
+| Dónde | Qué | Cómo llegas |
 |---|---|---|
-| 0:00–0:10 | Señalar las dos mitades | «Esta es la persona de nómina. La misma CLABE en las dos ventanas; lo único distinto es a dónde va.» |
-| 0:10–0:30 | Clic **dentro del campo CLABE** de la izquierda | «Ni siquiera escribió. El sitio imita al banco y hay páginas que mandan cada tecla en cuanto la presionas: Tlapixqui avisa antes. CLABE 0.9 por imitación 0.9 = 0.81.» Elegir *Entiendo el riesgo, escribir*. |
-| 0:30–0:45 | Clic en *Confirmar* izquierda | «Si aun así la envía: bloqueado. Y el aviso le explica por qué, con el cálculo.» |
-| 0:45–1:05 | Ventana 2 (incógnito): *Atacar todo* | «Ahora, sin protección: 20 técnicas reales que usan los kits de phishing. Campo oculto, fetch, WebSocket, homógrafo, bot de Telegram…» El marcador queda en **0/20**: «Todas llegaron al servidor del atacante.» |
-| 1:05–1:20 | Pestaña con la captura 18/20 | «Con Tlapixqui: 18 de 20 detenidas. Las 2 que pasan, cifrado propio y una tecla por petición, las publicamos nosotros. Un regex no hace esto.» |
-| 1:20–1:45 | Abrir el popup | «Esto es lo que ve TI: modo sombra para medir dos semanas antes de bloquear, sitios de confianza de la empresa, contador sin datos personales. Se instala por GPO o Intune, y se cobra por equipo al mes.» |
-| 1:45–2:00 | Abrir `/remate.html` | «Detectar el dato es lo fácil. Lo que decide es a dónde va.» |
+| Ventana A, pestaña 1 | `http://banco-ejemplo.localhost:8787/split.html` (extensión en **modo Demo**) | `Ctrl+1` |
+| Ventana A, pestaña 2 | `docs/img/redteam-con-extension.png` (marcador 18/20) | `Ctrl+2` |
+| Ventana A, pestaña 3 | `http://banco-ejemplo.localhost:8787/remate.html` | `Ctrl+3` |
+| Ventana B (**incógnito**) | `http://redteam.localhost:8787/redteam.html`, con *Limpiar* ya presionado | `Alt+Tab` |
 
-Ensayado en Chromium: en modo demo, el aviso previo sale en la mitad falsa y no en la oficial, y *Confirmar* da
-un aviso en cada mitad sin que llegue ningún envío. El Red Team marcó 0/20 sin extensión y 18/20 con ella
-(`docs/img/redteam-sin-extension.png` y `redteam-con-extension.png`). En las pruebas automáticas son 19 de 21:
-el ataque por `location.href` saca de la página y se prueba aparte, por eso en pantalla se ven 20.
+- `npm run lab` corriendo. Ícono de Tlapixqui fijado en la barra de la ventana A.
+- En la ventana B **no** debe aparecer el ícono de Tlapixqui (si aparece, quítale el permiso de incógnito).
+- Recarga la pestaña 1 justo antes de empezar, para que no haya avisos previos aceptados.
+- Plan B: `docs/demo-respaldo.mp4` en otra pestaña. Si algo no responde en 5 segundos, no lo arregles: «les muestro
+  la grabación» y sigue el guion.
 
-Si van justos, se quita el paso del popup y se dice la línea de TI sobre la captura del Red Team.
+### Guion
 
-## Seis láminas
+| Tiempo | Qué haces | Qué dices |
+|---|---|---|
+| **0:00–0:25** · El problema | Pestaña 1 a pantalla completa, sin tocar nada | «En México, en el primer semestre de este año, la gente reclamó más de once mil millones de pesos por fraude bancario, según CONDUSEF. Y en las empresas, quien está más expuesto es quien captura los datos: la persona de nómina o de cuentas por pagar, que todo el día escribe CLABEs, RFCs y CURPs en el navegador. Basta un portal falso del banco o del SAT.» |
+| **0:25–0:40** · La idea | Señala las dos mitades | «Esta es esa persona. La misma CLABE en las dos ventanas. Lo único distinto es a dónde va. Esa es la idea de Tlapixqui, “el que guarda” en náhuatl: tu dato vale según a dónde va.» |
+| **0:40–1:00** · Antes de escribir | Clic **dentro del campo CLABE** de la izquierda. Sale «ANTES DE ESCRIBIR» | «Todavía no escribe nada y ya la avisamos: este sitio imita al banco, y hay páginas falsas que mandan cada tecla en cuanto la presionas. CLABE, sensibilidad 0.9, por imitación 0.9: 0.81, peligro.» Clic en *Entiendo el riesgo, escribir*. |
+| **1:00–1:15** · El bloqueo | Clic en *Confirmar* de la izquierda, luego en *Confirmar* de la derecha | «Si aun así la envía: bloqueado, y le explicamos por qué. A la derecha, el banco real: pasa sin molestar. Por eso nadie lo apaga.» |
+| **1:15–1:40** · El Red Team | `Alt+Tab` a la ventana B. Clic en *Atacar todo*. Espera el marcador **0/20** | «Ahora lo difícil. Estas son veinte técnicas reales que usan los kits de phishing para sacar los datos: campos ocultos, fetch, WebSocket, letras de otro alfabeto, bots de Telegram. Sin protección… todas llegan al atacante.» |
+| **1:40–1:55** · Con Tlapixqui | `Alt+Tab` a la ventana A, `Ctrl+2` (captura 18/20) | «Con Tlapixqui: dieciocho de veinte detenidas. Las dos que pasan, cifrado propio y una tecla por petición, las publicamos nosotros. Esto no es una expresión regular.» |
+| **1:55–2:25** · El negocio | Clic en el ícono de Tlapixqui para abrir el menú | «Esto es lo que ve TI. Se instala en todas las computadoras por política en un día, con modo sombra para medir antes de bloquear. Lo vendemos como suscripción por equipo al mes a PyMEs y despachos contables, a través de sus proveedores de TI. La primera venta es un piloto gratis de dos semanas que muestra cuántos datos habrían salido. Y la nueva ley de protección de datos obliga a las empresas a tener estas medidas.» |
+| **2:25–2:45** · Por qué nosotros | Cierra el menú | «Los antivirus y Google conocen más sitios maliciosos que nosotros; no los reemplazamos. Pero ninguno sabe qué es una CLABE o un RFC, y todos mandan tu navegación a sus servidores. Tlapixqui valida los datos mexicanos con su dígito verificador y no manda nada a ningún lado.» |
+| **2:45–3:00** · Cierre | `Ctrl+3` (remate) | «Detectar el dato es lo fácil. Lo que decide es a dónde va. Buscamos un despacho o una empresa para el primer piloto. Soy [tu nombre], esto es Tlapixqui. Gracias.» |
+
+### Si vas justo de tiempo
+
+1. Quita el *Confirmar* de la derecha (1:00–1:15): di solo «si aun así la envía: bloqueado».
+2. Acorta el negocio a: «Suscripción por equipo al mes para PyMEs y despachos; primera venta, un piloto gratis de dos semanas en modo sombra».
+3. Nunca recortes el Red Team: es lo que convierte el «¿y ya?» en «ah, esto no es un regex».
+
+### Durante las preguntas
+
+- Respuestas de 20 segundos máximo; usa la tabla de «Preguntas difíciles» de abajo.
+- Si no sabes algo: «no lo medimos todavía; lo que sí medimos es…» y das el número más cercano. Nunca inventes una cifra.
+- Ten a la mano `docs/competencia-vt.md` (comparación con antivirus) y `docs/img/redteam-sin-extension.png`.
+
+## Láminas de apoyo (si el formato pide presentación)
 
 1. **Problema** (para la empresa): la frase de arriba, el dato de CONDUSEF y la LFPDPPP 2025. Nombre: «Tlapixqui, “el que guarda” en náhuatl».
 2. **La idea:** `riesgo = sensibilidad del dato × riesgo del destino`, tres colores, ejemplos 0.81 y 0. «Un filtro DNS te dice a dónde vas; nosotros sabemos qué te están quitando.»
