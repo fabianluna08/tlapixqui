@@ -6,6 +6,7 @@
   "description": "El que guarda: detiene tarjeta, CLABE, CURP, RFC, NSS y clave de elector cuando van a un destino riesgoso.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzwwGtYxfuTJJPsV2WxH9Do400gMXha+UuypfZwfL8P2lm0B18j/H3+w824qfHbkuywpzwIVzKpb6AXqCA32rF3cadN5S2LxhiQ4C32+Z1Cu1MSrTrW+W0kf2kwZ+f/zDIBp1xuzn04+KZjeFcO1sAUzSVZnbWpBdRw7m/tXUk8E/U372yQopCbfkS6RSu7ouVMuZRU/5mug07PinP7axthvR6APPm8kc0A+b4pt29YO9xWK81g8F+xGVefO+kdatqnR892F58KxJQHDjBqW5oG2kTtK5TWXy7Q2TzO6VTkc8v424nlG+DoTKHGVFTzUBHSESbyXPDGeKKMHFYJrlcQIDAQAB",
   "minimum_chrome_version": "116",
+  "homepage_url": "https://github.com/fabianluna08/tlapixqui",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

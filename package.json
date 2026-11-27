@@ -16,6 +16,7 @@
     "cage": "node tools/jaula.mjs",
     "replay": "node tools/replay-kit.mjs",
     "zip": "node tools/pack.mjs",
+    "store": "node tools/pack.mjs --store && node tools/store-assets.mjs",
     "pwa": "node tools/build-pwa.mjs",
     "pwa:serve": "node tools/build-pwa.mjs && node tools/serve-pwa.mjs",
     "pwa:lan": "node tools/build-pwa.mjs && node tools/serve-pwa.mjs --lan"

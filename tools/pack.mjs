@@ -17,15 +17,28 @@ function walk(dir, base = dir) {
   });
 }
 
+// --store: paquete para la Chrome Web Store. La tienda rechaza manifests con «key» (ella asigna el ID),
+// así que se quita en la copia empaquetada; el manifest del repo la conserva para el ID fijo en desarrollo.
+const STORE = process.argv.includes('--store');
+function contents(name) {
+  if (name === 'manifest.json' && STORE) {
+    const m = JSON.parse(fs.readFileSync(path.join(EXT, name), 'utf8'));
+    delete m.key;
+    return Buffer.from(JSON.stringify(m, null, 2) + '\n', 'utf8');
+  }
+  return fs.readFileSync(path.join(EXT, name));
+}
+const EXTRA = { 'LICENSE.txt': path.join(ROOT, 'LICENSE') };
+
 const now = new Date();
 const DOS = (((now.getFullYear() - 1980) << 25) | ((now.getMonth() + 1) << 21) | (now.getDate() << 16) | (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) >>> 0;
 const version = JSON.parse(fs.readFileSync(path.join(EXT, 'manifest.json'), 'utf8')).version;
-const files = walk(EXT).sort();
+const files = walk(EXT).concat(Object.keys(EXTRA)).sort();
 const locals = [];
 const central = [];
 let offset = 0;
 for (const name of files) {
-  const data = fs.readFileSync(path.join(EXT, name));
+  const data = EXTRA[name] ? fs.readFileSync(EXTRA[name]) : contents(name);
   const comp = zlib.deflateRawSync(data, { level: 9 });
   const crc = crc32(data);
   const nameBuf = Buffer.from(name, 'utf8');
@@ -46,6 +59,6 @@ const end = Buffer.alloc(22);
 end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10);
 end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
-const out = path.join(ROOT, 'dist', `dns-shield-dlp-extension-v${version}.zip`);
+const out = path.join(ROOT, 'dist', `tlapixqui-${STORE ? 'chrome-web-store' : 'extension'}-v${version}.zip`);
 fs.writeFileSync(out, Buffer.concat([...locals, cd, end]));
 console.log(`${path.relative(ROOT, out)} — ${files.length} archivos, ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);

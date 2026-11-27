@@ -94,6 +94,7 @@ Todo el laboratorio vive en `*.localhost`, que Chrome resuelve a 127.0.0.1. La e
 | `npm run cage -- lista.txt` | **Jaula:** prueba en sitios reales sin que salga un byte de prueba |
 | `npm run replay -- carpeta` | Reproduce kits de phishing capturados con toda la red interceptada |
 | `npm run zip` | Empaqueta la extensión → `dist/` |
+| `npm run store` | Paquete para la Chrome Web Store (sin `key`) + capturas y mosaicos → `dist/`. Guía completa: [`docs/chrome-web-store.md`](docs/chrome-web-store.md) |
 
 Para `e2e`, `video`, `cage` y `replay`: `npm i` y luego `npx playwright install chromium`.
 
