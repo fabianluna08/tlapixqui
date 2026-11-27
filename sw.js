@@ -5,7 +5,7 @@
  */
 /* global self, caches */
 'use strict';
-const CACHE = 'tlapixqui-2e80b2ccb390';
+const CACHE = 'tlapixqui-44473c58117d';
 const ASSETS = [
   "./",
   "app.css",
@@ -16,6 +16,7 @@ const ASSETS = [
   "index.html",
   "linkcheck.js",
   "manifest.webmanifest",
+  "privacidad.html",
   "engine/core/ns.js",
   "engine/data/clabe-banks.js",
   "engine/data/brands.js",
