@@ -98,14 +98,25 @@ Tlapixqui no está afiliado a ninguno de los bancos, empresas ni dependencias qu
 
 **¿Usa código remoto?** No. Todo el código y los datos van dentro del paquete; la extensión no descarga ni ejecuta nada.
 
-**Uso de datos:** la extensión **no recolecta ni transmite** datos: los revisa en el navegador y no salen de él. Al llenar el formulario, lee la ayuda del panel sobre qué cuenta como «recolectar». Si pide declarar lo que la extensión *maneja* aunque sea solo en el equipo, lo más prudente es marcar:
+**Uso de datos:** aunque nada sale del navegador, **hay que declararlo**. Las preguntas frecuentes de Google
+(User Data FAQ, Q3) dicen: «Extensions are required to disclose how they handle user data, even when data is
+processed or stored locally». «Handle» incluye leer y usar el dato. Este formulario se muestra en público en la ficha.
 
-- Información personal identificable (CURP, RFC, NSS, clave de elector)
-- Información financiera y de pago (tarjeta, CLABE)
-- Información de autenticación (contraseñas)
-- Contenido del sitio web (formularios y envíos que revisa)
+| Categoría | Marcar | Por qué |
+|---|---|---|
+| Información de identificación personal | Sí | Lee CURP, RFC, NSS y clave de elector |
+| Información de salud | No | No la busca ni la usa |
+| Información financiera y de pagos | Sí | Lee tarjeta y CLABE |
+| Información de autenticación | Sí | Revisa contraseñas |
+| Comunicaciones personales | Sí | Revisa el cuerpo de lo que envía la página, incluidos correos y mensajes, para buscar datos sensibles |
+| Ubicación | No | No lee IP, GPS ni región |
+| Historial web | No | Lee la URL actual solo al revisar un envío; no guarda una lista de páginas |
+| Actividad del usuario | Sí | Vigila las peticiones de red de la página y lo que se escribe en campos de contraseña |
+| Contenido de sitios web | Sí | Lee formularios y lo que la página envía |
 
-Y certificar las tres declaraciones: no se vende ni se transfiere a terceros, no se usa para fines ajenos al propósito único, no se usa para evaluar solvencia ni otorgar préstamos.
+Certificar las tres declaraciones: no se vende ni se transfiere a terceros, no se usa para fines ajenos al propósito
+único, no se usa para evaluar solvencia ni otorgar préstamos. La política de privacidad describe exactamente estas
+mismas categorías (Google pide que coincidan).
 
 **Política de privacidad:** https://fabianluna08.github.io/tlapixqui/privacidad.html
 

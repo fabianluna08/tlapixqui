@@ -14,14 +14,15 @@
     <img src="icons/icon-96.png" width="36" height="36" alt="">
     <div>
       <h1>Política de privacidad</h1>
-      <p class="tag">Tlapixqui · extensión de Chrome y app web · vigente desde el 27 de noviembre de 2026</p>
+      <p class="tag">Tlapixqui · extensión de Chrome y app web · actualizada el 27 de noviembre de 2026</p>
     </div>
   </header>
   <main class="policy">
     <section class="box">
       <h2>En resumen</h2>
-      <p><b>Tlapixqui no recolecta, no guarda en servidores, no vende y no comparte ningún dato personal.</b>
-        No tiene servidor propio y no hace peticiones de red: todo se revisa dentro de tu navegador o tu teléfono.</p>
+      <p><b>Tlapixqui lee y procesa datos sensibles solo dentro de tu equipo, para protegerlos. No los transmite,
+        no los guarda, no los vende y no los comparte.</b> No tiene servidor propio y no hace peticiones de red:
+        todo se revisa dentro de tu navegador o tu teléfono, y el dato se descarta al terminar la revisión.</p>
     </section>
 
     <section class="box">
@@ -29,13 +30,23 @@
       <p>Para cumplir su único propósito, avisar o detener el envío de datos sensibles a sitios riesgosos, la extensión
         revisa <b>dentro de tu navegador</b>, en el momento del envío:</p>
       <ul>
-        <li>los datos que escribes en formularios o que una página intenta enviar: números de tarjeta, CLABE, CURP,
-          RFC, NSS, clave de elector y contraseñas;</li>
-        <li>la dirección (URL) de la página y del destino al que se enviarían esos datos.</li>
+        <li><b>Información de identificación personal:</b> CURP, RFC, NSS y clave de elector que escribas o que una
+          página intente enviar.</li>
+        <li><b>Información financiera y de pago:</b> números de tarjeta y CLABE.</li>
+        <li><b>Información de autenticación:</b> contraseñas, para que no salgan hacia un sitio falso.</li>
+        <li><b>Contenido de sitios web y comunicaciones:</b> los formularios y el contenido de lo que una página
+          envía (por ejemplo, el texto de un mensaje o correo que mandas desde una página web), solo para buscar en
+          él esos datos sensibles.</li>
+        <li><b>Actividad en la página:</b> las peticiones de red que hace la página (envío de formularios,
+          <code>fetch</code>, <code>XMLHttpRequest</code>, <code>sendBeacon</code>, WebSocket) y lo que escribes en
+          campos de contraseña, para revisarlos antes de que salgan.</li>
+        <li>La dirección (URL) de la página y del destino al que se enviarían los datos, para calificar su riesgo.
+          No se guarda una lista de las páginas que visitas.</li>
       </ul>
       <p>Esa revisión ocurre en tu equipo y el dato completo nunca sale de la página: al resto de la extensión solo
         llega el tipo de dato y sus últimos 4 caracteres (por ejemplo «CLABE ····9013»), para mostrarte el aviso.
-        No se guarda ni se transmite a nadie.</p>
+        Después se descarta: no se guarda ni se transmite a nadie. Tlapixqui no lee tu ubicación ni información
+        de salud, y no usa ningún dato para fines distintos a protegerte ni para evaluar tu solvencia.</p>
     </section>
 
     <section class="box">
@@ -78,10 +89,12 @@
 
     <section class="box" lang="en">
       <h2>English summary</h2>
-      <p>Tlapixqui does not collect, store on servers, sell, or share any personal data. It has no backend and makes
-        no network requests. Form data and destination URLs are inspected locally in your browser only to warn about or
-        block sensitive data (payment cards, Mexican bank and ID numbers, passwords) being sent to risky sites. Only
-        settings and aggregate counters are kept in local Chrome storage and are removed when you uninstall.</p>
+      <p>Tlapixqui reads and processes sensitive data only on your device, to protect it. It never transmits, stores,
+        sells, or shares it, has no backend, and makes no network requests. Form data, outgoing page requests
+        (including message text sent from web pages), password-field input, and destination URLs are inspected locally
+        only to warn about or block sensitive data (payment cards, Mexican bank and ID numbers, passwords) being sent
+        to risky sites, and are discarded afterwards. Only settings and aggregate counters are kept in local Chrome
+        storage and are removed when you uninstall.</p>
     </section>
   </main>
   <footer><p><a href="./">Volver a Tlapixqui</a></p></footer>
