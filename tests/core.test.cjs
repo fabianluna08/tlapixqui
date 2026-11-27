@@ -290,6 +290,20 @@ test('aviso antes de escribir: solo donde el envío sería bloqueo', () => {
   assert.equal(DEC.preflight('clabe', r('https://qx7v2kz9plm4tb.example/'), POLICY).warn, true, 'CLABE 0.9 × DGA 0.7 = 0.63');
 });
 
+test('dominio oficial sin cifrar (DNS envenenado / Wi-Fi público): no se trata como verificado', () => {
+  const clabeF = D.scanFields([{ name: 'clabe', value: makeClabe('072') }]);
+  const card = D.scanFields([{ name: 'cc', value: '4242 4242 4242 4242' }]);
+  const plain = REP.evaluate('http://banorte.com/transferir');
+  assert.equal(plain.signal.id, 'insecureOfficial');
+  assert.equal(plain.verified, false);
+  assert.equal(DEC.decide(clabeF, plain, POLICY).action, 'block', 'CLABE 0.9 × 0.7 = 0.63');
+  assert.equal(DEC.decide(card, plain, POLICY).action, 'block');
+  assert.equal(REP.evaluate('http://www.sat.gob.mx/pago').signal.id, 'insecureOfficial', 'gobierno');
+  assert.equal(REP.evaluate('http://api.stripe.com/v1').signal.id, 'insecureOfficial', 'procesador de pagos');
+  assert.equal(REP.evaluate('https://banorte.com/transferir').risk, 0, 'con https sigue verificado');
+  assert.equal(REP.evaluate('http://banorte.com.localhost:8787/transferir').risk, 0, 'el laboratorio (127.0.0.1) no cuenta');
+});
+
 test('DGA: el dominio de la demo dispara, los nombres largos reales no', () => {
   assert.equal(NS.dga.classify('qx7v2kz9plm4tb').dga, true);
   for (const l of ['wirelessaccountmanagement', 'correosdemexico', 'bancodelbienestar', 'mercadolibre', 'universidadqueretaro', 'farmaciasguadalajara'])

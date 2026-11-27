@@ -1,0 +1,1985 @@
+{
+  "at": "2026-11-27T22:36:00.334Z",
+  "meta": {
+    "downloadedAt": "2026-11-27T22:35:19.202Z",
+    "feedDate": "2026-11-25T05:31:53.514Z",
+    "newFiles": {
+      "phishing-domains-NEW-today.txt": {
+        "lastCommit": "2025-12-23T12:38:28Z"
+      },
+      "phishing-domains-NEW-last-hour.txt": {
+        "lastCommit": "2026-10-02T15:30:28Z"
+      }
+    },
+    "activeLastCommit": "2026-10-02T15:30:28Z",
+    "base": {
+      "sha": "f02c7cb45339feae49a886135874221a38e7be35",
+      "date": "2026-10-02T11:58:40Z"
+    },
+    "head": {
+      "sha": "76318bfa8fc7e4b0d543f72b87024528bbf1f698",
+      "date": "2026-11-25T18:52:08Z"
+    },
+    "openphish": {
+      "lastCommit": "2026-11-27T12:00:08Z"
+    }
+  },
+  "feed": {
+    "date": "2026-11-25T05:31:53.514Z",
+    "n": 391935
+  },
+  "newFiles": {
+    "phishing-domains-NEW-today.txt": {
+      "n": 3,
+      "inList": 1,
+      "lastCommit": "2025-12-23T12:38:28Z",
+      "hosts": [
+        "boutique-dofus.fr",
+        "grcontestzackretsport.000webhostapp.com",
+        "societegeneral-securedaccount.fr"
+      ]
+    },
+    "phishing-domains-NEW-last-hour.txt": {
+      "n": 0,
+      "inList": 0,
+      "lastCommit": "2026-10-02T15:30:28Z",
+      "hosts": []
+    }
+  },
+  "additions": {
+    "sources": {
+      "domains.list": {
+        "base": 3547,
+        "head": 4660,
+        "added": 1113
+      },
+      "domains.wildcard.list": {
+        "base": 4926,
+        "head": 4951,
+        "added": 25
+      },
+      "links.list": {
+        "base": 6948,
+        "head": 7294,
+        "added": 346
+      }
+    },
+    "candidates": 1158,
+    "alreadyInList": 12,
+    "alreadyExamples": [
+      "boutique-dofus.fr",
+      "facebook-clone-blush-alpha.vercel.app",
+      "facebook-theta.vercel.app",
+      "instagram-clone-sabitalizade.vercel.app",
+      "instagram-fe.vercel.app",
+      "ledger-delta-wet-woad-five-sigma-dfasf-324324-343244.vercel.app",
+      "metamask-dev-dashboard-feat-remove-prora-consensys-ddffed67.vercel.app",
+      "metamask-docs-74tizf1jt-metamask-web.vercel.app",
+      "metamask-docs-r3bznd289-metamask-web.vercel.app",
+      "metamask-login.vercel.app"
+    ],
+    "fresh": 1146
+  },
+  "fresh": {
+    "n": 1146,
+    "bySignal": {
+      "unknown": 823,
+      "hosting": 277,
+      "dga": 44,
+      "popular": 1,
+      "idn": 1
+    },
+    "examples": {
+      "unknown": [
+        "1-password.cc",
+        "1688360.cc",
+        "1password-vault.co"
+      ],
+      "hosting": [
+        "165-154-235-16.cprapid.com",
+        "atomic-event.vercel.app",
+        "binance-1-2-11-uniswap.vercel.app"
+      ],
+      "dga": [
+        "1y69gy2mdzaltz1.icu",
+        "5vobauua3ojpklx.icu",
+        "dwwcuivvbvhofficial.icu"
+      ],
+      "popular": [
+        "encrypted-tbn0.gstatic.com"
+      ],
+      "idn": [
+        "tronscan.xn--fiqs8s"
+      ]
+    },
+    "actions": {
+      "clabe": {
+        "block": 44,
+        "warn": 1101,
+        "pass": 1
+      },
+      "card": {
+        "block": 321,
+        "warn": 824,
+        "pass": 1
+      }
+    },
+    "specific": 322,
+    "strong": 321,
+    "strongList": [
+      {
+        "host": "165-154-235-16.cprapid.com",
+        "signal": "hosting",
+        "reason": "En cprapid.com cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "1y69gy2mdzaltz1.icu",
+        "signal": "dga",
+        "reason": "«1y69gy2mdzaltz1» parece generado por algoritmo: 3.5 bits de entropía y 2 de 16 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "5vobauua3ojpklx.icu",
+        "signal": "dga",
+        "reason": "«5vobauua3ojpklx» parece generado por algoritmo: 3.5 bits de entropía y 3 de 16 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "atomic-event.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-1-2-11-uniswap.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-login-qz8p.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-promo-code.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-psi-eosin.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-red-packet.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-referral-code-btcbonus.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-sign-in.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-square-portal.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-stake.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "binance-trading-assistant.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-blockchain-app-gules.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-chat.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-clone-ruddy.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-com-wallet.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-coral.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-event-lovat.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-event.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-grant-api.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-intent-onramp.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-mini-app.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-nft-ticketing.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-onramp.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-portfolio.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-referral-code.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-signup.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-singin.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-smartwallet-app.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-support-beryl.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "coinbase-virid-three.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "dwwcuivvbvhofficial.icu",
+        "signal": "dga",
+        "reason": "«dwwcuivvbvhofficial» parece generado por algoritmo: 3.4 bits de entropía y 1 de 20 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "eil786npto9u5bq.icu",
+        "signal": "dga",
+        "reason": "«eil786npto9u5bq» parece generado por algoritmo: 3.9 bits de entropía y 5 de 16 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "electrum-wallet.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "eprsdev-philhealth.pages.dev",
+        "signal": "hosting",
+        "reason": "En pages.dev cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "excel-samplel-order-list.webflow.io",
+        "signal": "hosting",
+        "reason": "En webflow.io cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "exodus-card-app-swid.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-2-0-dun.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-2-0-nextjs-tailwindcss.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-authn2.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-bay.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-blond.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-clone-delta-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-clone-login.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-clone-mu-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-clone-phi-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-clone-psi-five.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-clone-zeta.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-clone1-ten.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-dun-eight.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-fields-validation-card-expand-logic.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-five-gamma.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-five-nu.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-front-iota.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-gamma-tawny.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-homepage-ui.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-landing-page.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-logiin.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-login-clone-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-login-iota-mocha.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-login-page-kappa.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-login-page-seven.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-login-test.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-login.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-main.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-new.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-next.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-old-login-page-suhaib-nadakkavils-projects.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-one-puce.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-org.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-project-seven.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-replica.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-report.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-roomvvip17.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-sage-tau.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-seven-alpha.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-sigma-ruby.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-signup-page-1zav.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-silk-two.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-site.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-six-gamma.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-six-ivory.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-supportcenter5454.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-task-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-three-rust.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-trial.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "facebook-votting.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "flat-wildflower-f954.fondationanimalaidrelief.workers.dev",
+        "signal": "hosting",
+        "reason": "En workers.dev cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "fondationanimalaidrelief.workers.dev",
+        "signal": "hosting",
+        "reason": "En workers.dev cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "gm38duxoihbmy5o.icu",
+        "signal": "dga",
+        "reason": "«gm38duxoihbmy5o» parece generado por algoritmo: 3.6 bits de entropía y 2 de 16 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "grcontestzackretsport.000webhostapp.com",
+        "signal": "hosting",
+        "reason": "En 000webhostapp.com cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "green-firefly-ab28.icy-star-f45c.workers.dev",
+        "signal": "dga",
+        "reason": "«icystarf45c» parece generado por algoritmo: 3.3 bits de entropía y 1 de 12 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "gtc-philhealth-forms.pages.dev",
+        "signal": "hosting",
+        "reason": "En pages.dev cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "icy-star-f45c.workers.dev",
+        "signal": "dga",
+        "reason": "«icystarf45c» parece generado por algoritmo: 3.3 bits de entropía y 1 de 12 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "instagram-2-0-4p6f5s6nd-chibokaxavier.vercel.app",
+        "signal": "dga",
+        "reason": "«instagram204p6f5s6ndchibokaxavier» parece generado por algoritmo: 4.4 bits de entropía y 4 de 34 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "instagram-2-blond.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-account-free-follower.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-analiz-araci.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-analytics-bice.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-analytics-with-growth-dashboard.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-analytics-xi-inky.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-appeal.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-blond.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-blush.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-cam.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-chi-mocha.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-chi-ten.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-chi.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-54j2bplvs-excell-09.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-alpha-ten.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-beta-eight.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-beta-three.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-chi-five.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-cornuel.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-cyan-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-delta-two.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-ea31.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-eta-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-gamma-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-kappa-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-khaki-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-lime-seven.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-login-page.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-mauve-beta.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-next-js-khaki.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-omega-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-one-mu.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-pink.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-psi-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-puce-delta.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-rho.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-rosy.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-rust-five.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-sepia-three.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-sepia.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-sigma-seven.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-tau-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-tau-two.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-three-virid.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-v10.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-clone-xi-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-copy.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-demo-clone-ashit-sinha.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-dm-saas-h94m.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-downloader.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-fake.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-five-gamma.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-followers-boost.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-frontend-azure.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-frontend-lime.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-frontpage.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-growth-analyzer.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-h0fdgle61-rafaau.vercel.app",
+        "signal": "dga",
+        "reason": "«instagramh0fdgle61rafaau» parece generado por algoritmo: 3.9 bits de entropía y 2 de 25 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "instagram-hack.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-home-page-three.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-ic2lcpx19-rafaau.vercel.app",
+        "signal": "dga",
+        "reason": "«instagramic2lcpx19rafaau» parece generado por algoritmo: 3.9 bits de entropía y 2 de 25 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "instagram-inky.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-itng.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-lilac-two.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-login-clone-delta.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-login-clone.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-login-page-theta.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-login-page-two.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-login-page1.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-login-support.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-loginn.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-media.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-mu-rosy.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-new-version.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-nextjs-khushxxl.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-nu-rosy.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-nu-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-omega-nine.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-one-alpha.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-one-delta.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-profile-analyzer12.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-profile-mu.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-react-edu.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-red-ten.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-reel-downloader-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-report-app.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-rosy-alpha.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-rosy-theta.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-saver.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-sign-in-page.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-story-editor.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-story-tracker.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-ten-blond.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-ten-nu.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-test.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-ugc-widget.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-ui-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-unfollowers-checker.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-usman-haider.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-video.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "instagram-web-clone.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "je4ft3gn8vxudum.icu",
+        "signal": "dga",
+        "reason": "«je4ft3gn8vxudum» parece generado por algoritmo: 3.8 bits de entropía y 4 de 16 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "kraken-alpha-agent-damso74s-projects.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "kraken-referral-code-pt.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "l7bcsnwc7nzr3uo.icu",
+        "signal": "dga",
+        "reason": "«l7bcsnwc7nzr3uo» parece generado por algoritmo: 3.5 bits de entropía y 3 de 16 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "ledger-book-two.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "ledger-com-start.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "ledger-flaws.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "ledger-native.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "ledger-os-beta.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "ledger-six-sigma-dfasf324324-343244-america-44343434.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "ledger-wallet.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "ledger-walletscan-ledger.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-ai-agent.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-auth-with-moralis.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-authentication.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-bug-maybe.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-connect.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-10ys1a9k8-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs10ys1a9k8consensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 5 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-1lff6a4vr-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs1lff6a4vrconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 4 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-2j2szhehn-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-36q69jm12-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs36q69jm12consensysddffed67» parece generado por algoritmo: 4.1 bits de entropía y 4 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-39ctk6lw2-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs39ctk6lw2consensysddffed67» parece generado por algoritmo: 4.1 bits de entropía y 4 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-3hobxq1yb-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs3hobxq1ybconsensysddffed67» parece generado por algoritmo: 4.1 bits de entropía y 4 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-3llxcndaz-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-5c15n9bte-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs5c15n9bteconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 4 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-7cmwsirvp-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-8pgyxxibh-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs8pgyxxibhconsensysddffed67» parece generado por algoritmo: 4.2 bits de entropía y 2 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-8zx1o2bq1-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs8zx1o2bq1consensysddffed67» parece generado por algoritmo: 4.2 bits de entropía y 5 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-94qs9qkix-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocs94qs9qkixconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 5 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-a44iutm4j-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsa44iutm4jconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-bee2sk3fp-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-c0lgjoqfb-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsc0lgjoqfbconsensysddffed67» parece generado por algoritmo: 4.1 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-ceprdsss5-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-d8pe1gdlp-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsd8pe1gdlpconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-egggjypl9-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-ei2alvfdr-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-evnfyfa57-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-evytgj35n-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsevytgj35nconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 2 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-ez3yypu1l-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsez3yypu1lconsensysddffed67» parece generado por algoritmo: 4.1 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-f5x8e4n0n-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsf5x8e4n0nconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 5 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-fghx7ilnf-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsfghx7ilnfconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-git-2717-simplify-ux-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-arbitrum-archive-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-cursor-fix-banner-c-960a25-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-dependabot-npmandya-b6be06-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-feat-7710-utils-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-feat-ew-signer-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-fix-bundler-note-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-fix-infura-redirects-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-fix-llms-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-fix-mmconnect-solana-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-fork-smartgator-add-df6cde-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-request-execution-p-73cacd-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-solana-pk-fixes-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-git-test-feedback-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-gm80fgeqp-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsgm80fgeqpconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-hir1g8pcz-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocshir1g8pczconsensysddffed67» parece generado por algoritmo: 4.2 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-hyzgip64h-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-jkn3h3lbf-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsjkn3h3lbfconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 4 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-jni1wunx3-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsjni1wunx3consensysddffed67» parece generado por algoritmo: 4.1 bits de entropía y 5 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-l8lvh00ol-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsl8lvh00olconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-luimoctd8-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-mqdkhaty4-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-msm5gso3g-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsmsm5gso3gconsensysddffed67» parece generado por algoritmo: 3.8 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-o02h96a6z-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocso02h96a6zconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 5 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-ob5ge3fgk-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsob5ge3fgkconsensysddffed67» parece generado por algoritmo: 4.0 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-ob61tal65-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-pjux2kehz-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-qbptvjyxz-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsqbptvjyxzconsensysddffed67» parece generado por algoritmo: 4.2 bits de entropía y 2 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-docs-r1rihulds-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-rdh19cefs-consensys-ddffed67.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-docs-z7xjythi8-consensys-ddffed67.vercel.app",
+        "signal": "dga",
+        "reason": "«metamaskdocsz7xjythi8consensysddffed67» parece generado por algoritmo: 4.1 bits de entropía y 3 de 39 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "metamask-dynamic-demo.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-launchpad.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-portfolio.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-pro.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-restoreserver-page.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-rps.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-sepia-psi.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-six.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-supp.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-transaction.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-wallet.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "metamask-web3auth-demo.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "mmda-tracker.pages.dev",
+        "signal": "hosting",
+        "reason": "En pages.dev cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "p55abnw2pnsz0bo.icu",
+        "signal": "dga",
+        "reason": "«p55abnw2pnsz0bo» parece generado por algoritmo: 3.4 bits de entropía y 3 de 16 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "paypal-2026-o11y-platform.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "paypal-c.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "paypal-integration-carding.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "paypal-pro-finance.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "phantom-eight-nu.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "phantom-factotum.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "phantom-iota-one.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "phantom-lottery.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "phantom-phi.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "phantom-x.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "philhealth.pages.dev",
+        "signal": "hosting",
+        "reason": "En pages.dev cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "philhealthcalc-com.harrsimia-23455.workers.dev",
+        "signal": "hosting",
+        "reason": "En workers.dev cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "q1ls1ho9x7wsxlu.icu",
+        "signal": "dga",
+        "reason": "«q1ls1ho9x7wsxlu» parece generado por algoritmo: 3.4 bits de entropía y 4 de 16 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "silent-wind-get.icy-star-f45c.workers.dev",
+        "signal": "dga",
+        "reason": "«icystarf45c» parece generado por algoritmo: 3.3 bits de entropía y 1 de 12 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "small-boat-969c.icy-star-f45c.workers.dev",
+        "signal": "dga",
+        "reason": "«icystarf45c» parece generado por algoritmo: 3.3 bits de entropía y 1 de 12 pares de caracteres que casi nunca aparecen en dominios reales"
+      },
+      {
+        "host": "trezor-app-liart.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trezor-fake.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trezor-suite-two.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trezor-wallet.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trezor-website-fit-five-sigma-dfasf-324324-343244.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-card-com.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-energy-v2.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-energy-v3.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-energy-v4.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-help-center.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-lens-two.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-net-fe.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-no-one-gules.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-pay-crypto.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-trc-20.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-wallet-flasher.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-wallet-login.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "trust-walletsupportsdesk.vercel.app",
+        "signal": "hosting",
+        "reason": "En vercel.app cualquier persona puede publicar un sitio: popular no es lo mismo que seguro"
+      },
+      {
+        "host": "uixoxzxmisu.icu",
+        "signal": "dga",
+        "reason": "«uixoxzxmisu» parece generado por algoritmo: 2.7 bits de entropía"
+      },
+      {
+        "host": "winter-smoke-a612.icy-star-f45c.workers.dev",
+        "signal": "dga",
+        "reason": "«icystarf45c» parece generado por algoritmo: 3.3 bits de entropía y 1 de 12 pares de caracteres que casi nunca aparecen en dominios reales"
+      }
+    ]
+  },
+  "mexico": {
+    "n": 0,
+    "bySignal": {},
+    "examples": {},
+    "actions": {
+      "clabe": {
+        "block": 0,
+        "warn": 0,
+        "pass": 0
+      },
+      "card": {
+        "block": 0,
+        "warn": 0,
+        "pass": 0
+      }
+    },
+    "specific": 0,
+    "strong": 0,
+    "strongList": [],
+    "hosts": []
+  },
+  "openphish": {
+    "n": 297,
+    "bySignal": {
+      "insecure": 44,
+      "dga": 134,
+      "unknown": 58,
+      "hosting": 60,
+      "impersonation:subdomain": 1
+    },
+    "examples": {},
+    "actions": {
+      "clabe": {
+        "block": 135,
+        "warn": 162,
+        "pass": 0
+      },
+      "card": {
+        "block": 195,
+        "warn": 102,
+        "pass": 0
+      }
+    },
+    "specific": 239,
+    "strong": 195,
+    "strongList": [],
+    "total": 300,
+    "hosts": 277
+  },
+  "openphishMx": {
+    "n": 1,
+    "bySignal": {
+      "impersonation:subdomain": 1
+    },
+    "examples": {},
+    "actions": {
+      "clabe": {
+        "block": 1,
+        "warn": 0,
+        "pass": 0
+      },
+      "card": {
+        "block": 1,
+        "warn": 0,
+        "pass": 0
+      }
+    },
+    "specific": 1,
+    "strong": 1,
+    "strongList": []
+  },
+  "evalReal": {
+    "n": 4181,
+    "bySignal": {
+      "dga": 265,
+      "unknown": 1082,
+      "hosting": 156,
+      "impersonation:subdomain": 1812,
+      "impersonation:contains": 800,
+      "impersonation:typo": 54,
+      "popular": 1,
+      "verified": 11
+    },
+    "actions": {
+      "clabe": {
+        "block": 2931,
+        "warn": 1238,
+        "pass": 12
+      },
+      "card": {
+        "block": 3087,
+        "warn": 1082,
+        "pass": 12
+      }
+    },
+    "examples": {
+      "dga": [
+        "000jbjdvvdhjvbdjvndvdv.s3.us-east-2.amazonaws.com",
+        "007a5701-5600-455b-84dc-c684b82e196b.s3.ap-northeast-2.amazonaws.com",
+        "03ssrd3334phd00p4sh0s33drcorequemenxxkjw3450w1jklsha.s3-ap-southeast-1.amazonaws.com",
+        "0a9hvlvwhy.s3.af-south-1.amazonaws.com"
+      ],
+      "unknown": [
+        "01ezdhsga.s3.us-east-1.amazonaws.com",
+        "01fhsghaa.s3.us-east-1.amazonaws.com",
+        "03650873652.s3.eu-west-2.amazonaws.com",
+        "0erfjd.s3.ap-south-1.amazonaws.com"
+      ],
+      "hosting": [
+        "02ahan-mail-recover-382ukakla.s3.amazonaws.com",
+        "0365.s3.amazonaws.com",
+        "0wad3887.s3.amazonaws.com",
+        "0wd3836.s3.amazonaws.com"
+      ],
+      "impersonation:subdomain": [
+        "weebly.com",
+        "accesobnt24.com",
+        "com091-sn92.com",
+        "com24-b4n0873.com"
+      ],
+      "impersonation:contains": [
+        "1-amazon.duckdns.org",
+        "scotiaweb1-online-scotiabank.com",
+        "66a10966b6b74235c06a61f5--amazon-miko-clon.netlify.app",
+        "66f7f53c778c4dcbe3eb412b--amazon-clone-by-sum.netlify.app"
+      ],
+      "impersonation:typo": [
+        "amazonz.workers.dev",
+        "aamazon-11.com",
+        "aamazon-12.com",
+        "aamazon-66.com"
+      ],
+      "popular": [
+        "tumblr.com"
+      ],
+      "verified": [
+        "mercadolibre.com.bo",
+        "mercadolibre.com.mx",
+        "mercadolibre.com.uy",
+        "mercadolibre.com.mx"
+      ]
+    },
+    "specific": 3087,
+    "sample": [
+      "ghjhuji-bhuji-jnijj.s3.ap-south-1.amazonaws.com",
+      "amazon.ase-aq.com",
+      "amazon-caseid2232022.lnk.to",
+      "amazon.co.uk.9yuc.ru",
+      "amazonmk.shop",
+      "amazon-sale.today",
+      "amazonmail.xyz",
+      "amazon.magcb.com",
+      "amazon.aamazon-11.com",
+      "auth-prod-dwsn.auth.us-east-1.amazoncognito.com",
+      "amazon.cintonazz.com",
+      "login-live-comungracious.s3.us-east-2.amazonaws.com",
+      "amazon.jp.qiefin.com",
+      "mcompanytoday.s3.us-east-2.amazonaws.com",
+      "amazon.ntfaec.top",
+      "0wa-account-outlook-co-auth-0ffice178490-admin9457-isdma.s3.ap-northeast-2.amazonaws.com",
+      "amazon.co.jp.00209d707399848451f7c4d6648aa34f9cde7255.trade",
+      "amazon.de.branders.trial.rocks",
+      "fhueoam-i83ucun-948udjkqaow.s3.us-east-2.amazonaws.com",
+      "amazonvcz.co",
+      "amazonn-co-jp.xyz",
+      "amazon.co.jp.ipgroup.ltd",
+      "amazon0ercimciahci.xyz",
+      "santanderauth-newlogin.com",
+      "amazon.co.jp.gofastldprothinkforssr021.top"
+    ]
+  },
+  "legitPopularMx": {
+    "n": 32,
+    "bySignal": {
+      "popular": 18,
+      "verified": 10,
+      "gov": 4
+    },
+    "examples": {
+      "popular": [
+        "google.com.mx",
+        "unam.mx",
+        "debate.com.mx"
+      ],
+      "verified": [
+        "mercadolibre.com.mx",
+        "sat.gob.mx",
+        "amazon.com.mx"
+      ],
+      "gov": [
+        "sep.gob.mx",
+        "www.gob.mx",
+        "df.gob.mx"
+      ]
+    },
+    "actions": {
+      "clabe": {
+        "block": 0,
+        "warn": 0,
+        "pass": 32
+      },
+      "card": {
+        "block": 0,
+        "warn": 0,
+        "pass": 32
+      }
+    },
+    "specific": 0,
+    "strong": 0,
+    "strongList": []
+  },
+  "legitOfficial": {
+    "n": 79,
+    "bySignal": {
+      "verified": 77,
+      "gov": 1,
+      "unknown": 1
+    },
+    "examples": {
+      "verified": [
+        "banorte.com",
+        "banorte.com.mx",
+        "bbva.mx"
+      ],
+      "gov": [
+        "bancodelbienestar.fintech.gob.mx"
+      ],
+      "unknown": [
+        "gob.mx"
+      ]
+    },
+    "actions": {
+      "clabe": {
+        "block": 0,
+        "warn": 1,
+        "pass": 78
+      },
+      "card": {
+        "block": 0,
+        "warn": 1,
+        "pass": 78
+      }
+    },
+    "specific": 0,
+    "strong": 0,
+    "strongList": []
+  },
+  "trancoAvailable": false
+}
