@@ -9,7 +9,7 @@
 importScripts(
   'core/ns.js',
   'data/clabe-banks.js', 'data/brands.js', 'data/hosting.js', 'data/psl-data.js', 'data/popular.js',
-  'data/threats-sample.js', 'data/threats-openphish.js', 'data/threats-feed.js', 'data/dga-model.js',
+  'data/threats-sample.js', 'data/threats-feed.js', 'data/dga-model.js',
   'core/normalize.js', 'core/detectors.js', 'core/psl.js', 'core/idn.js', 'core/bloom.js', 'core/dga.js',
   'core/reputation.js', 'core/policy.js', 'core/decision.js'
 );

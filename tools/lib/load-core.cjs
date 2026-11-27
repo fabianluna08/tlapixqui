@@ -21,7 +21,6 @@ const BACKGROUND_DATA = [
   'data/psl-data.js',
   'data/popular.js',
   'data/threats-sample.js',
-  'data/threats-openphish.js',
   'data/threats-feed.js',
   'data/dga-model.js',
   'core/dga.js',

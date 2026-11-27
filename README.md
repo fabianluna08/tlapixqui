@@ -89,7 +89,7 @@ Todo el laboratorio vive en `*.localhost`, que Chrome resuelve a 127.0.0.1. La e
 | `npm run e2e` | Punta a punta en Chromium real: demo, protección, modo sombra, Red Team, control sin extensión, rendimiento |
 | `npm run video` | Graba el video de respaldo siguiendo el guion de 2 minutos → `docs/demo-respaldo.mp4` |
 | `npm run eval` | Evaluación contra datos reales (phishing, legítimos, DGA) → `docs/evaluacion.md` |
-| `npm run data` | Descarga y recompila PSL, OpenPhish, Phishing.Database y Tranco; baja también el dataset DGA para `npm run dga` y `npm run eval` (necesita internet) |
+| `npm run data` | Descarga y recompila PSL, Phishing.Database y Tranco; baja también OpenPhish y el dataset DGA solo para `npm run eval` y `npm run dga`, sin empaquetarlos (necesita internet) |
 | `npm run dga` | Reentrena y recalibra el detector DGA |
 | `npm run cage -- lista.txt` | **Jaula:** prueba en sitios reales sin que salga un byte de prueba |
 | `npm run replay -- carpeta` | Reproduce kits de phishing capturados con toda la red interceptada |
@@ -117,7 +117,7 @@ completo, caracteres invisibles, URL-encoding y hasta dos capas de base64. Los c
 
 | Señal | Riesgo | Ejemplo |
 |---|---:|---|
-| Lista de amenazas | 1.0 | 391,935 dominios de Phishing.Database en un filtro de Bloom + OpenPhish |
+| Lista de amenazas | 1.0 | 391,935 dominios de Phishing.Database en un filtro de Bloom |
 | Imita una marca | 0.9 | `banorte-seguro.example`, `bamorte.com`, `bаnorte.com` (cirílica), `banorte.com.secure-login.xyz` |
 | Canal de exfiltración | 0.9 | `api.telegram.org/bot…`, webhooks de Discord, Google Apps Script |
 | Parece DGA | 0.7 | `qx7v2kz9plm4tb.example` |
@@ -206,7 +206,8 @@ Díganlas antes de que se las pregunten.
 ## Datos y licencias
 
 - **Tlapixqui:** uso académico y no comercial, con atribución; sin redistribución ni obras derivadas. Ver `LICENSE`.
-- Public Suffix List (MPL 2.0) · Phishing.Database (MIT) · OpenPhish Community Feed (**solo uso no comercial**; revisen sus términos antes de cualquier uso comercial) · popularidad: Alexa top-10k histórico (regenerar con Tranco) · catálogo de bancos: participantes SPEI de Banxico.
+- Datos empaquetados: Public Suffix List (MPL 2.0) · Phishing.Database (MIT) · popularidad: Alexa top-10k histórico (regenerar con Tranco) · catálogo de bancos: participantes SPEI de Banxico. Avisos y licencias completos en [`extension/THIRD_PARTY_NOTICES.txt`](extension/THIRD_PARTY_NOTICES.txt).
+- **OpenPhish no se empaqueta.** Sus [términos](https://openphish.com/terms.html) prohíben redistribuir el feed y el uso comercial. Solo se usa en privado para medir (`npm run eval`, en `rawdata/`, que no se publica); en la evaluación publicada van solo totales. Para incluirlo haría falta su permiso por escrito. Sin listas, las heurísticas ya marcan el 87.3% de sus URLs.
 - El modelo DGA se calibró con el dataset de Cucchiarelli et al. (2021); el dataset no se empaqueta.
 - Las etiquetas PCI DSS y LFPDPPP son orientativas, no una opinión legal.
 - Datos de prueba: tarjeta pública de prueba `4242 4242 4242 4242`; CLABE, CURP y RFC sintéticos con dígito verificador válido.

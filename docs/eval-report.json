@@ -23,39 +23,7 @@
         "pass": 2
       }
     },
-    "examples": {
-      "unknown": [
-        "vh.net.pl",
-        "vh.net.pl",
-        "sso-auth.com",
-        "madethis.website"
-      ],
-      "insecure": [
-        "business-support-partner.com",
-        "business-support-partner.com",
-        "websiteseguro.com",
-        "raeward-mymidasbuy.de5.net"
-      ],
-      "hosting": [
-        "dan-san2006.github.io",
-        "ephemeral-squirrel-f84ee4.netlify.app",
-        "instagramloginpassword.blogspot.com",
-        "netflix-clonepractice.vercel.app"
-      ],
-      "dga": [
-        "ifps62-458rn4tdu-arcadawebapps2.vercel.app",
-        "c1t77f-kehr8a7q8-arcadawebapps2.vercel.app",
-        "ifps62-ag1rcrr19-arcadawebapps2.vercel.app",
-        "klonex-ploko-b8c210-wplm-hfbb.pages.dev"
-      ],
-      "impersonation:contains": [
-        "dhl-deliverylogistic7876.s3.us-east-2.amazonaws.com"
-      ],
-      "popular": [
-        "azure.com",
-        "secureserver.net"
-      ]
-    },
+    "examples": {},
     "specific": 262
   },
   "phishdbNoLists": {

@@ -65,6 +65,8 @@ const pdbSample = sample(pdb, 30000).map((d) => 'https://' + d + '/');
 
 listsOff();
 report.openphishNoLists = summarize(openphish);
+// Los términos de OpenPhish prohíben redistribuir su feed: en el reporte publicado van solo totales.
+report.openphishNoLists.examples = {};
 report.phishdbNoLists = summarize(pdbSample);
 
 // Phishing dirigido a marcas mexicanas (por nombre), del feed completo
@@ -136,7 +138,7 @@ const SIG = {
 function table(sum) {
   const rows = Object.entries(sum.bySignal).sort((a, b) => b[1] - a[1]);
   return '| Señal que decidió | Dominios | % | Ejemplos |\n|---|---:|---:|---|\n' +
-    rows.map(([k, v]) => `| ${SIG[k] || k} | ${v.toLocaleString('es-MX')} | ${f1(pct(v, sum.n))} | ${(sum.examples[k] || []).slice(0, 3).map((e) => '`' + e + '`').join(', ')} |`).join('\n');
+    rows.map(([k, v]) => `| ${SIG[k] || k} | ${v.toLocaleString('es-MX')} | ${f1(pct(v, sum.n))} | ${(sum.examples[k] || []).slice(0, 3).map((e) => '`' + e + '`').join(', ') || '—'} |`).join('\n');
 }
 function actions(sum) {
   const a = sum.actions;

@@ -7,7 +7,7 @@
  *
  * Entradas (en --raw):
  *   public_suffix_list.dat     Public Suffix List
- *   openphish_feed.txt         OpenPhish Community Feed (solo uso no comercial)
+ *   openphish_feed.txt         OpenPhish Community Feed: solo para `npm run eval` (sus términos prohíben redistribuirlo; no se empaqueta)
  *   phishing_db_active.txt     Phishing.Database, dominios activos (MIT)
  *   tranco.csv | top10k_alexa.txt   lista de popularidad (rank,dominio o un dominio por línea)
  *
@@ -172,24 +172,12 @@ function hygiene(host) {
   return ascii;
 }
 
-// 4) OpenPhish: hostnames exactos + URLs para plataformas por ruta (Google Forms, etc.)
-const opText = readRaw(SOURCES.openphish[0], false) || '';
-const opHosts = new Set();
-const opUrls = new Set();
-for (const line of opText.split('\n')) {
-  const u = line.trim();
-  if (!u) continue;
-  stats.total++;
-  let parsed;
-  try { parsed = new URL(u); } catch (_) { stats.invalid++; continue; }
-  const h = hygiene(parsed.hostname);
-  if (h) opHosts.add(h);
-  else if (parsed.pathname.length > 1) opUrls.add(parsed.hostname.toLowerCase() + parsed.pathname.replace(/\/+$/, ''));
-}
-const opStats = { ...stats };
-const opDate = mtimeISO(SOURCES.openphish[0]);
-writeData('threats-openphish.js', 'threatsOpenPhish', { source: 'OpenPhish Community Feed', license: 'Solo uso no comercial — openphish.com/terms.html', date: opDate, hosts: [...opHosts], urls: [...opUrls] }, `OpenPhish (${opHosts.size} hosts, ${opUrls.size} URLs)`);
-console.log(`OpenPhish: ${opHosts.size} hosts + ${opUrls.size} URLs por ruta`);
+// 4) OpenPhish NO se empaqueta: sus términos prohíben redistribuir el feed («distribute»,
+//    «make available to any third party») y el uso comercial (openphish.com/terms.html).
+//    Se sigue descargando a rawdata/ (que nunca se publica) solo para medir en privado con
+//    `npm run eval`. Para empaquetarlo haría falta su permiso por escrito.
+const opCount = (readRaw(SOURCES.openphish[0], false) || '').split('\n').filter((l) => l.trim()).length;
+console.log(`OpenPhish: ${opCount} URLs en rawdata/ (solo evaluación privada; no se empaqueta)`);
 
 // 5) Phishing.Database → filtro de Bloom
 Object.assign(stats, { total: 0, kept: 0, hostOnly: 0, excluded: 0, invalid: 0, excludedExamples: [] });
@@ -220,6 +208,6 @@ console.log(`  ejemplos excluidos: ${stats.excludedExamples.join(', ')}`);
 
 fs.writeFileSync(path.join(__dirname, '..', 'docs', 'data-build-report.json'), JSON.stringify({
   builtAt: new Date().toISOString(), psl: rules.length, popular: { n: popular.length, source: popularSource },
-  openphish: { hosts: opHosts.size, urls: opUrls.size, stats: opStats, date: opDate },
+  openphish: { packaged: false, evalOnlyUrls: opCount, reason: 'Términos de OpenPhish: sin redistribución ni uso comercial' },
   phishingDatabase: { n: pdHosts.length, stats, bloomP: BLOOM_P, kb: Math.round(feedSize / 1024) },
 }, null, 2));

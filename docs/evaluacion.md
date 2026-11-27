@@ -34,14 +34,16 @@ Qué haría la extensión:
 
 ## 2. OpenPhish sin listas (300 URLs)
 
+Solo totales: los términos de OpenPhish prohíben redistribuir su feed, así que no se publican ejemplos ni se empaqueta en la extensión.
+
 | Señal que decidió | Dominios | % | Ejemplos |
 |---|---:|---:|---|
-| DGA | 159 | 53.0% | `ifps62-458rn4tdu-arcadawebapps2.vercel.app`, `c1t77f-kehr8a7q8-arcadawebapps2.vercel.app`, `ifps62-ag1rcrr19-arcadawebapps2.vercel.app` |
-| Hosting de usuarios | 87 | 29.0% | `dan-san2006.github.io`, `ephemeral-squirrel-f84ee4.netlify.app`, `instagramloginpassword.blogspot.com` |
-| Desconocido | 36 | 12.0% | `vh.net.pl`, `vh.net.pl`, `sso-auth.com` |
-| Sin cifrar | 15 | 5.0% | `business-support-partner.com`, `business-support-partner.com`, `websiteseguro.com` |
-| Popular | 2 | 0.7% | `azure.com`, `secureserver.net` |
-| Imita marca (contiene el nombre) | 1 | 0.3% | `dhl-deliverylogistic7876.s3.us-east-2.amazonaws.com` |
+| DGA | 159 | 53.0% | — |
+| Hosting de usuarios | 87 | 29.0% | — |
+| Desconocido | 36 | 12.0% | — |
+| Sin cifrar | 15 | 5.0% | — |
+| Popular | 2 | 0.7% | — |
+| Imita marca (contiene el nombre) | 1 | 0.3% | — |
 
 | Dato | Bloquear | Avisar | Pasar |
 |---|---:|---:|---:|

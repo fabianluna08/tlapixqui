@@ -67,4 +67,5 @@ textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
 footer { padding-top: 8px; padding-bottom: 28px; font-size: 14px; color: var(--soft); }
 footer p { margin: 6px 0; }
 .stale { color: var(--amber); }
+footer a { color: var(--blue); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

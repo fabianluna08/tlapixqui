@@ -47,6 +47,9 @@ for (const f of engine) {
   put(path.join('engine', f), fs.readFileSync(p));
 }
 
+// La licencia MIT de Phishing.Database exige que su aviso viaje con cada copia de los datos.
+put('THIRD_PARTY_NOTICES.txt', fs.readFileSync(path.join(EXT, 'THIRD_PARTY_NOTICES.txt')));
+
 const version = hash.digest('hex').slice(0, 12);
 const sw = fs.readFileSync(path.join(SRC, 'sw.js'), 'utf8')
   .replace("'tlapixqui-__VERSION__'", `'tlapixqui-${version}'`)

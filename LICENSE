@@ -20,9 +20,8 @@ investigación no comercial, sujeto a las siguientes condiciones:
 Cualquier otro uso requiere permiso expreso del autor.
 
 Datos de terceros: los conjuntos de datos incluidos en extension/data/
-conservan sus propias licencias y no quedan cubiertos por esta: Public
-Suffix List (MPL 2.0), Phishing.Database (MIT) y OpenPhish Community Feed
-(solo uso no comercial, según sus términos).
+conservan sus propias licencias y no quedan cubiertos por esta. Ver
+extension/THIRD_PARTY_NOTICES.txt.
 
 EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO. EN
 NINGÚN CASO EL AUTOR SERÁ RESPONSABLE POR RECLAMACIONES, DAÑOS U OTRAS
