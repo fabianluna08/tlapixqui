@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Laboratorio local de DNS Shield DLP. Cero dependencias.
+ * Laboratorio local de Tlapixqui. Cero dependencias.
  *
  *   node demo/server.mjs            → http://banco-ejemplo.localhost:8787
  *
@@ -174,7 +174,7 @@ server.on('upgrade', handleUpgrade);
 
 if (IS_MAIN) {
   server.listen(PORT, HOST, () => {
-    console.log(`\n  DNS Shield DLP — laboratorio en 127.0.0.1:${PORT}\n`);
+    console.log(`\n  Tlapixqui — laboratorio en 127.0.0.1:${PORT}\n`);
     console.log(`  Demo (lanzador):  http://banco-ejemplo.localhost:${PORT}/`);
     console.log(`  Pantalla dividida: http://banco-ejemplo.localhost:${PORT}/split.html`);
     console.log(`  Izquierda:        http://banco-ejemplo.localhost:${PORT}/izquierda   → banorte-seguro.example`);
