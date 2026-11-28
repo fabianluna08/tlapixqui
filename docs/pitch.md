@@ -41,12 +41,18 @@ En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te e
 | Plan | Para quién | Qué incluye | Precio |
 |---|---|---|---|
 | **Gratis** | Personas | Extensión y app del teléfono. Es la vitrina y genera confianza en la marca | 0 |
-| **Empresa** | PyMEs y despachos, por equipo al mes | Instalación por GPO o Intune, modo sombra, sitios de confianza y bloqueados de la empresa, umbrales por tipo de dato, soporte; después, consola de reportes | Hipótesis: unas decenas de pesos por equipo al mes, a validar |
+| **Empresa** | PyMEs y despachos, por equipo al mes | Instalación por GPO o Intune, modo sombra, sitios de confianza y bloqueados de la empresa, umbrales por tipo de dato, soporte; **siguiente paso:** lista de sitios peligrosos actualizada a diario; después, consola de reportes | Hipótesis: unas decenas de pesos por equipo al mes, a validar |
 | **Socio TI** | Proveedores de TI (MSP) y despachos que atienden a muchas PyMEs | Precio por volumen para revenderlo a sus clientes, con su propia marca en los avisos | Descuento por volumen |
 
 - **Primera venta:** piloto de 2 semanas en **modo sombra**, gratis. La empresa ve cuántas CLABEs, RFCs y CURPs
   habrían salido a sitios riesgosos sin que se bloquee nada. Con ese reporte se cierra la suscripción.
-- **Costo de operación casi cero:** no hay servidor que mantener; las listas se actualizan con cada versión.
+- **Siguiente paso, parte de lo que se paga:** «La versión de empresa actualiza la lista a diario. Solo descarga la
+  lista firmada; nunca envía qué visitas.» Hoy la lista va dentro del paquete y se actualiza con cada versión. En el
+  plan Empresa se descargaría completa una vez al día, firmada por nosotros, y se revisaría en el equipo. Nadie se
+  entera de qué sitios visita el empleado ni de qué datos escribe. La lista actualizada es una de las razones para
+  renovar la suscripción cada mes.
+- **Costo de operación casi cero:** no hay servidor de consultas que mantener; la lista diaria es un archivo estático
+  (por ejemplo, en GitHub Pages).
 - **Por qué pagarían:** la nueva LFPDPPP obliga a tener medidas técnicas de seguridad y las multas van de 100 a
   320,000 UMA. Una licencia empresarial de DLP no la paga una PyME y además no reconoce CLABE ni RFC.
 - **Qué falta validar:** el precio y quién firma. Antes del pitch, pregúntenle a 2 o 3 contadores o proveedores de
@@ -112,7 +118,7 @@ Todo abierto y en orden, para no buscar nada en vivo:
 | **1:00–1:15** · El bloqueo | Clic en *Confirmar* de la izquierda, luego en *Confirmar* de la derecha | «Si aun así la envía: bloqueado, y le explicamos por qué. A la derecha, el banco real: pasa sin molestar. Por eso nadie lo apaga.» |
 | **1:15–1:40** · El Red Team | `Alt+Tab` a la ventana B. Clic en *Atacar todo*. Espera el marcador **0/20** | «Ahora lo difícil. Estas son veinte técnicas reales que usan los kits de phishing para sacar los datos: campos ocultos, fetch, WebSocket, letras de otro alfabeto, bots de Telegram. Sin protección… todas llegan al atacante.» |
 | **1:40–1:55** · Con Tlapixqui | `Alt+Tab` a la ventana A, `Ctrl+2` (captura 18/20) | «Con Tlapixqui: dieciocho de veinte detenidas. Las dos que pasan, cifrado propio y una tecla por petición, las publicamos nosotros. Esto no es una expresión regular.» |
-| **1:55–2:25** · El negocio | Clic en el ícono de Tlapixqui para abrir el menú | «Esto es lo que ve TI. Se instala en todas las computadoras por política en un día, con modo sombra para medir antes de bloquear. Lo vendemos como suscripción por equipo al mes a PyMEs y despachos contables, a través de sus proveedores de TI. La primera venta es un piloto gratis de dos semanas que muestra cuántos datos habrían salido. Y la nueva ley de protección de datos obliga a las empresas a tener estas medidas.» |
+| **1:55–2:25** · El negocio | Clic en el ícono de Tlapixqui para abrir el menú | «Esto es lo que ve TI. Se instala en todas las computadoras por política en un día, con modo sombra para medir antes de bloquear. Lo vendemos como suscripción por equipo al mes a PyMEs y despachos contables, a través de sus proveedores de TI. La primera venta es un piloto gratis de dos semanas que muestra cuántos datos habrían salido. *(Opcional:)* La versión de empresa actualiza la lista a diario: solo descarga la lista firmada, nunca envía qué visitas. Y la nueva ley de protección de datos obliga a las empresas a tener estas medidas.» |
 | **2:25–2:45** · Por qué nosotros | Cierra el menú | «Los antivirus y Google conocen más sitios maliciosos que nosotros; no los reemplazamos. Pero ninguno sabe qué es una CLABE o un RFC, y todos consultan sus servidores. Tlapixqui valida los datos mexicanos con su dígito verificador, decide por el dato y el destino, y no manda nada a ningún lado.» |
 | **2:45–3:00** · Cierre | `Ctrl+3` (remate) | «Detectar el dato es lo fácil. Lo que decide es a dónde va. Buscamos un despacho o una empresa para el primer piloto. Soy [tu nombre], esto es Tlapixqui. Gracias.» |
 
@@ -140,7 +146,7 @@ Todo abierto y en orden, para no buscar nada en vivo:
    - Ante un sitio que ninguna lista conoce, una CLABE o tarjeta casi nunca sale en silencio (0.1% de 1,146 dominios de phishing nuevos): como mínimo pide confirmación.
    - Ninguna petición de red: nada sale del equipo.
 5. **Para TI y el negocio:** se instala por GPO o Intune, modo sombra, sitios de confianza de la empresa, sin consola en la nube. Suscripción en tres planes (Gratis, Empresa por equipo al mes, Socio TI) y primera venta con un piloto gratis de 2 semanas en modo sombra. Para los empleados, una app gratis que revisa enlaces de SMS y WhatsApp.
-6. **Límites honestos y siguiente paso:** contra phishing internacional ya conocido, las listas de Google y los antivirus son mejores, y somos complemento, no reemplazo. Solo Chrome y Edge de escritorio. Falta una consola central de reportes. **Siguiente paso:** piloto de 2 semanas en modo sombra con un despacho contable.
+6. **Límites honestos y siguiente paso:** contra phishing internacional ya conocido, las listas de Google y los antivirus son mejores, y somos complemento, no reemplazo. Solo Chrome y Edge de escritorio. Falta una consola central de reportes. **Siguiente paso:** piloto de 2 semanas en modo sombra con un despacho contable, y en el plan Empresa la lista actualizada a diario («solo descarga la lista firmada; nunca envía qué visitas»).
 
 ## Preguntas difíciles
 
@@ -161,7 +167,8 @@ Todo abierto y en orden, para no buscar nada en vivo:
 | ¿Qué permisos pide? | `storage` y `activeTab`. Ninguno de red. Corre en todos los sitios para ver formularios, y nada sale del navegador. |
 | ¿De dónde salen las listas y pueden usarlas? | Phishing.Database (MIT), con su aviso. OpenPhish lo quitamos del paquete porque sus términos prohíben redistribuirlo. |
 | ¿Por qué no lo usa todo mundo, si funciona? | Porque el consumidor no paga y vive en el celular. Por eso vamos a empresas: ahí el riesgo está en Chrome de escritorio, hay quién pague y hay una ley que obliga. |
-| ¿Cuál es el modelo de negocio? | Suscripción por equipo al mes, en tres planes: Gratis para personas, Empresa para PyMEs y Socio TI para proveedores que lo revenden. La primera venta es un piloto gratis de 2 semanas en modo sombra que muestra cuántos datos habrían salido. No hay servidor, así que el costo de operación es casi cero. El precio es una hipótesis que validamos con el piloto. |
+| ¿Cuál es el modelo de negocio? | Suscripción por equipo al mes, en tres planes: Gratis para personas, Empresa para PyMEs y Socio TI para proveedores que lo revenden. La primera venta es un piloto gratis de 2 semanas en modo sombra que muestra cuántos datos habrían salido. El siguiente paso del plan Empresa es la lista actualizada a diario, que es parte de lo que se paga. No hay servidor de consultas, así que el costo de operación es casi cero. El precio es una hipótesis que validamos con el piloto. |
+| Si la lista se descarga de internet, ¿no pueden interceptarla o saber qué visito? | Se descarga completa, no se consulta sitio por sitio: nunca sale qué visitas. Va por HTTPS y firmada por nosotros, así que una lista alterada se rechaza. Si alguien bloquea la descarga, se queda la última lista buena y siguen las heurísticas, que no dependen de listas. |
 | ¿Esto no se hace en una tarde? | La ventana roja sí. Lo difícil es que no se la salten: 20 técnicas reales de robo de datos (fetch, WebSocket, campo oculto, homógrafo, Shadow DOM, borrar el aviso…). Sin protección llegan todas; con Tlapixqui se detienen 18 de 20, y las 2 que pasan las publicamos. Más dígitos verificadores, 392 mil dominios en 1.1 MB sin red y 25 pruebas automáticas. |
 | ¿Qué impide que alguien lo copie? | El código se puede leer, pero no usar: licencia de uso académico y no comercial. Lo que cuesta copiar es lo que no se ve: la validación de datos mexicanos, el Red Team y la calibración de falsos positivos. |
 
