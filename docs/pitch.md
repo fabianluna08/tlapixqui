@@ -114,20 +114,28 @@ Todo abierto y en orden, para no buscar nada en vivo:
 
 | Tiempo | Qué haces | Qué dices |
 |---|---|---|
-| **0:00–0:25** · El problema | Pestaña 1 a pantalla completa, sin tocar nada | «En México, en el primer semestre de este año, la gente reclamó más de once mil millones de pesos por fraude bancario, según CONDUSEF. Y en las empresas, quien está más expuesto es quien captura los datos: la persona de nómina o de cuentas por pagar, que todo el día escribe CLABEs, RFCs y CURPs en el navegador. Basta un portal falso del banco o del SAT.» |
-| **0:25–0:40** · La idea | Señala las dos mitades | «Esta es esa persona. La misma CLABE en las dos ventanas. Lo único distinto es a dónde va. Esa es la idea de Tlapixqui, “el que guarda” en náhuatl: tu dato vale según a dónde va.» |
-| **0:40–1:00** · Antes de escribir | Clic **dentro del campo CLABE** de la izquierda. Sale «ANTES DE ESCRIBIR» | «Todavía no escribe nada y ya la avisamos: este sitio imita al banco, y hay páginas falsas que mandan cada tecla en cuanto la presionas. CLABE, sensibilidad 0.9, por imitación 0.9: 0.81, peligro.» Clic en *Entiendo el riesgo, escribir*. |
-| **1:00–1:15** · El bloqueo | Clic en *Confirmar* de la izquierda, luego en *Confirmar* de la derecha | «Si aun así la envía: bloqueado, y le explicamos por qué. A la derecha, el banco real: pasa sin molestar. Por eso nadie lo apaga.» |
-| **1:15–1:40** · El Red Team | `Alt+Tab` a la ventana B. Clic en *Atacar todo*. Espera el marcador **0/20** | «Ahora lo difícil. Estas son veinte técnicas reales que usan los kits de phishing para sacar los datos: campos ocultos, fetch, WebSocket, letras de otro alfabeto, bots de Telegram. Sin protección… todas llegan al atacante.» |
-| **1:40–1:55** · Con Tlapixqui | `Alt+Tab` a la ventana A, `Ctrl+2` (captura 18/20) | «Con Tlapixqui: dieciocho de veinte detenidas. Las dos que pasan, cifrado propio y una tecla por petición, las publicamos nosotros. Esto no es una expresión regular.» |
-| **1:55–2:25** · El negocio | Clic en el ícono de Tlapixqui para abrir el menú | «Esto es lo que ve TI. Se instala en todas las computadoras por política en un día, con modo sombra para medir antes de bloquear. Lo vendemos como suscripción por equipo al mes a PyMEs y despachos contables, a través de sus proveedores de TI. La primera venta es un piloto gratis de dos semanas que muestra cuántos datos habrían salido. *(Opcional:)* La versión de empresa actualiza la lista a diario: solo descarga la lista firmada, nunca envía qué visitas. Y la nueva ley de protección de datos obliga a las empresas a tener estas medidas.» |
-| **2:25–2:45** · Por qué nosotros | Cierra el menú | «Los antivirus y Google conocen más sitios maliciosos que nosotros; no los reemplazamos. Pero ninguno sabe qué es una CLABE o un RFC, y todos consultan sus servidores. Tlapixqui valida los datos mexicanos con su dígito verificador, decide por el dato y el destino, y no manda nada a ningún lado.» |
-| **2:45–3:00** · Cierre | `Ctrl+3` (remate) | «Detectar el dato es lo fácil. Lo que decide es a dónde va. Buscamos un despacho o una empresa para el primer piloto. Soy [tu nombre], esto es Tlapixqui. Gracias.» |
+| **0:00–0:25** · El problema | Pestaña 1 a pantalla completa, sin tocar nada | «Nada más en la primera mitad de este año, la gente en México reclamó más de once mil millones de pesos por fraudes bancarios. Eso lo dice CONDUSEF. Y en una empresa, ¿quién corre más riesgo? No es el director. Es quien hace la nómina o les paga a los proveedores, porque se la pasa escribiendo CLABEs y RFCs. Le llega un correo con un portal falso del banco… y ya.» |
+| **0:25–0:40** · La idea | Señala las dos mitades | «Ella es esa persona. De los dos lados escribe la misma CLABE. Lo único que cambia es a dónde la manda. De eso se trata Tlapixqui, que en náhuatl quiere decir “el que guarda”.» |
+| **0:40–1:00** · Antes de escribir | Clic **dentro del campo CLABE** de la izquierda. Sale «ANTES DE ESCRIBIR» | «Fíjense: todavía no escribe nada y ya le salió el aviso. Este sitio se hace pasar por el banco, y hay páginas falsas que se roban cada tecla al momento, sin que le des enviar. Por eso avisamos antes. Ella dice “ya entendí” y escribe de todos modos.» Clic en *Entiendo el riesgo, escribir*. |
+| **1:00–1:15** · El bloqueo | Clic en *Confirmar* de la izquierda, luego en *Confirmar* de la derecha | «Le da enviar… y no sale. Se bloquea y le decimos por qué. A la derecha está el banco de verdad, y ahí no pasa nada. Si le saliera un aviso a cada rato, lo desinstalaba.» |
+| **1:15–1:40** · El Red Team | `Alt+Tab` a la ventana B. Clic en *Atacar todo*. Espera el marcador **0/20** | «La primera vez que lo enseñamos, nos dijeron: “¿y ya?”. Entonces juntamos veinte trucos que de verdad usan los kits de phishing: campos escondidos, letras de otro alfabeto que se ven iguales, mandarlo a un bot de Telegram… Sin Tlapixqui, los veinte le llegan al atacante.» |
+| **1:40–1:55** · Con Tlapixqui | `Alt+Tab` a la ventana A, `Ctrl+2` (captura 18/20) | «Con Tlapixqui paramos dieciocho. Los dos que se nos escapan están escritos en el repositorio. Preferimos decirlo nosotros antes de que nos lo encuentren.» |
+| **1:55–2:25** · El negocio | Clic en el ícono de Tlapixqui para abrir el menú | «Esto es lo que ve el de sistemas. Lo instala en todas las compus en un día, y las primeras dos semanas solo mide, no bloquea nada. Al final le enseñamos al dueño cuántas CLABEs y RFCs se le habrían ido a donde no debían. Así vendemos. Cobramos por equipo al mes y llegamos a las PyMEs con quien ya les da soporte de TI. *(Opcional:)* En la versión de empresa, la lista de sitios peligrosos se actualiza diario, y nunca mandamos qué páginas visitas. Y con la nueva ley de datos personales, les toca proteger esto sí o sí.» |
+| **2:25–2:45** · Por qué nosotros | Cierra el menú | «¿Y por qué no un antivirus? Los antivirus conocen muchos más sitios malos que nosotros, y no queremos reemplazarlos. Pero ninguno sabe qué es una CLABE. Nosotros revisamos su dígito verificador, vemos a dónde va, y todo se queda en la computadora.» |
+| **2:45–3:00** · Cierre | `Ctrl+3` (remate) | «Encontrar el dato es lo fácil. Lo difícil es saber si debe salir. Estamos buscando un despacho contable para el primer piloto. Soy [tu nombre], esto es Tlapixqui. Gracias.» |
+
+**Para que no suene leído (ni a IA):**
+
+- No te lo aprendas palabra por palabra. Apréndete el orden de las ideas y dilo como se lo contarías a un amigo.
+- Las pausas marcadas con «…» son para que el video alcance a mostrar el resultado; no las rellenes.
+- Si se te sale una muletilla o cambias una frase, no pasa nada. Lo que se oye a IA es el texto perfecto leído
+  con prisa.
+- Lo de «¿y ya?» es verdad y le da personalidad: dilo con humor, no a la defensiva.
 
 ### Si vas justo de tiempo
 
-1. Quita el *Confirmar* de la derecha (1:00–1:15): di solo «si aun así la envía: bloqueado».
-2. Acorta el negocio a: «Suscripción por equipo al mes para PyMEs y despachos; primera venta, un piloto gratis de dos semanas en modo sombra».
+1. Quita la última frase del bloqueo (1:00–1:15): «Si le saliera un aviso a cada rato, lo desinstalaba».
+2. Acorta el negocio a: «Cobramos por equipo al mes. La primera venta es un piloto gratis de dos semanas que solo mide».
 3. Nunca recortes el Red Team: es lo que convierte el «¿y ya?» en «ah, esto no es un regex».
 
 ### Durante las preguntas
