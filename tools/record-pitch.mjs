@@ -80,7 +80,11 @@ const CARDS = {
 };
 
 // Leyenda fija arriba al centro (la página no la ve como parte del sitio; es solo para el video)
+// Las leyendas en la página se apagaron: el video va de fondo mientras se narra, y los datos clave van como
+// subtítulos quemados al final (ver SUBS). Con --leyendas se vuelven a poner.
+const LEYENDAS = process.argv.includes('--leyendas');
 async function caption(page, text, where = 'top') {
+  if (!LEYENDAS) return;
   await page.evaluate(([t, w]) => {
     let el = document.getElementById('__cap');
     if (!el) {
@@ -244,6 +248,45 @@ for (const [i, s] of segments.entries()) {
 }
 const list = path.join(work, 'lista.txt');
 fs.writeFileSync(list, parts.map((p) => `file '${p.replace(/\\/g, '/')}'`).join('\n'));
+const CLEAN = path.join(ROOT, 'docs', 'pitch-video-limpio.mp4');
+execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', CLEAN]);
+console.log('Video sin subtítulos: ' + path.relative(ROOT, CLEAN));
+
+// ───── subtítulos con los datos clave (quemados en el video) ─────
+// Cortos, para leerse de un vistazo mientras se narra. Cada cifra sale de docs/ (ver docs/pitch.md).
+const SUBS = [
+  ['0:13', '0:24', '~70% de las mipymes no tiene responsable de ciberseguridad (Konfío)'],
+  ['0:26', '0:39', 'Misma CLABE · distinto destino'],
+  ['0:41', '0:57', 'Aviso antes de escribir · CLABE 0.9 × imitación 0.9 = 0.81'],
+  ['0:59', '1:07', 'Bloqueado: el dato no sale (modo demo: no se envía nada)'],
+  ['1:08', '1:14', 'Banco real: riesgo 0 → pasa sin molestar'],
+  ['1:16', '1:34', '20 técnicas reales de robo de datos · navegador sin Tlapixqui (acelerado)'],
+  ['1:35', '1:40', '0 de 20 detenidos: todo llegó al atacante'],
+  ['1:41', '1:49', 'Con Tlapixqui (acelerado)'],
+  ['1:50', '1:55', '18 de 20 detenidos · los 2 que pasan son límites publicados'],
+  ['1:56', '2:06', 'Se instala por GPO o Intune · modo sombra · 0 peticiones de red'],
+  ['2:08', '2:24', 'Piloto gratis de 2 semanas → suscripción por equipo al mes'],
+  ['2:26', '2:44', 'Valida CLABE con el catálogo de Banxico · 0.25% de falsos positivos en 40,000 sitios'],
+  ['2:46', '2:59', 'github.com/fabianluna08/tlapixqui'],
+];
+const ts = (m) => { const [mm, ss] = m.split(':').map(Number); return `0:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}.00`; };
+const ass = `[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dato,Segoe UI,32,&H00F3EDE6,&H00F3EDE6,&H200D0906,&H200D0906,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,34,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+${SUBS.map(([a, b, t]) => `Dialogue: 0,${ts(a)},${ts(b)},Dato,,0,0,0,,{\\fad(250,250)}${t}`).join('\n')}
+`;
+fs.writeFileSync(path.join(work, 'datos.ass'), ass, 'utf8');
 const OUT = path.join(ROOT, 'docs', 'pitch-video.mp4');
-execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', OUT]);
-console.log('Video: ' + path.relative(ROOT, OUT));
+// El filtro de subtítulos se corre dentro de la carpeta de trabajo para no pelear con «C:\» en la ruta.
+execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', CLEAN, '-vf', 'subtitles=datos.ass', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', OUT], { cwd: work });
+fs.copyFileSync(path.join(work, 'datos.ass'), path.join(ROOT, 'docs', 'pitch-subtitulos.ass'));
+console.log('Video con subtítulos: ' + path.relative(ROOT, OUT));

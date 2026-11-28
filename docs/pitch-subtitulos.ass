@@ -1,0 +1,25 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Dato,Segoe UI,32,&H00F3EDE6,&H00F3EDE6,&H200D0906,&H200D0906,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,34,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:13.00,0:00:24.00,Dato,,0,0,0,,{\fad(250,250)}~70% de las mipymes no tiene responsable de ciberseguridad (Konfío)
+Dialogue: 0,0:00:26.00,0:00:39.00,Dato,,0,0,0,,{\fad(250,250)}Misma CLABE · distinto destino
+Dialogue: 0,0:00:41.00,0:00:57.00,Dato,,0,0,0,,{\fad(250,250)}Aviso antes de escribir · CLABE 0.9 × imitación 0.9 = 0.81
+Dialogue: 0,0:00:59.00,0:01:07.00,Dato,,0,0,0,,{\fad(250,250)}Bloqueado: el dato no sale (modo demo: no se envía nada)
+Dialogue: 0,0:01:08.00,0:01:14.00,Dato,,0,0,0,,{\fad(250,250)}Banco real: riesgo 0 → pasa sin molestar
+Dialogue: 0,0:01:16.00,0:01:34.00,Dato,,0,0,0,,{\fad(250,250)}20 técnicas reales de robo de datos · navegador sin Tlapixqui (acelerado)
+Dialogue: 0,0:01:35.00,0:01:40.00,Dato,,0,0,0,,{\fad(250,250)}0 de 20 detenidos: todo llegó al atacante
+Dialogue: 0,0:01:41.00,0:01:49.00,Dato,,0,0,0,,{\fad(250,250)}Con Tlapixqui (acelerado)
+Dialogue: 0,0:01:50.00,0:01:55.00,Dato,,0,0,0,,{\fad(250,250)}18 de 20 detenidos · los 2 que pasan son límites publicados
+Dialogue: 0,0:01:56.00,0:02:06.00,Dato,,0,0,0,,{\fad(250,250)}Se instala por GPO o Intune · modo sombra · 0 peticiones de red
+Dialogue: 0,0:02:08.00,0:02:24.00,Dato,,0,0,0,,{\fad(250,250)}Piloto gratis de 2 semanas → suscripción por equipo al mes
+Dialogue: 0,0:02:26.00,0:02:44.00,Dato,,0,0,0,,{\fad(250,250)}Valida CLABE con el catálogo de Banxico · 0.25% de falsos positivos en 40,000 sitios
+Dialogue: 0,0:02:46.00,0:02:59.00,Dato,,0,0,0,,{\fad(250,250)}github.com/fabianluna08/tlapixqui
