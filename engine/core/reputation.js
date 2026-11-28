@@ -19,13 +19,13 @@
   const D = NS.data;
 
   const R = {
-    threat: 1.0, impersonation: 0.9, exfil: 0.9, dga: 0.7, ip: 0.7, hosting: 0.6, insecure: 0.5, idn: 0.5,
+    threat: 1.0, impersonation: 0.9, exfil: 0.9, insecureOfficial: 0.7, dga: 0.7, ip: 0.7, hosting: 0.6, insecure: 0.5, idn: 0.5,
     unknown: 0.4, intranet: 0.2, popular: 0.1, verified: 0.0, processor: 0.0, gov: 0.0, local: 0.0,
   };
 
   // Nombre corto para la línea de cálculo («CLABE 0.9 × imitación 0.9 = 0.81»)
   const SHORT = {
-    threat: 'lista de amenazas', impersonation: 'imitación', exfil: 'canal de exfiltración', dga: 'DGA', ip: 'IP directa',
+    threat: 'lista de amenazas', impersonation: 'imitación', insecureOfficial: 'oficial sin cifrar', exfil: 'canal de exfiltración', dga: 'DGA', ip: 'IP directa',
     hosting: 'hosting de usuarios', insecure: 'sin cifrar', idn: 'punycode', unknown: 'desconocido',
     intranet: 'red interna', popular: 'popular', verified: 'verificado', processor: 'procesador de pagos',
     gov: 'gobierno', local: 'tu equipo', policyAllow: 'permitido por política', policyBlock: 'bloqueado por política',
@@ -300,7 +300,9 @@
     }
     const reg = parsed.registrable;
     if (!reg) {
-      add({ id: 'unknown', risk: R.unknown, chip: 'Dominio desconocido', reason: `${host} no tiene un dominio registrable` });
+      // El nombre completo es un sufijo público (p. ej. httpbin.org o un servicio que reparte subdominios):
+      // no hay un dueño único al que atribuirlo.
+      add({ id: 'unknown', risk: R.unknown, chip: 'Dominio desconocido', reason: `${host} es un servicio compartido sin un dueño identificable, y ninguna lista lo conoce` });
       return finish(out);
     }
     out.registrable = reg;
@@ -338,6 +340,14 @@
     const processor = D.paymentProcessors && D.paymentProcessors[reg];
     const govSuffix = Object.keys(D.restrictedSuffixes || {}).find((s) => reg.endsWith('.' + s));
 
+    // Dominio oficial pero sin cifrar: el nombre es el correcto, pero sin HTTPS nada garantiza que del otro lado
+    // esté el banco (DNS envenenado, Wi-Fi público, proxy). Un banco o el SAT nunca piden datos por http.
+    const officialName = brand ? brand.name : processor || (govSuffix ? 'un dominio .' + govSuffix : null);
+    if (!threat && !hosting && !exfil && officialName && u.protocol === 'http:' && !lab) {
+      add({ id: 'insecureOfficial', risk: R.insecureOfficial, chip: 'Oficial sin cifrar',
+        reason: `${reg} es de ${officialName}, pero la conexión no está cifrada (http): alguien en la red, por ejemplo con un DNS falso o un Wi-Fi público, podría estar haciéndose pasar por él` });
+      return finish(out);
+    }
     if (!threat && !hosting && !exfil) {
       if (brand) { out.verified = true; add({ id: 'verified', risk: R.verified, chip: 'Dominio verificado', reason: `${reg} es el dominio oficial de ${brand.name}` }); return finish(out); }
       if (processor) { out.verified = true; add({ id: 'processor', risk: R.processor, chip: 'Procesador de pagos', reason: `${reg} es ${processor}, un procesador de pagos reconocido` }); return finish(out); }

@@ -290,6 +290,21 @@
   }
 
   /**
+   * ¿El nombre de un campo de red dice que es una tarjeta? («cc», «cardNumber», «numero_tarjeta», «pan»…)
+   * En envíos de fondo (fetch, XHR, WebSocket…) un número que pasa Luhn y nadie escribió suele ser un ID
+   * (de dispositivo, de video…): solo cuenta como tarjeta si la persona la tecleó o si la llave lo dice.
+   */
+  const CARD_WORDS = new Set(['cc', 'ccn', 'ccnum', 'card', 'cards', 'cardnumber', 'cardno', 'creditcard', 'credit', 'debit',
+    'tarjeta', 'tarjetas', 'numtarjeta', 'pan', 'visa', 'mastercard', 'amex', 'tdc', 'tdd']);
+  function cardContext(name) {
+    if (!name) return false;
+    const words = String(name).replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().split(/[^a-z0-9]+/);
+    return words.some((w) => CARD_WORDS.has(w) || CARD_WORDS.has(w.replace(/\d+$/, '')));
+  }
+  const CARD_TEXT = /\b(tarjeta|card|cc|cvv|cvc|visa|mastercard|amex|cr[eé]dito|d[eé]bito|vencimiento|expir)/i;
+  function cardTextContext(text) { return CARD_TEXT.test(String(text || '')); }
+
+  /**
    * Escanea campos de un formulario (o de un cuerpo ya separado en pares nombre/valor).
    * fields: [{ name, value, type, hidden }] en el orden del DOM.
    */
@@ -343,7 +358,7 @@
   NS.detectors = {
     LABELS, SENSITIVITY, COMPLIANCE,
     luhn, cardBrand, checkCard, clabeCheckDigit, checkClabe,
-    curpCheckDigit, checkCurp, rfcCheckDigit, checkRfc, checkNss, checkIne, nssContext,
+    curpCheckDigit, checkCurp, rfcCheckDigit, checkRfc, checkNss, checkIne, nssContext, cardContext, cardTextContext,
     checkValue, scanText, scanFields, digitChains, pickFromParts,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = NS.detectors;
