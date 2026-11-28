@@ -25,6 +25,15 @@ test('tarjeta: Luhn + marca', () => {
   assert.equal(D.checkCard('4242424242424'), null, '13 dígitos con Luhn inválido');
 });
 
+test('tarjeta en envíos de fondo: la llave dice si es tarjeta o un ID', () => {
+  for (const n of ['cc', 'cc1', 'cardNumber', 'card_number', 'pago.tarjeta', 'numero-tarjeta', 'pan', 'creditCard'])
+    assert.ok(D.cardContext(n), n);
+  for (const n of ['device_id', 'item_id', 'aid', 'company', 'pantalla', 'ts', 'cuerpo', 'video.id', 'accent'])
+    assert.equal(D.cardContext(n), false, n);
+  assert.ok(D.cardTextContext('Nueva víctima\nTarjeta: 4242…'));
+  assert.equal(D.cardTextContext('{"device_id":5412345678901234,"ts":1764300000}'), false);
+});
+
 test('CLABE: dígito 3-7-1 + catálogo de bancos', () => {
   const ok = D.checkClabe(clabe);
   assert.ok(ok);

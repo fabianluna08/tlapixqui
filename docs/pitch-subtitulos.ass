@@ -21,5 +21,6 @@ Dialogue: 0,0:01:41.00,0:01:49.00,Dato,,0,0,0,,{\fad(250,250)}Con Tlapixqui (ace
 Dialogue: 0,0:01:50.00,0:01:55.00,Dato,,0,0,0,,{\fad(250,250)}18 de 20 detenidos · los 2 que pasan son límites publicados
 Dialogue: 0,0:01:56.00,0:02:06.00,Dato,,0,0,0,,{\fad(250,250)}Se instala por GPO o Intune · modo sombra · 0 peticiones de red
 Dialogue: 0,0:02:08.00,0:02:24.00,Dato,,0,0,0,,{\fad(250,250)}Piloto gratis de 2 semanas → suscripción por equipo al mes
-Dialogue: 0,0:02:26.00,0:02:44.00,Dato,,0,0,0,,{\fad(250,250)}Valida CLABE con el catálogo de Banxico · 0.25% de falsos positivos en 40,000 sitios
+Dialogue: 0,0:02:26.00,0:02:32.00,Dato,,0,0,0,,{\fad(250,250)}Sitio real (httpbin.org) · Tlapixqui apagado → la tarjeta sale tal cual
+Dialogue: 0,0:02:33.00,0:02:44.00,Dato,,0,0,0,,{\fad(250,250)}Tlapixqui prendido → la tarjeta no sale
 Dialogue: 0,0:02:46.00,0:02:59.00,Dato,,0,0,0,,{\fad(250,250)}github.com/fabianluna08/tlapixqui

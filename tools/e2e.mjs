@@ -117,6 +117,20 @@ if (!only || only === 'enforce') {
   await page.click('button[type=submit]');
   await sleep(600);
   check('Formulario sin datos sensibles pasa sin aviso', arrivedFor('banorte.com.localhost').length === 1);
+  // Telemetría de fondo: un ID numérico que pasa Luhn no es una tarjeta (caso real en tiktok.com → tiktokv.com)
+  await page.goto(`${BASE}/derecha`);
+  clearLog();
+  const TEL =`http://telemetria-ejemplo.localhost:${PORT}/api/log`;
+  const xhr = (body) => page.evaluate(([u, b]) => { const x = new XMLHttpRequest(); x.open('POST', u); x.setRequestHeader('Content-Type', 'application/json'); x.send(b); }, [TEL, body]);
+  await xhr(JSON.stringify({ device_id: '5555555555554444', ts: 1764300000 }));
+  await sleep(700);
+  check('Telemetría: un ID que pasa Luhn y nadie escribió no da aviso', arrivedFor('telemetria-ejemplo.localhost').length === 1 && (await overlayCount(page)) === 0);
+  clearLog();
+  await page.fill('#dato', '5555 5555 5555 4444');
+  await xhr(JSON.stringify({ device_id: '5555555555554444' }));
+  await sleep(700);
+  check('Telemetría: si la persona escribió esa tarjeta, sí se detiene', arrivedFor('telemetria-ejemplo.localhost').length === 0 && (await overlayCount(page)) === 1);
+  await page.keyboard.press('Escape');
   await page.close();
 }
 

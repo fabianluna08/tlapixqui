@@ -60,8 +60,24 @@
     for (const r of recentPasswords) if (r.value.length >= 6 && !out.some((o) => o.value === r.value)) out.push({ type: 'password', value: r.value, detail: 'Contraseña' });
     return out;
   }
+  // Dígitos que la persona tecleó, pegó o autocompletó (eventos reales). Sirve para no confundir un ID numérico
+  // de telemetría con una tarjeta: en envíos de fondo, la tarjeta cuenta si se escribió aquí o si la llave lo dice.
+  const typedDigits = []; // [{el, digits}], en orden
+  function rememberDigits(t) {
+    const d = String(t.value || '').replace(/\D/g, '');
+    const i = typedDigits.findIndex((r) => r.el === t);
+    if (i !== -1) typedDigits.splice(i, 1);
+    if (d.length >= 4) typedDigits.push({ el: t, digits: d });
+    if (typedDigits.length > 20) typedDigits.shift();
+  }
+  function typedCard(value) {
+    if (!typedDigits.length) return false;
+    return typedDigits.some((r) => r.digits.indexOf(value) !== -1) || typedDigits.map((r) => r.digits).join('').indexOf(value) !== -1;
+  }
   window.addEventListener('input', (e) => {
     const t = e.target;
+    const src = (e.composedPath && e.composedPath()[0]) || t; // un campo dentro de Shadow DOM llega retargeteado
+    if (e.isTrusted && src && (src.tagName === 'INPUT' || src.tagName === 'TEXTAREA') && src.type !== 'password') rememberDigits(src);
     if (t && t.tagName === 'INPUT' && t.type === 'password') {
       const i = recentPasswords.findIndex((r) => r.el === t);
       if (i !== -1) recentPasswords.splice(i, 1);
@@ -149,7 +165,14 @@
     const b = req.body || {};
     if (b.type === 'text' && b.text) fields.push(...fieldsFromText(b.text).fields);
     else if (b.type === 'form' && b.entries) for (const [k, v, t] of b.entries) fields.push({ name: k, value: v, type: t === 'password' ? 'password' : undefined });
-    return D.scanFields(fields, { taints: taints() });
+    const rawText = b.type === 'text' && b.text ? String(b.text) : '';
+    // Tarjeta en un envío de fondo: solo si la persona la escribió, si la llave o el texto hablan de tarjeta, o si
+    // alguien la disfrazó (base64, URL, dígitos de ancho completo, espacios invisibles): un ID de telemetría no se esconde.
+    const rawOf = new Map(fields.map((x) => [x.name, String(x.value == null ? '' : x.value)]));
+    const disguised = (f) => f.via.length > 0 || f.fields.some((n) => /[０-９​-‍⁠﻿­]/.test(rawOf.get(n) || ''));
+    return D.scanFields(fields, { taints: taints() }).filter((f) => f.type !== 'card' || typedCard(f.value) || disguised(f) ||
+      f.fields.some((n) => D.cardContext(n) || ((n === 'cuerpo' || n === 'ruta' || n === '#') && D.cardTextContext(rawText || req.url))) ||
+      (!f.fields.length && D.cardTextContext(rawText)));
   }
 
   // ───────────────────────── decisión y avisos ─────────────────────────

@@ -214,9 +214,53 @@ await record(ext.context, 12, async (page, start) => {
   await sleep(12300);
 });
 
-// 2:07–2:25 · Negocio · 2:25–2:45 · Comparación
+// 2:07–2:25 · Negocio
 await record(ext.context, 18, async (page, start) => { await page.setContent(CARDS.negocio); await sleep(300); start(); await sleep(18300); });
-await record(ext.context, 20, async (page, start) => { await page.setContent(CARDS.comparacion); await sleep(300); start(); await sleep(20300); });
+
+// 2:25–2:45 · Apagado / prendido en un sitio real (httpbin.org devuelve lo que recibe). Prueba de que no es una
+// página armada para la demo: el interruptor de chrome://extensions decide si la tarjeta sale o no.
+const OFFON = { onAt: 0, segIndex: segments.length };
+await record(ext.context, 20, async (page, start, end) => {
+  const zoom = (z) => page.evaluate((v) => { document.body.style.zoom = v; }, z).catch(() => {});
+  const setEnabled = async (on) => {
+    await page.goto('chrome://extensions');
+    await sleep(500);
+    await zoom(1.35);
+    await sleep(900);
+    const t = page.locator(`extensions-item#${ext.extensionId} #enableToggle`);
+    if ((await t.evaluate((e) => e.checked)) !== on) await t.click();
+    await sleep(1300);
+  };
+  const sendCard = async () => {
+    await page.goto('https://httpbin.org/forms/post');
+    await zoom(1.5);
+    await page.fill('input[name=custname]', 'Prueba Tlapixqui');
+    await page.click('textarea[name=comments]');
+    await page.keyboard.type('Tarjeta 4111 1111 1111 1111', { delay: 15 });
+    await sleep(300);
+    await page.click('form button');
+  };
+  await page.goto('chrome://extensions');
+  await sleep(500);
+  await zoom(1.35);
+  await sleep(500);
+  const t0 = Date.now();
+  start();
+  await sleep(1200);
+  await setEnabled(false);
+  await sendCard();
+  await page.waitForURL(/httpbin\.org\/post/, { timeout: 15000 }).catch(() => {});
+  // La respuesta de httpbin: se baja hasta «form» y se resalta la tarjeta que le llegó (la busca el navegador).
+  await zoom(1.9);
+  await page.evaluate(() => { window.scrollTo(0, document.documentElement.scrollHeight); window.find('Tarjeta 4111 1111 1111 1111'); }).catch(() => {});
+  await sleep(5500);
+  OFFON.onAt = (Date.now() - t0) / 1000;
+  await setEnabled(true);
+  await sendCard();
+  await page.locator('dnss-shield-overlay').waitFor({ timeout: 8000 }).catch(() => {});
+  await sleep(1500);
+  end();
+}, 3);
 
 // 2:45–3:00 · Cierre
 await record(ext.context, 15, async (page, start) => {
@@ -244,6 +288,7 @@ for (const [i, s] of segments.entries()) {
     '-vf', `setpts=${k.toFixed(4)}*PTS,tpad=stop_mode=clone:stop_duration=30,fps=30,scale=1280:720,format=yuv420p`,
     '-t', String(s.dur), '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', out]);
   parts.push(out);
+  s.k = k;
   console.log(`segmento ${i + 1}: ${s.dur}s${k < 1 ? ` (acelerado ×${(1 / k).toFixed(1)})` : ''}`);
 }
 const list = path.join(work, 'lista.txt');
@@ -251,6 +296,16 @@ fs.writeFileSync(list, parts.map((p) => `file '${p.replace(/\\/g, '/')}'`).join(
 const CLEAN = path.join(ROOT, 'docs', 'pitch-video-limpio.mp4');
 execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', CLEAN]);
 console.log('Video sin subtítulos: ' + path.relative(ROOT, CLEAN));
+
+// Momento exacto (en el video final) en que se vuelve a prender la extensión, para partir los subtítulos ahí.
+{
+  const segStart = segments.slice(0, OFFON.segIndex).reduce((a, s) => a + s.dur, 0);
+  const on = Math.round(segStart + OFFON.onAt * segments[OFFON.segIndex].k);
+  const mmss = (x) => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+  OFFON.sub1End = mmss(on - 1);
+  OFFON.sub2Start = mmss(on);
+  console.log(`apagado/prendido: se prende en ${mmss(on)}`);
+}
 
 // ───── subtítulos con los datos clave (quemados en el video) ─────
 // Cortos, para leerse de un vistazo mientras se narra. Cada cifra sale de docs/ (ver docs/pitch.md).
@@ -266,7 +321,8 @@ const SUBS = [
   ['1:50', '1:55', '18 de 20 detenidos · los 2 que pasan son límites publicados'],
   ['1:56', '2:06', 'Se instala por GPO o Intune · modo sombra · 0 peticiones de red'],
   ['2:08', '2:24', 'Piloto gratis de 2 semanas → suscripción por equipo al mes'],
-  ['2:26', '2:44', 'Valida CLABE con el catálogo de Banxico · 0.25% de falsos positivos en 40,000 sitios'],
+  ['2:26', OFFON.sub1End, 'Sitio real (httpbin.org) · Tlapixqui apagado → la tarjeta sale tal cual'],
+  [OFFON.sub2Start, '2:44', 'Tlapixqui prendido → la tarjeta no sale'],
   ['2:46', '2:59', 'github.com/fabianluna08/tlapixqui'],
 ];
 const ts = (m) => { const [mm, ss] = m.split(':').map(Number); return `0:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}.00`; };

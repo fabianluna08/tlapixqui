@@ -300,7 +300,9 @@
     }
     const reg = parsed.registrable;
     if (!reg) {
-      add({ id: 'unknown', risk: R.unknown, chip: 'Dominio desconocido', reason: `${host} no tiene un dominio registrable` });
+      // El nombre completo es un sufijo público (p. ej. httpbin.org o un servicio que reparte subdominios):
+      // no hay un dueño único al que atribuirlo.
+      add({ id: 'unknown', risk: R.unknown, chip: 'Dominio desconocido', reason: `${host} es un servicio compartido sin un dueño identificable, y ninguna lista lo conoce` });
       return finish(out);
     }
     out.registrable = reg;
