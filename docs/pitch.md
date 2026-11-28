@@ -84,14 +84,16 @@ O ábrelo en un editor (Clipchamp, CapCut) y graba la voz ahí mismo.
 
 ## Pitch de 3 minutos (una persona)
 
-Lo dices tú solo, con la demo en vivo. Unas 330 palabras habladas: a ritmo tranquilo caben en 3:00 con las pausas de
-la demo. Ensáyalo con cronómetro dos veces; si te pasas, recorta lo marcado como *(opcional)*.
+Lo narras tú solo sobre el video (`docs/pitch-video.mp4`), que corre de fondo con los datos clave en subtítulos.
+Unas 330 palabras habladas: a ritmo tranquilo caben en 3:00. Ensáyalo con cronómetro y con el video dos veces; si te
+pasas, recorta lo marcado como *(opcional)*. La columna «Qué haces» y la preparación de abajo solo aplican si te
+piden demo en vivo.
 
 **Por qué se ve «fácil» y cómo evitarlo:** una ventana roja al enviar un formulario parece un regex y un `alert()`.
 El Red Team hace visible lo difícil: 20 formas reales de sacar una CLABE, sin protección todas llegan; con Tlapixqui
 se detienen 18 y las 2 que pasan las dices tú.
 
-### Preparación (10 minutos antes)
+### Preparación (solo si hay demo en vivo, 10 minutos antes)
 
 Todo abierto y en orden, para no buscar nada en vivo:
 
@@ -138,11 +140,11 @@ Todo abierto y en orden, para no buscar nada en vivo:
 
 1. **Problema** (para la empresa): la frase de arriba, el dato de CONDUSEF y la LFPDPPP 2025. Nombre: «Tlapixqui, “el que guarda” en náhuatl».
 2. **La idea:** `riesgo = sensibilidad del dato × riesgo del destino`, tres colores, ejemplos 0.81 y 0. «Un filtro DNS te dice a dónde vas; nosotros sabemos qué te están quitando.»
-3. **Demo en vivo.**
+3. **Demo:** el video (`docs/pitch-video.mp4`), o en vivo si lo permiten.
 4. **Por qué funciona** (una fila, un número):
    - Valida con dígito verificador CLABE (con catálogo de Banxico), tarjeta, CURP, RFC, NSS y clave de elector. Nadie más valida CLABE ni RFC.
-   - Red Team: 19 de 21 técnicas de robo de datos detenidas; sin la extensión llegan 19 de 19 (imagen: `docs/img/redteam-sin-extension.png` junto a `redteam-con-extension.png`).
-   - 0.2% de falsos positivos fuertes en 40 mil sitios legítimos.
+   - Red Team: 18 de 20 técnicas de robo de datos detenidas; sin la extensión llegan las 20 (imagen: `docs/img/redteam-sin-extension.png` junto a `redteam-con-extension.png`).
+   - 0.25% de falsos positivos fuertes en 40 mil sitios legítimos (99 sitios).
    - Ante un sitio que ninguna lista conoce, una CLABE o tarjeta casi nunca sale en silencio (0.1% de 1,146 dominios de phishing nuevos): como mínimo pide confirmación.
    - Ninguna petición de red: nada sale del equipo.
 5. **Para TI y el negocio:** se instala por GPO o Intune, modo sombra, sitios de confianza de la empresa, sin consola en la nube. Suscripción en tres planes (Gratis, Empresa por equipo al mes, Socio TI) y primera venta con un piloto gratis de 2 semanas en modo sombra. Para los empleados, una app gratis que revisa enlaces de SMS y WhatsApp.
@@ -158,7 +160,7 @@ Todo abierto y en orden, para no buscar nada en vivo:
 | ¿Y Microsoft Purview? | Purview no trae CLABE ni RFC, su CURP no valida dígito verificador y requiere licencias empresariales que una PyME no paga. Además, en Chrome documenta archivos, no lo que se escribe en formularios. |
 | ¿Y Netcraft, que es gratis? | Netcraft bloquea contraseñas y tarjetas que van a otro dominio y recopila los dominios que visitas. Nosotros cubrimos CLABE, CURP, RFC, NSS e INE, graduamos el riesgo del destino, avisamos antes de escribir y no mandamos nada a ningún lado. |
 | ¿Qué porcentaje de mi riesgo cubren de verdad? | El que pasa por el navegador de escritorio, que es donde nómina y finanzas capturan esos datos. No cubrimos llamadas, apps de escritorio ni archivos. Para Edge funciona igual (también es Chromium) y TI puede exigir Chrome o Edge por política. |
-| ¿Cuántas alertas al mes y cuántas falsas? | Para eso es el modo sombra: dos semanas midiendo sin bloquear. En laboratorio: 0.2% de falsos positivos fuertes en 40 mil sitios legítimos y 0% en los 10 mil más populares. Lo que se marque de más, TI lo agrega a sitios de confianza. |
+| ¿Cuántas alertas al mes y cuántas falsas? | Para eso es el modo sombra: dos semanas midiendo sin bloquear. En laboratorio: 0.25% de falsos positivos fuertes en 40 mil sitios legítimos y 0% en los 10 mil más populares. Lo que se marque de más, TI lo agrega a sitios de confianza. |
 | ¿Y si el sitio manda cada tecla por separado? | Ninguna petición lleva el dato completo. Por eso avisamos al dar clic en el campo, antes de la primera tecla, si el sitio ya es peligroso. Si la persona decide escribir de todos modos, el hueco sigue: es un límite declarado. |
 | ¿Esto no es solo regex? | El regex encuentra candidatos; los dígitos verificadores deciden. Una CLABE al azar pasa el dígito 1 de cada 10 veces, y además exigimos que el banco exista en el catálogo de Banxico. |
 | ¿Y si envían por fetch, WebSocket…? | Cubrimos formularios, fetch, XHR, sendBeacon, WebSocket, `form.submit()`, imágenes, `window.open`, `location.href` y Shadow DOM. El Red Team lo demuestra con llegada real al servidor. |
