@@ -61,13 +61,27 @@ const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(ROOT, 'pwa', '
 const card = (body, src = '') => `<!doctype html><meta charset="utf-8"><style>${css}</style><div class="w">${body}</div>${src ? `<div class="src">${src}</div>` : ''}`;
 
 const CARDS = {
-  problema1: card(`<div class="k">Fraude bancario en México</div><h1><span class="r">11,213</span> millones de pesos</h1><p>reclamados por posible fraude bancario en el primer semestre de 2026</p>`,
-    'Fuente: CONDUSEF, citada por Expansión (9 de octubre de 2026)'),
-  problema2: card(`<div class="k">Quién está más expuesto en una empresa</div><h2>Nómina y cuentas por pagar capturan <span class="a">CLABE</span>, <span class="a">RFC</span> y <span class="a">CURP</span> en el navegador todos los días.</h2><p>Basta un portal falso del banco o del SAT.</p>`),
-  negocio: card(`<div class="k">Modelo de negocio</div><h2>Suscripción por equipo al mes</h2><ul>
-    <li><b>PyMEs y despachos contables</b>, a través de su proveedor de TI</li>
-    <li>Se instala por política (GPO o Intune) <b>en un día</b></li>
-    <li>Primera venta: <b>piloto gratis de 2 semanas</b> en modo sombra</li>
+  qro: card(`<div class="k">Negocios en Querétaro</div><h1><span class="r">38.7%</span> fue víctima de un delito</h1><p>en 2025: <b>2.º lugar nacional</b> (el promedio del país es 25.9%).</p><p>Cada negocio afectado perdió en promedio <b>64,556 pesos</b>.</p>`,
+    'Fuente: INEGI, Encuesta Nacional de Victimización de Empresas (ENVE), 2025, citada por Publimetro Querétaro (11 nov 2026).'),
+  phishing: card(`<div class="k">Y ahora también en línea</div><h1><span class="r">312 mil</span> intentos de phishing al día</h1><p>114 millones en un año: México es el 2.º país de Latinoamérica, solo detrás de Brasil.</p>`,
+    'Fuente: Kaspersky, sep 2025 – sep 2026, citado por Expansión (10 nov 2026). Son intentos bloqueados, no víctimas.'),
+  dinero: card(`<div class="k">Y cuando funciona</div><h1><span class="r">11,213</span> millones de pesos</h1><p>reclamados a los bancos por posible fraude en el primer semestre de 2026.</p><p>De cada <b>100 pesos</b> reclamados por fraude, el banco devuelve <span class="r"><b>24</b></span>.</p>`,
+    'Fuentes: CONDUSEF vía Expansión (9 oct 2026); Buró de Entidades Financieras, 1.er trimestre 2026, vía El Imparcial (6 jul 2026).'),
+  pymes: card(`<div class="k">Las empresas</div><h1><span class="r">52.8%</span> de las PyMEs</h1><p>tuvo al menos un incidente cibernético en 2024.</p><p>A <b>75.5%</b> un ataque le podría parar la operación.</p>`,
+    'Fuente: unidad de investigación SILIKN, citada por La Crónica (31 ene 2026).'),
+  quien: card(`<div class="k">Querétaro: 8,797 pequeñas y medianas empresas · 50 parques industriales</div><h2>En cada una, nómina y cuentas por pagar capturan <span class="a">CLABE</span>, <span class="a">RFC</span> y <span class="a">CURP</span> en el navegador todo el día.</h2><p>El antivirus revisa el sitio. <b>Nadie revisa el dato antes de que salga.</b></p>`,
+    'Fuente: INEGI DENUE (jul 2026) y parques industriales (2024), en la ficha de Querétaro de la Secretaría de Economía (jul 2026).'),
+  solucion1: card(`<img class="logo" src="${logo}"><div class="k">La solución</div><h2>Tlapixqui revisa <span class="g">qué dato sale</span> y <span class="g">a dónde va</span>, antes de que salga.</h2>
+    <p style="font-size:34px;margin-top:10px"><b>riesgo</b> = qué tan delicado es el dato × qué tan peligroso es el destino</p>
+    <p>La misma CLABE pasa al banco real y se bloquea en la página que lo imita.</p>`),
+  solucion2: card(`<div class="k">Cómo lo hace</div><ul>
+    <li><b>Reconoce datos mexicanos de verdad:</b> CLABE con catálogo de Banxico, tarjeta, RFC, CURP, NSS e INE, con dígito verificador</li>
+    <li><b>Califica el destino:</b> imitación de marcas, 392 mil dominios de phishing, dominios generados</li>
+    <li><b>Avisa antes de escribir</b> si el sitio ya es peligroso</li>
+    <li><b>Todo en la computadora:</b> cero peticiones a servidores</li></ul>`),
+  negocio: card(`<div class="k">Modelo de negocio · empezamos en Querétaro</div><h2>Suscripción por equipo al mes para PyMEs y despachos contables</h2><ul>
+    <li>Primeros clientes: las <b>8,797 PyMEs</b> de Querétaro y los proveedores de sus parques industriales</li>
+    <li>Primera venta: <b>piloto gratis de 2 semanas</b> que solo mide</li>
     <li>La nueva <b>LFPDPPP (2025)</b> exige medidas técnicas de seguridad</li></ul>`),
   comparacion: card(`<div class="k">Por qué Tlapixqui</div><table>
     <tr><th></th><th>Antivirus y Google</th><th>Tlapixqui</th></tr>
@@ -120,41 +134,24 @@ for (const p of ext.context.pages()) await p.close().catch(() => {});
 for (const p of plain.context.pages()) await p.close().catch(() => {});
 await setMode(ext.sw, 'demo');
 
-// 0:00–0:25 · El problema (dos tarjetas)
-await record(ext.context, 25, async (page, start) => {
-  await page.setContent(CARDS.problema1);
+// Tarjetas seguidas: [tarjeta, segundos]
+const cards = (list) => async (page, start) => {
+  await page.setContent(CARDS[list[0][0]]);
   await sleep(300); start();
-  await sleep(12500);
-  await page.setContent(CARDS.problema2);
-  await sleep(12700);
-});
+  for (const [i, [name, s]] of list.entries()) {
+    if (i) await page.setContent(CARDS[name]);
+    await sleep(s * 1000 + (i === list.length - 1 ? 300 : 0));
+  }
+};
 
-// 0:25–1:15 · La idea, antes de escribir, bloqueo y banco real (pantalla dividida, modo Demo)
-await record(ext.context, 50, async (page, start) => {
-  await page.goto(`${BASE}/split.html`);
-  await sleep(1200);
-  await caption(page, 'La misma CLABE. Lo único distinto: a dónde va.');
-  start();
-  const t = Date.now();
-  const at = async (s) => { const w = s * 1000 - (Date.now() - t); if (w > 0) await sleep(w); };
-  const [left, right] = page.frames().filter((f) => f !== page.mainFrame());
-  await at(15);                                   // 0:40
-  await caption(page, 'Antes de escribir');
-  await left.click('#dato');
-  await at(33);                                   // 0:58 «Entiendo el riesgo, escribir»
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Enter');
-  await at(35);                                   // 1:00
-  await caption(page, 'Si aun así la envía: bloqueado');
-  await left.click('button[type=submit]');
-  await at(43);                                   // 1:08
-  await page.keyboard.press('Escape');
-  await caption(page, 'El banco real: pasa sin molestar');
-  await right.click('button[type=submit]');
-  await at(50.3);
-});
+// 0:00–0:25 · Persona 1: el problema en cifras
+await record(ext.context, 25, cards([['qro', 12], ['phishing', 13]]));
+// 0:25–0:50 · Persona 2: el dinero y quién está expuesto en Querétaro
+await record(ext.context, 25, cards([['dinero', 12], ['quien', 13]]));
+// 0:50–1:20 · Persona 3: la solución
+await record(ext.context, 30, cards([['solucion1', 15], ['solucion2', 15]]));
 
-// 1:15–1:40 · Red Team sin protección (navegador SIN la extensión)
+// 1:20–1:45 · Persona 4: Red Team sin protección (navegador SIN la extensión)
 await record(plain.context, 25, async (page, start, end) => {
   await page.goto(RT);
   await sleep(1200);
@@ -173,7 +170,7 @@ await record(plain.context, 25, async (page, start, end) => {
   end();
 }, 5);
 
-// 1:40–1:55 · Red Team con Tlapixqui (modo Protección; cada aviso se cancela; acelerado para caber)
+// 1:45–2:00 · Red Team con Tlapixqui (modo Protección; cada aviso se cancela; acelerado para caber)
 await setMode(ext.sw, 'enforce');
 await record(ext.context, 15, async (page, start, end) => {
   await page.goto(RT);
@@ -199,28 +196,10 @@ await record(ext.context, 15, async (page, start, end) => {
   end();
 }, 5);
 
-// 1:55–2:07 · Lo que ve TI (el menú de la extensión)
-await ext.sw.evaluate(async () => {
-  const cur = (await chrome.storage.local.get('settings')).settings || {};
-  await chrome.storage.local.set({ settings: Object.assign(cur, { mode: 'enforce', myAllow: ['portal-nomina.example'], myBlock: ['sitio-raro.example'] }) });
-});
-await record(ext.context, 12, async (page, start) => {
-  await page.goto(`chrome-extension://${ext.extensionId}/popup/popup.html`);
-  await sleep(700);
-  // A 1.25× se lee bien en el video; se ve la parte de arriba (modo, Mis sitios y contador), que es lo que se narra.
-  await page.addStyleTag({ content: 'html{background:#06090D;min-height:100%;} body{margin:64px auto 0;border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);zoom:1.25;}' });
-  await caption(page, 'Lo que ve TI: modo, sitios de la empresa, contador sin datos personales');
-  start();
-  await sleep(12300);
-});
-
-// 2:07–2:25 · Negocio
-await record(ext.context, 18, async (page, start) => { await page.setContent(CARDS.negocio); await sleep(300); start(); await sleep(18300); });
-
-// 2:25–2:45 · Apagado / prendido en un sitio real (httpbin.org devuelve lo que recibe). Prueba de que no es una
+// 2:00–2:30 · Persona 5: apagado / prendido en un sitio real (httpbin.org devuelve lo que recibe). Prueba de que no es una
 // página armada para la demo: el interruptor de chrome://extensions decide si la tarjeta sale o no.
 const OFFON = { onAt: 0, segIndex: segments.length };
-await record(ext.context, 20, async (page, start, end) => {
+await record(ext.context, 30, async (page, start, end) => {
   const zoom = (z) => page.evaluate((v) => { document.body.style.zoom = v; }, z).catch(() => {});
   const setEnabled = async (on) => {
     await page.goto('chrome://extensions');
@@ -252,6 +231,11 @@ await record(ext.context, 20, async (page, start, end) => {
   await page.waitForURL(/httpbin\.org\/post/, { timeout: 15000 }).catch(() => {});
   // La respuesta de httpbin: se baja hasta «form» y se resalta la tarjeta que le llegó (la busca el navegador).
   await zoom(1.9);
+  // Se tapa la IP pública con la que salió la petición (httpbin la devuelve en «origin»): no debe quedar en el video.
+  await page.evaluate(() => {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) n.nodeValue = n.nodeValue.replace(/("origin":\s*")[^"]*"/g, '$1(IP oculta)"');
+  }).catch(() => {});
   await page.evaluate(() => { window.scrollTo(0, document.documentElement.scrollHeight); window.find('Tarjeta 4111 1111 1111 1111'); }).catch(() => {});
   await sleep(5500);
   OFFON.onAt = (Date.now() - t0) / 1000;
@@ -262,13 +246,16 @@ await record(ext.context, 20, async (page, start, end) => {
   end();
 }, 3);
 
-// 2:45–3:00 · Cierre
-await record(ext.context, 15, async (page, start) => {
+// 2:30–2:42 · Persona 1: modelo de negocio (solo por encima)
+await record(ext.context, 12, cards([['negocio', 12]]));
+
+// 2:42–3:00 · Persona 1: cierre
+await record(ext.context, 18, async (page, start) => {
   await page.goto(`${BASE}/remate.html`);
   await sleep(900);
   await caption(page, 'Tlapixqui · github.com/fabianluna08/tlapixqui');
   start();
-  await sleep(15300);
+  await sleep(18300);
 });
 
 await ext.context.close();
@@ -310,20 +297,13 @@ console.log('Video sin subtítulos: ' + path.relative(ROOT, CLEAN));
 // ───── subtítulos con los datos clave (quemados en el video) ─────
 // Cortos, para leerse de un vistazo mientras se narra. Cada cifra sale de docs/ (ver docs/pitch.md).
 const SUBS = [
-  ['0:13', '0:24', '~70% de las mipymes no tiene responsable de ciberseguridad (Konfío)'],
-  ['0:26', '0:39', 'Misma CLABE · distinto destino'],
-  ['0:41', '0:57', 'Aviso antes de escribir · CLABE 0.9 × imitación 0.9 = 0.81'],
-  ['0:59', '1:07', 'Bloqueado: el dato no sale (modo demo: no se envía nada)'],
-  ['1:08', '1:14', 'Banco real: riesgo 0 → pasa sin molestar'],
-  ['1:16', '1:34', '20 técnicas reales de robo de datos · navegador sin Tlapixqui (acelerado)'],
-  ['1:35', '1:40', '0 de 20 detenidos: todo llegó al atacante'],
-  ['1:41', '1:49', 'Con Tlapixqui (acelerado)'],
-  ['1:50', '1:55', '18 de 20 detenidos · los 2 que pasan son límites publicados'],
-  ['1:56', '2:06', 'Se instala por GPO o Intune · modo sombra · 0 peticiones de red'],
-  ['2:08', '2:24', 'Piloto gratis de 2 semanas → suscripción por equipo al mes'],
-  ['2:26', OFFON.sub1End, 'Sitio real (httpbin.org) · Tlapixqui apagado → la tarjeta sale tal cual'],
-  [OFFON.sub2Start, '2:44', 'Tlapixqui prendido → la tarjeta no sale'],
-  ['2:46', '2:59', 'github.com/fabianluna08/tlapixqui'],
+  ['1:21', '1:39', '20 técnicas reales de robo de datos · navegador sin Tlapixqui (acelerado)'],
+  ['1:40', '1:45', '0 de 20 detenidos: todo llegó al atacante'],
+  ['1:46', '1:54', 'Con Tlapixqui (acelerado)'],
+  ['1:55', '2:00', '18 de 20 detenidos · los 2 que pasan son límites publicados'],
+  ['2:01', OFFON.sub1End, 'Sitio real (httpbin.org) · Tlapixqui apagado → la tarjeta sale tal cual'],
+  [OFFON.sub2Start, '2:29', 'Tlapixqui prendido → la tarjeta no sale'],
+  ['2:43', '2:59', 'github.com/fabianluna08/tlapixqui'],
 ];
 const ts = (m) => { const [mm, ss] = m.split(':').map(Number); return `0:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}.00`; };
 const ass = `[Script Info]

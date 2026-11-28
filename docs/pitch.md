@@ -23,7 +23,7 @@ En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te e
 
 | | |
 |---|---|
-| **Cliente** | Empresas medianas (50 a 500 equipos) y despachos contables: las áreas de finanzas, nómina, cuentas por pagar y RH |
+| **Cliente** | Empresas medianas (50 a 500 equipos) y despachos contables: las áreas de finanzas, nómina, cuentas por pagar y RH. **Primer mercado: Querétaro** (8,797 PyMEs y los proveedores de 50 parques industriales) |
 | **Quién decide y paga** | Director de finanzas o dueño, normalmente a través de su proveedor de TI (MSP) |
 | **Canal** | MSPs y despachos que atienden a muchas PyMEs: instalan por GPO o Intune en todos sus clientes |
 | **Por qué ahora** | Nueva LFPDPPP (DOF, 20 mar 2025): medidas de seguridad técnicas obligatorias y multas de 100 a 320,000 UMA |
@@ -31,6 +31,10 @@ En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te e
 | **Persona de ejemplo** | Coordinadora de nómina de una constructora con 200 empleados: sube CLABEs al portal del banco, RFCs al SAT, CURPs al IMSS, y recibe correos «del proveedor» con portales para «actualizar datos» |
 
 **Evidencia de que hay terreno** (citar la fuente si preguntan):
+- Kaspersky, sep 2025 – sep 2026: 114 millones de intentos de phishing bloqueados en México, 2.º de Latinoamérica (Expansión, 10 nov 2026).
+- CONDUSEF, 1.er trimestre 2026: de 5,201 mdp reclamados por fraude, los bancos devolvieron 1,265 (24 de cada 100) (El Imparcial, 6 jul 2026).
+- INEGI ENVE 2025: 38.7% de los negocios de Querétaro fue víctima de algún delito, 2.º lugar nacional (Publimetro Querétaro, 11 nov 2026).
+- INEGI DENUE (jul 2026): Querétaro tiene 8,797 pequeñas y medianas empresas y 50 parques industriales (ficha de la Secretaría de Economía).
 - CONDUSEF, 1er semestre 2026: 2.52 millones de reclamaciones por posible fraude, 11,213 mdp reclamados (Expansión, 9 oct 2026).
 - Hasta 45% de las empresas en México sufrió un intento o un fraude, y ~70% de las mipymes no tiene responsable de ciberseguridad (Konfío, citado por Publimetro, dic 2025).
 - Nadie más valida datos mexicanos: Microsoft Purview detecta la CURP solo por patrón, sin dígito verificador, y no trae CLABE ni RFC; Prisma Access Browser no documenta CLABE ni RFC (documentación oficial de cada uno).
@@ -61,82 +65,87 @@ En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te e
 ## Video del pitch (para enviar)
 
 `docs/pitch-video.mp4`: 3:00 exactos, 1280×720, sin audio, sincronizado con el guion de abajo para narrarlo encima.
-Se regenera con `node tools/record-pitch.mjs`. Todo lo que se ve es real: la extensión cargada, el laboratorio local
-y, en el Red Team «sin protección», un navegador que no tiene la extensión. Los dos Red Team van acelerados (está
-escrito en pantalla) y su marcador final se queda 5 segundos.
+Se regenera con `node tools/record-pitch.mjs`. Todo lo que se ve es real: la extensión cargada, el laboratorio local,
+el sitio real httpbin.org y, en el Red Team «sin protección», un navegador que no tiene la extensión. Los dos Red
+Team van acelerados (está escrito en pantalla) y su marcador final se queda 5 segundos. La IP pública que httpbin
+devuelve se tapa en el video.
 
-| Tiempo | En pantalla |
-|---|---|
-| 0:00–0:25 | Tarjetas: 11,213 mdp reclamados por fraude (CONDUSEF) → nómina y cuentas por pagar |
-| 0:25–0:40 | Pantalla dividida: «La misma CLABE. Lo único distinto: a dónde va» |
-| 0:40–1:00 | Clic en el campo CLABE → «Antes de escribir»; a los 0:58, *Entiendo el riesgo, escribir* |
-| 1:00–1:15 | *Confirmar* izquierda → bloqueado; a 1:08, *Confirmar* derecha → el banco real pasa |
-| 1:15–1:40 | Red Team sin Tlapixqui (acelerado) → 0/20 |
-| 1:40–1:55 | Red Team con Tlapixqui (acelerado) → 18/20 |
-| 1:55–2:07 | El menú: lo que ve TI |
-| 2:07–2:25 | Tarjeta: suscripción por equipo al mes |
-| 2:25–2:45 | Sitio real (httpbin.org): Tlapixqui apagado en `chrome://extensions` → la tarjeta llega y httpbin la devuelve; prendido → aviso y no sale |
-| 2:45–3:00 | Cierre: «Detectar el dato es lo fácil. Lo que decide es a dónde va» |
+| Tiempo | Quién | En pantalla |
+|---|---|---|
+| 0:00–0:25 | Persona 1 | Tarjetas: 38.7% de los negocios de Querétaro, víctimas de un delito en 2025 (INEGI) → 312 mil intentos de phishing al día (Kaspersky) |
+| 0:25–0:50 | Persona 2 | Tarjetas: 11,213 mdp reclamados y el banco devuelve 24 de cada 100 → 8,797 PyMEs y 50 parques industriales en Querétaro: nómina y cuentas por pagar |
+| 0:50–1:20 | Persona 3 | Tarjetas: la solución (dato × destino) y cómo lo hace |
+| 1:20–1:45 | Persona 4 | Red Team sin Tlapixqui (acelerado) → 0/20 |
+| 1:45–2:00 | Persona 4 | Red Team con Tlapixqui (acelerado) → 18/20 |
+| 2:00–2:30 | Persona 5 | Sitio real (httpbin.org): Tlapixqui apagado en `chrome://extensions` → la tarjeta llega; a las 2:12 se prende → aviso y no sale |
+| 2:30–2:42 | Persona 1 | Tarjeta: suscripción por equipo al mes, empezando en Querétaro |
+| 2:42–3:00 | Persona 1 | Cierre: «Detectar el dato es lo fácil. Lo que decide es a dónde va» |
 
-**Para ponerle tu voz:** graba la narración (celular o OBS) siguiendo el video y júntalos con
-`ffmpeg -i docs/pitch-video.mp4 -i voz.m4a -c:v copy -c:a aac -shortest pitch-final.mp4`.
-O ábrelo en un editor (Clipchamp, CapCut) y graba la voz ahí mismo.
+**Para ponerle la voz de los cinco:** cada quien graba su bloque en el celular viendo el video (que el primero
+cuente «3, 2, 1» para sincronizar), o graben todo de corrido en una sala callada con un solo celular pasándolo de
+mano en mano, que es más fácil. Luego:
+`ffmpeg -i docs/pitch-video.mp4 -i voz.m4a -c:v copy -c:a aac -shortest pitch-final.mp4`, o júntenlo en Clipchamp
+o CapCut.
 
-## Pitch de 3 minutos (una persona)
+## Pitch de 3 minutos (cinco voces)
 
-Lo narras tú solo sobre el video (`docs/pitch-video.mp4`), que corre de fondo con los datos clave en subtítulos.
-Unas 330 palabras habladas: a ritmo tranquilo caben en 3:00. Ensáyalo con cronómetro y con el video dos veces; si te
-pasas, recorta lo marcado como *(opcional)*. La columna «Qué haces» y la preparación de abajo solo aplican si te
-piden demo en vivo.
+**Reparto:** la Persona 1 abre y cierra, así que debe ser quien hable con más soltura. La Persona 4 debería ser quien
+más sepa del Red Team (es lo que más preguntan) y la Persona 5 quien pueda hacer la demo en vivo si se la piden.
+Cambien los nombres en la tabla y quédense cada quien con su bloque.
 
-**Por qué se ve «fácil» y cómo evitarlo:** una ventana roja al enviar un formulario parece un regex y un `alert()`.
-El Red Team hace visible lo difícil: 20 formas reales de sacar una CLABE, sin protección todas llegan; con Tlapixqui
-se detienen 18 y las 2 que pasan las dices tú.
+**El hilo:** problema con cifras reales (50 s) → solución (30 s) → prueba de que funciona: Red Team y sitio real
+(70 s) → negocio en una frase y cierre (30 s). Unas 400 palabras: ensáyenlo dos veces con el video y cronómetro.
+
+**Los relevos:** cada quien termina su bloque con una frase que le pasa la palabra al siguiente (ya está en el
+guion). No se presenten uno por uno al inicio: se come tiempo. Los nombres van al final.
 
 ### Preparación (solo si hay demo en vivo, 10 minutos antes)
 
-Todo abierto y en orden, para no buscar nada en vivo:
+| Dónde | Qué |
+|---|---|
+| Ventana A (**incógnito**, sin Tlapixqui) | `http://redteam.localhost:8787/redteam.html`, con *Limpiar* ya presionado |
+| Ventana B, pestaña 1 | La misma página del Red Team, con Tlapixqui en modo **Protección** |
+| Ventana B, pestaña 2 | `chrome://extensions` |
+| Ventana B, pestaña 3 | `https://httpbin.org/forms/post` |
 
-| Dónde | Qué | Cómo llegas |
-|---|---|---|
-| Ventana A, pestaña 1 | `http://banco-ejemplo.localhost:8787/split.html` (extensión en **modo Demo**) | `Ctrl+1` |
-| Ventana A, pestaña 2 | `docs/img/redteam-con-extension.png` (marcador 18/20) | `Ctrl+2` |
-| Ventana A, pestaña 3 | `http://banco-ejemplo.localhost:8787/remate.html` | `Ctrl+3` |
-| Ventana B (**incógnito**) | `http://redteam.localhost:8787/redteam.html`, con *Limpiar* ya presionado | `Alt+Tab` |
-
-- `npm run lab` corriendo. Ícono de Tlapixqui fijado en la barra de la ventana A.
-- En la ventana B **no** debe aparecer el ícono de Tlapixqui (si aparece, quítale el permiso de incógnito).
-- Recarga la pestaña 1 justo antes de empezar, para que no haya avisos previos aceptados.
-- Plan B: `docs/demo-respaldo.mp4` en otra pestaña. Si algo no responde en 5 segundos, no lo arregles: «les muestro
-  la grabación» y sigue el guion.
+- `npm run lab` corriendo. En la ventana A **no** debe aparecer el ícono de Tlapixqui.
+- Plan B: el video. Si algo no responde en 5 segundos, no lo arreglen: «les mostramos la grabación» y sigan.
 
 ### Guion
 
-| Tiempo | Qué haces | Qué dices |
+| Tiempo | Quién | Qué dice |
 |---|---|---|
-| **0:00–0:25** · El problema | Pestaña 1 a pantalla completa, sin tocar nada | «Nada más en la primera mitad de este año, la gente en México reclamó más de once mil millones de pesos por fraudes bancarios. Eso lo dice CONDUSEF. Y en una empresa, ¿quién corre más riesgo? No es el director. Es quien hace la nómina o les paga a los proveedores, porque se la pasa escribiendo CLABEs y RFCs. Le llega un correo con un portal falso del banco… y ya.» |
-| **0:25–0:40** · La idea | Señala las dos mitades | «Ella es esa persona. De los dos lados escribe la misma CLABE. Lo único que cambia es a dónde la manda. De eso se trata Tlapixqui, que en náhuatl quiere decir “el que guarda”.» |
-| **0:40–1:00** · Antes de escribir | Clic **dentro del campo CLABE** de la izquierda. Sale «ANTES DE ESCRIBIR» | «Fíjense: todavía no escribe nada y ya le salió el aviso. Este sitio se hace pasar por el banco, y hay páginas falsas que se roban cada tecla al momento, sin que le des enviar. Por eso avisamos antes. Ella dice “ya entendí” y escribe de todos modos.» Clic en *Entiendo el riesgo, escribir*. |
-| **1:00–1:15** · El bloqueo | Clic en *Confirmar* de la izquierda, luego en *Confirmar* de la derecha | «Le da enviar… y no sale. Se bloquea y le decimos por qué. A la derecha está el banco de verdad, y ahí no pasa nada. Si le saliera un aviso a cada rato, lo desinstalaba.» |
-| **1:15–1:40** · El Red Team | `Alt+Tab` a la ventana B. Clic en *Atacar todo*. Espera el marcador **0/20** | «La primera vez que lo enseñamos, nos dijeron: “¿y ya?”. Entonces juntamos veinte trucos que de verdad usan los kits de phishing: campos escondidos, letras de otro alfabeto que se ven iguales, mandarlo a un bot de Telegram… Sin Tlapixqui, los veinte le llegan al atacante.» |
-| **1:40–1:55** · Con Tlapixqui | `Alt+Tab` a la ventana A, `Ctrl+2` (captura 18/20) | «Con Tlapixqui paramos dieciocho. Los dos que se nos escapan están escritos en el repositorio. Preferimos decirlo nosotros antes de que nos lo encuentren.» |
-| **1:55–2:25** · El negocio | Clic en el ícono de Tlapixqui para abrir el menú | «Esto es lo que ve el de sistemas. Lo instala en todas las compus en un día, y las primeras dos semanas solo mide, no bloquea nada. Al final le enseñamos al dueño cuántas CLABEs y RFCs se le habrían ido a donde no debían. Así vendemos. Cobramos por equipo al mes y llegamos a las PyMEs con quien ya les da soporte de TI. *(Opcional:)* En la versión de empresa, la lista de sitios peligrosos se actualiza diario, y nunca mandamos qué páginas visitas. Y con la nueva ley de datos personales, les toca proteger esto sí o sí.» |
-| **2:25–2:45** · Es real | En `chrome://extensions` apaga Tlapixqui, manda la tarjeta de prueba en `httpbin.org/forms/post`; préndelo y repite | «Y para que vean que no es una página armada para la demo: este es un sitio real, que te regresa lo que le mandas. Apago Tlapixqui… y la tarjeta sale tal cual. Lo prendo, mando lo mismo… y ya no sale.» |
-| **2:45–3:00** · Cierre | `Ctrl+3` (remate) | «Encontrar el dato es lo fácil. Lo difícil es saber si debe salir. Estamos buscando un despacho contable para el primer piloto. Soy [tu nombre], esto es Tlapixqui. Gracias.» |
+| **0:00–0:25** · El problema | **Persona 1** | «Casi cuatro de cada diez negocios en Querétaro fueron víctimas de un delito el año pasado. Somos el segundo estado del país, según el INEGI, y cada negocio perdió en promedio sesenta y cuatro mil pesos. Y el crimen ya no solo entra por la puerta: en México hay trescientos doce mil intentos de phishing al día.» |
+| **0:25–0:50** · En la empresa | **Persona 2** | «Cuando funcionan, duele: en la primera mitad de este año se reclamaron más de once mil millones de pesos a los bancos por fraude, y de cada cien pesos el banco devolvió… veinticuatro. Aquí en Querétaro hay casi nueve mil pequeñas y medianas empresas y cincuenta parques industriales. En cada una, alguien de nómina o de pagos a proveedores escribe CLABEs, RFCs y CURPs todo el día. El antivirus revisa el sitio. Nadie revisa el dato antes de que salga.» |
+| **0:50–1:20** · La solución | **Persona 3** | «Para eso hicimos Tlapixqui, que en náhuatl quiere decir “el que guarda”. Es una extensión de Chrome que revisa dos cosas: qué dato sale y a dónde va. Reconoce CLABE, RFC, CURP y tarjeta con su dígito verificador, y califica el destino: si imita a un banco o si ya se sabe que es phishing. La misma CLABE pasa al banco real y se bloquea en la página falsa. Y todo se queda en tu computadora. Pero no nos crean a nosotros…» |
+| **1:20–2:00** · Red Team | **Persona 4** | «La primera vez que lo enseñamos nos dijeron: “¿y ya? Es una ventana roja”. Así que lo atacamos. Juntamos veinte trucos que usan los kits de phishing de verdad: campos escondidos, letras de otro alfabeto que se ven iguales, mandar el dato por WebSocket o a un bot de Telegram. Sin Tlapixqui… los veinte llegan al atacante. Con Tlapixqui… paramos dieciocho. Los dos que pasan están publicados en el repositorio: preferimos decirlo nosotros.» |
+| **2:00–2:30** · Es real | **Persona 5** | «¿Y si es una página armada para la demo? Este es httpbin, un sitio real que te regresa lo que le mandas. Apago Tlapixqui… mando una tarjeta… y aquí está, tal cual, del otro lado. Lo prendo, mando exactamente lo mismo… y ya no sale.» |
+| **2:30–3:00** · Negocio y cierre | **Persona 1** | «¿Cómo lo vendemos? Suscripción por equipo al mes. Empezamos aquí: las PyMEs de Querétaro, sus despachos contables y los proveedores de los parques industriales, con un piloto gratis de dos semanas que solo mide. Detectar el dato es lo fácil; lo que decide es a dónde va. Somos [nombres], de Querétaro, y esto es Tlapixqui. Gracias.» |
 
 **Para que no suene leído (ni a IA):**
 
-- No te lo aprendas palabra por palabra. Apréndete el orden de las ideas y dilo como se lo contarías a un amigo.
-- Las pausas marcadas con «…» son para que el video alcance a mostrar el resultado; no las rellenes.
-- Si se te sale una muletilla o cambias una frase, no pasa nada. Lo que se oye a IA es el texto perfecto leído
-  con prisa.
-- Lo de «¿y ya?» es verdad y le da personalidad: dilo con humor, no a la defensiva.
+- No se lo aprendan palabra por palabra. Apréndanse las cifras y el orden de las ideas, y díganlo como se lo
+  contarían a un amigo. Las cifras sí, exactas.
+- Las pausas marcadas con «…» son para que el video alcance a mostrar el resultado; no las rellenen.
+- La Persona 5 debe decir «lo prendo» justo cuando se ve el interruptor (2:12).
+- Lo de «¿y ya?» es verdad y le da personalidad: díganlo con humor, no a la defensiva.
 
-### Si vas justo de tiempo
+### Si van justos de tiempo
 
-1. Quita la última frase del bloqueo (1:00–1:15): «Si le saliera un aviso a cada rato, lo desinstalaba».
-2. Acorta el negocio a: «Cobramos por equipo al mes. La primera venta es un piloto gratis de dos semanas que solo mide».
-3. Nunca recortes el Red Team: es lo que convierte el «¿y ya?» en «ah, esto no es un regex».
+1. La Persona 1 quita «y cada negocio perdió en promedio sesenta y cuatro mil pesos».
+2. La Persona 3 quita «si imita a un banco o si ya se sabe que es phishing».
+3. Nunca recorten el Red Team ni el sitio real: es lo que convierte el «¿y ya?» en «ah, esto sí funciona».
+
+### De dónde sale cada cifra (por si preguntan)
+
+| Cifra | Fuente |
+|---|---|
+| 38.7% de los negocios de Querétaro fue víctima de algún delito en 2025 (nacional: 25.9%), 2.º lugar; pérdida promedio de 64,556 pesos por negocio | INEGI, ENVE, en Publimetro Querétaro (11 nov 2026). Ojo: son todos los delitos (sobre todo extorsión y robo), no solo fraude digital; por eso el guion dice «el crimen ya no solo entra por la puerta» |
+| 108,419 empresas en Querétaro: 99,622 micro, 7,192 pequeñas y 1,605 medianas (8,797 PyMEs); 50 parques industriales | INEGI DENUE (consulta jul 2026) y parques (2024), en la ficha de Querétaro de la Secretaría de Economía (jul 2026) |
+| 114 millones de intentos de phishing bloqueados en un año (≈312 mil al día), México 2.º de Latinoamérica | Kaspersky, sep 2025 – sep 2026, en Expansión (10 nov 2026). Son intentos bloqueados en sus usuarios, no víctimas |
+| 11,213 millones de pesos reclamados por posible fraude, 1.er semestre 2026 | CONDUSEF, en Expansión (9 oct 2026) |
+| El banco devuelve 24 de cada 100 pesos reclamados por fraude | Buró de Entidades Financieras de CONDUSEF, 1.er trimestre 2026 (5,201 mdp reclamados, 1,265 devueltos), en El Imparcial (6 jul 2026) |
+| 20 técnicas, 0/20 sin protección, 18/20 con Tlapixqui | Nuestro Red Team (`docs/e2e-report.json`) |
 
 ### Durante las preguntas
 
@@ -146,9 +155,9 @@ Todo abierto y en orden, para no buscar nada en vivo:
 
 ## Láminas de apoyo (si el formato pide presentación)
 
-1. **Problema** (para la empresa): la frase de arriba, el dato de CONDUSEF y la LFPDPPP 2025. Nombre: «Tlapixqui, “el que guarda” en náhuatl».
-2. **La idea:** `riesgo = sensibilidad del dato × riesgo del destino`, tres colores, ejemplos 0.81 y 0. «Un filtro DNS te dice a dónde vas; nosotros sabemos qué te están quitando.»
-3. **Demo:** el video (`docs/pitch-video.mp4`), o en vivo si lo permiten.
+1. **Problema en Querétaro:** 38.7% de los negocios víctimas de un delito en 2025 (2.º lugar nacional); 312 mil intentos de phishing al día en México; 11,213 mdp reclamados y el banco devuelve 24 de cada 100; 8,797 PyMEs y 50 parques industriales donde nómina y cuentas por pagar capturan CLABE, RFC y CURP.
+2. **La solución:** `riesgo = sensibilidad del dato × riesgo del destino`; la misma CLABE pasa al banco real y se bloquea en la falsa. Nombre: «Tlapixqui, “el que guarda” en náhuatl».
+3. **Prueba:** el Red Team (0/20 sin protección, 18/20 con Tlapixqui) y el sitio real apagado/prendido, en el video (`docs/pitch-video.mp4`) o en vivo.
 4. **Por qué funciona** (una fila, un número):
    - Valida con dígito verificador CLABE (con catálogo de Banxico), tarjeta, CURP, RFC, NSS y clave de elector. Nadie más valida CLABE ni RFC.
    - Red Team: 18 de 20 técnicas de robo de datos detenidas; sin la extensión llegan las 20 (imagen: `docs/img/redteam-sin-extension.png` junto a `redteam-con-extension.png`).
