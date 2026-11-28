@@ -52,6 +52,30 @@ En una línea: *«Un filtro DNS te dice a dónde vas. Nosotros sabemos qué te e
 - **Qué falta validar:** el precio y quién firma. Antes del pitch, pregúntenle a 2 o 3 contadores o proveedores de
   TI si lo pagarían y cuánto; «2 de 3 dijeron que sí» vale más que cualquier lámina.
 
+## Video del pitch (para enviar)
+
+`docs/pitch-video.mp4`: 3:00 exactos, 1280×720, sin audio, sincronizado con el guion de abajo para narrarlo encima.
+Se regenera con `node tools/record-pitch.mjs`. Todo lo que se ve es real: la extensión cargada, el laboratorio local
+y, en el Red Team «sin protección», un navegador que no tiene la extensión. Los dos Red Team van acelerados (está
+escrito en pantalla) y su marcador final se queda 5 segundos.
+
+| Tiempo | En pantalla |
+|---|---|
+| 0:00–0:25 | Tarjetas: 11,213 mdp reclamados por fraude (CONDUSEF) → nómina y cuentas por pagar |
+| 0:25–0:40 | Pantalla dividida: «La misma CLABE. Lo único distinto: a dónde va» |
+| 0:40–1:00 | Clic en el campo CLABE → «Antes de escribir»; a los 0:58, *Entiendo el riesgo, escribir* |
+| 1:00–1:15 | *Confirmar* izquierda → bloqueado; a 1:08, *Confirmar* derecha → el banco real pasa |
+| 1:15–1:40 | Red Team sin Tlapixqui (acelerado) → 0/20 |
+| 1:40–1:55 | Red Team con Tlapixqui (acelerado) → 18/20 |
+| 1:55–2:07 | El menú: lo que ve TI |
+| 2:07–2:25 | Tarjeta: suscripción por equipo al mes |
+| 2:25–2:45 | Tarjeta: comparación con antivirus y Google |
+| 2:45–3:00 | Cierre: «Detectar el dato es lo fácil. Lo que decide es a dónde va» |
+
+**Para ponerle tu voz:** graba la narración (celular o OBS) siguiendo el video y júntalos con
+`ffmpeg -i docs/pitch-video.mp4 -i voz.m4a -c:v copy -c:a aac -shortest pitch-final.mp4`.
+O ábrelo en un editor (Clipchamp, CapCut) y graba la voz ahí mismo.
+
 ## Pitch de 3 minutos (una persona)
 
 Lo dices tú solo, con la demo en vivo. Unas 330 palabras habladas: a ritmo tranquilo caben en 3:00 con las pausas de
@@ -89,7 +113,7 @@ Todo abierto y en orden, para no buscar nada en vivo:
 | **1:15–1:40** · El Red Team | `Alt+Tab` a la ventana B. Clic en *Atacar todo*. Espera el marcador **0/20** | «Ahora lo difícil. Estas son veinte técnicas reales que usan los kits de phishing para sacar los datos: campos ocultos, fetch, WebSocket, letras de otro alfabeto, bots de Telegram. Sin protección… todas llegan al atacante.» |
 | **1:40–1:55** · Con Tlapixqui | `Alt+Tab` a la ventana A, `Ctrl+2` (captura 18/20) | «Con Tlapixqui: dieciocho de veinte detenidas. Las dos que pasan, cifrado propio y una tecla por petición, las publicamos nosotros. Esto no es una expresión regular.» |
 | **1:55–2:25** · El negocio | Clic en el ícono de Tlapixqui para abrir el menú | «Esto es lo que ve TI. Se instala en todas las computadoras por política en un día, con modo sombra para medir antes de bloquear. Lo vendemos como suscripción por equipo al mes a PyMEs y despachos contables, a través de sus proveedores de TI. La primera venta es un piloto gratis de dos semanas que muestra cuántos datos habrían salido. Y la nueva ley de protección de datos obliga a las empresas a tener estas medidas.» |
-| **2:25–2:45** · Por qué nosotros | Cierra el menú | «Los antivirus y Google conocen más sitios maliciosos que nosotros; no los reemplazamos. Pero ninguno sabe qué es una CLABE o un RFC, y todos mandan tu navegación a sus servidores. Tlapixqui valida los datos mexicanos con su dígito verificador y no manda nada a ningún lado.» |
+| **2:25–2:45** · Por qué nosotros | Cierra el menú | «Los antivirus y Google conocen más sitios maliciosos que nosotros; no los reemplazamos. Pero ninguno sabe qué es una CLABE o un RFC, y todos consultan sus servidores. Tlapixqui valida los datos mexicanos con su dígito verificador, decide por el dato y el destino, y no manda nada a ningún lado.» |
 | **2:45–3:00** · Cierre | `Ctrl+3` (remate) | «Detectar el dato es lo fácil. Lo que decide es a dónde va. Buscamos un despacho o una empresa para el primer piloto. Soy [tu nombre], esto es Tlapixqui. Gracias.» |
 
 ### Si vas justo de tiempo
