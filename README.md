@@ -80,7 +80,7 @@ Detalle completo en [`docs/evaluacion.md`](docs/evaluacion.md).
 Requisitos: Chrome 116+ y Node 18+ (solo para el laboratorio y las pruebas; la extensión no lo necesita).
 
 1. **Cargar la extensión:** `chrome://extensions` → *Modo de desarrollador* → *Cargar descomprimida* → carpeta `extension/`.
-   El ID siempre es `lgomdhphngidkmobiplohhdaembhnocp` (el manifest trae `key`), útil para las políticas.
+   El ID al cargarla descomprimida siempre es `lgomdhphngidkmobiplohhdaembhnocp` (el manifest trae `key`). La versión de la Chrome Web Store tiene otro ID, `ifpbebfoljajphnekdgmmdbkaomjdmgg`, y es el que usan las políticas de `docs/politica/*-chrome.*`.
 2. **Levantar el laboratorio:** `npm run lab`
 3. **Elegir modo Demo** en el popup de la extensión (muestra el veredicto y nunca envía nada).
 4. Abrir **http://banco-ejemplo.localhost:8787/split.html** y dar clic en *Confirmar* de cada lado.
@@ -196,7 +196,7 @@ Díganlas antes de que se las pregunten.
 - **Reputación no es en tiempo real:** listas con fecha (la del popup) y popularidad de Alexa histórica (regenérenla con Tranco: `npm run data`).
 - **Un dominio nuevo y sin señales** queda en «avisar», no en bloquear. Una CLABE ahí da 0.36.
 - **Política administrada:** Chrome tarda en entregarla al arrancar; durante esos primeros segundos rige la configuración local.
-- Probado en Chromium/Chrome (MV3). No en Edge ni Firefox.
+- Probado en Chromium/Chrome (MV3). **Edge:** mismo motor y mismo paquete; guía, paquete y políticas en [`docs/edge.md`](docs/edge.md), con prueba en Edge real pendiente de correr (`npm run e2e:edge`). No en Firefox.
 
 ## Qué agregamos respecto al plan v2
 

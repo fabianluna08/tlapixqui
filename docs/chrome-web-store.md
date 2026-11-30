@@ -138,7 +138,7 @@ La extensión no hace peticiones de red; todo se evalúa en el navegador.
 
 ## Después de la aprobación
 
-1. El ID cambia: el de desarrollo (`lgomdhphngidkmobiplohhdaembhnocp`, fijo por la `key` del manifest) no sirve para la versión de la tienda. Reemplazarlo por el ID de la tienda en `docs/politica/windows-chrome.reg`, `linux-chrome.json` y `macos-chrome.mobileconfig`, y en el README.
+1. **Hecho:** el ID de la tienda es `ifpbebfoljajphnekdgmmdbkaomjdmgg` y ya está en `docs/politica/*-chrome.*` y en el README. El ID cambia: el de desarrollo (`lgomdhphngidkmobiplohhdaembhnocp`, fijo por la `key` del manifest) no sirve para la versión de la tienda. Reemplazarlo por el ID de la tienda en `docs/politica/windows-chrome.reg`, `linux-chrome.json` y `macos-chrome.mobileconfig`, y en el README.
 2. Cada versión nueva: subir `version` en `extension/manifest.json`, correr `npm run store` y subir el zip en el panel. Cada actualización pasa por revisión.
 
 ## Riesgos que conviene saber

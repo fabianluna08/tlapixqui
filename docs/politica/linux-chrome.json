@@ -1,7 +1,7 @@
 {
   "3rdparty": {
     "extensions": {
-      "lgomdhphngidkmobiplohhdaembhnocp": {
+      "ifpbebfoljajphnekdgmmdbkaomjdmgg": {
         "mode": "enforce",
         "allowOverride": false,
         "thresholds": { "block": 0.5, "warn": 0.3 },

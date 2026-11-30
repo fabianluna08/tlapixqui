@@ -1,0 +1,21 @@
+Windows Registry Editor Version 5.00
+
+; Política para Tlapixqui en Microsoft Edge (GPO o Intune con script / ADMX ingestion).
+; Los objetos son subclaves; las listas son subclaves con valores numerados "1", "2"…
+; Los umbrales con decimales (thresholds) van mejor por archivo JSON (Linux/macOS) o como texto.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\3rdparty\extensions\ID_DE_EDGE_ADDONS\policy]
+"mode"="enforce"
+"allowOverride"=dword:00000000
+"counters"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\3rdparty\extensions\ID_DE_EDGE_ADDONS\policy\allowDomains]
+"1"="intranet.miempresa.mx"
+"2"="erp.miempresa.mx"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\3rdparty\extensions\ID_DE_EDGE_ADDONS\policy\blockDomains]
+"1"="dominio-bloqueado.example"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\3rdparty\extensions\ID_DE_EDGE_ADDONS\policy\types]
+"password"=dword:00000001
+"curp"=dword:00000001
