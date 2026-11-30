@@ -145,7 +145,11 @@ const server = http.createServer(async (req, res) => {
 
   // Páginas de la demo
   const pageKey = u.pathname.replace(/^\/|\.html$/g, '');
-  if (req.method === 'GET' && PAGES[pageKey]) return send(res, 200, 'text/html; charset=utf-8', bankPage(pageKey, (host.split(':')[1] || PORT)));
+  if (req.method === 'GET' && PAGES[pageKey]) {
+    let html = bankPage(pageKey, (host.split(':')[1] || PORT));
+    if (u.searchParams.get('blank')) html = html.replace('<form id="f"', '<form id="f" target="_blank"'); // caso del bloqueador de ventanas
+    return send(res, 200, 'text/html; charset=utf-8', html);
+  }
 
   // Archivos estáticos (index, split, redteam, estilos)
   if (req.method === 'GET') {

@@ -8,7 +8,7 @@ Esfuerzo: **S** = una tarde · **M** = unos días · **L** = una a dos semanas.
 
 | Fase | Qué | Esfuerzo | Por qué primero |
 |---|---|---|---|
-| 1 | Rápidos y sin riesgo: #5 `target="_blank"`, #6 avisos en iframes, #9 política tardía | S + S + S | Defectos de uso reales, sin permisos nuevos |
+| 1 ✔ | Rápidos y sin riesgo: #5 `target="_blank"`, #6 avisos en iframes, #9 política tardía | S + S + S | Defectos de uso reales, sin permisos nuevos |
 | 2 | Red de seguridad en la red: #3 y #4 con `webRequest` | L | Cierra de golpe «otra puerta» y los service workers |
 | 3 | Datos al día: #7 lista firmada y #8 dominios recién registrados | M + M | Es lo que más mueve la detección de phishing nuevo |
 | 4 | Cifrado y teclas sueltas: #1 y #2 | M + M | Lo más difícil; se apoya en la fase 2 |
@@ -53,9 +53,11 @@ Esfuerzo: **S** = una tarde · **M** = unos días · **L** = una a dos semanas.
 **Se mide:** ataque `puerta-nueva` (p. ej. `fetch` obtenido de un `<iframe srcdoc>` o de `Worker`) que hoy llegaría; con la red debe cortarse a partir de la 2.ª petición. **L**
 
 ## 5. `target="_blank"` bloqueado por el bloqueador de ventanas
+**Estado (fase 1):** no se reproduce en el flujo de aprobación (pruebas e2e: la ventana se abre y el dato llega). Queda **sin verificar** contra el bloqueador real: Playwright lo apaga y no se pudo activar aquí. Probar a mano en Chrome, con un iframe de otro origen. Si falla, aplicar la idea de abajo.
 **Idea:** al aprobar, abrir una ventana en blanco **dentro del clic de aprobación** (hay gesto del usuario) y enviar el formulario hacia ella con `form.target`. **Se mide:** prueba e2e con formulario `_blank`. **S**
 
 ## 6. Avisos dentro de iframes chicos
+**Estado (fase 1): hecho.** Relevo por el service worker (`relay-show` / `overlay-show` / `relay-result`) para marcos < 560×420; con pruebas e2e.
 **Idea:** mandar el aviso al **marco superior** (`chrome.tabs.sendMessage` con `frameId: 0`) y devolver la decisión al iframe origen. **Se mide:** e2e con iframe de 200×100 y botón visible. **S**
 
 ## 7. Reputación no es en tiempo real
@@ -68,6 +70,7 @@ Esfuerzo: **S** = una tarde · **M** = unos días · **L** = una a dos semanas.
 **Se mide:** CLABE en dominio nuevo pasa de 0.36 a bloqueo en el conjunto de prueba; falsos positivos sobre sitios legítimos recientes (revisar con Tranco). **M**
 
 ## 9. Política administrada tarda en llegar
+**Estado (fase 1): hecho.** Respaldo en `storage.local`; `tests/background-policy.test.cjs` (5 pruebas; 4 fallan sin el arreglo).
 **Idea:** guardar la última política administrada en `chrome.storage.local` y aplicarla desde el arranque mientras `storage.managed` responde; la fresca la reemplaza. **Se mide:** arranque en frío con `allowOverride: false` no permite saltarse el aviso en los primeros segundos. **S**
 
 ## 10. Firefox

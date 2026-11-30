@@ -24,19 +24,34 @@ let managedCache = null;
 let managedPromise = null;
 let localCache = null;
 let localPromise = null;
+// Última política administrada que vimos. Se guarda en storage.local y rige desde el arranque mientras
+// storage.managed responde (puede tardar segundos): así «allowOverride: false» no se salta en esa ventana.
+let snapshotCache = null;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function loadManaged() {
   if (!managedPromise) {
     managedPromise = chrome.storage.managed.get(null)
-      .then((m) => { managedCache = m || {}; policyCache = null; })
-      .catch(() => { managedCache = {}; });
+      .then((m) => {
+        managedCache = m || {};
+        policyCache = null;
+        // Si el administrador quitó la política, el respaldo también se vacía (no queda una política fantasma).
+        if (JSON.stringify(managedCache) !== JSON.stringify(snapshotCache || {})) {
+          snapshotCache = managedCache;
+          chrome.storage.local.set({ managedSnapshot: managedCache }).catch(() => {});
+        }
+      })
+      .catch(() => { managedCache = snapshotCache || {}; });
   }
   return managedPromise;
 }
 function loadLocal() {
   if (!localPromise) {
-    localPromise = chrome.storage.local.get('settings')
-      .then((r) => { if (localCache === null) localCache = r.settings || {}; policyCache = null; })
+    localPromise = chrome.storage.local.get(['settings', 'managedSnapshot'])
+      .then((r) => {
+        if (localCache === null) localCache = r.settings || {};
+        if (snapshotCache === null) snapshotCache = r.managedSnapshot || {};
+        policyCache = null;
+      })
       .catch(() => { if (localCache === null) localCache = {}; });
   }
   return localPromise;
@@ -48,7 +63,8 @@ async function getPolicy() {
     await Promise.race([Promise.all([loadLocal(), loadManaged()]), sleep(120)]);
     waitedForStorage = true;
   }
-  const merged = NS.policy.merge(localCache || {}, managedCache || {});
+  // Mientras storage.managed no responde, rige el último respaldo conocido (no el vacío).
+  const merged = NS.policy.merge(localCache || {}, managedCache || snapshotCache || {});
   if (localCache !== null && managedCache !== null) policyCache = merged;
   return merged;
 }
@@ -208,9 +224,33 @@ async function handle(msg) {
   }
 }
 
+// Avisos de un iframe chico: se muestran en el marco superior y la respuesta vuelve al marco de origen.
+// El modelo del aviso lo arma nuestro content script (la página no puede mandar mensajes de la extensión);
+// el overlay escapa todo el texto.
+const toFrame = (sender, frameId, msg) => chrome.tabs.sendMessage(sender.tab.id, msg, { frameId });
+function relay(msg, sender, sendResponse) {
+  if (!sender.tab || typeof sender.frameId !== 'number') { sendResponse({ ok: false }); return false; }
+  const id = Number(msg.id);
+  if (msg.type === 'relay-show') {
+    toFrame(sender, 0, { type: 'overlay-show', id, frame: sender.frameId, model: msg.model })
+      .then((r) => sendResponse({ ok: !!(r && r.ok) })).catch(() => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg.type === 'relay-close') {
+    toFrame(sender, 0, { type: 'overlay-close', id, frame: sender.frameId }).catch(() => {});
+    sendResponse({ ok: true });
+    return false;
+  }
+  // relay-result: lo manda el marco superior; sale hacia el marco que pidió el aviso
+  toFrame(sender, Number(msg.frame) || 0, { type: 'relay-result', id, result: msg.result, why: msg.why }).catch(() => {});
+  sendResponse({ ok: true });
+  return false;
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // Solo aceptamos mensajes de nuestra propia extensión (content scripts y popup).
   if (sender.id !== chrome.runtime.id) return false;
+  if (msg && (msg.type === 'relay-show' || msg.type === 'relay-close' || msg.type === 'relay-result')) return relay(msg, sender, sendResponse);
   handle(msg).then(sendResponse, (e) => sendResponse({ error: String(e && e.message || e) }));
   return true;
 });

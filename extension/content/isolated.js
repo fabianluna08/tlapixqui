@@ -198,6 +198,52 @@
   }
   const enabledType = (t) => !config.types || config.types[t] !== false;
 
+  // ───────────────────────── aviso: en un iframe chico se muestra en el marco superior ─────────────────────────
+  const IS_TOP = window === window.top;
+  const tooSmall = () => !IS_TOP && (window.innerWidth < 560 || window.innerHeight < 420);
+  const relays = new Map();   // id → handlers, para los avisos que pedimos al marco superior
+  let relaySeq = 0;
+  const shown = new Map();    // (marco superior) clave frame:id → aviso abierto en nombre de un iframe
+
+  function showOverlay(model, handlers) {
+    if (!tooSmall()) return NS.overlay.show(model, handlers);
+    const id = ++relaySeq;
+    relays.set(id, handlers);
+    const local = () => { if (relays.delete(id)) NS.overlay.show(model, handlers); };
+    try {
+      chrome.runtime.sendMessage({ type: 'relay-show', id, model }).then((r) => { if (!r || !r.ok) local(); }).catch(local);
+    } catch (_) { local(); }
+    return { close() { if (relays.delete(id)) { try { chrome.runtime.sendMessage({ type: 'relay-close', id }).catch(() => {}); } catch (_) { /* nada */ } } } };
+  }
+
+  try {
+    chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+      if (sender.id !== chrome.runtime.id || !msg) return false;
+      if (msg.type === 'overlay-show' && IS_TOP) {
+        const key = msg.frame + ':' + msg.id;
+        const reply = (result, why) => { shown.delete(key); chrome.runtime.sendMessage({ type: 'relay-result', id: msg.id, frame: msg.frame, result, why }).catch(() => {}); };
+        const handle = NS.overlay.show(msg.model, { onSend: () => reply('send'), onCancel: (why) => reply('cancel', why) });
+        shown.set(key, handle);
+        sendResponse({ ok: true });
+        return false;
+      }
+      if (msg.type === 'overlay-close' && IS_TOP) {
+        const key = msg.frame + ':' + msg.id;
+        const h = shown.get(key);
+        shown.delete(key);
+        if (h && h.close) h.close();
+        return false;
+      }
+      if (msg.type === 'relay-result') {
+        const h = relays.get(msg.id);
+        relays.delete(msg.id);
+        if (h) { if (msg.result === 'send') h.onSend && h.onSend(); else h.onCancel && h.onCancel(msg.why); }
+        return false;
+      }
+      return false;
+    });
+  } catch (_) { /* contexto invalidado */ }
+
   // ───────────────────────── decisión y avisos ─────────────────────────
   const groups = new Map();
   const promptQueue = [];
@@ -312,7 +358,7 @@
       toast: state === 'pass' && mode !== 'demo',
       autoCloseMs: state === 'pass' ? (mode === 'demo' ? 8000 : 4500) : 0,
     };
-    NS.overlay.show(model, {
+    showOverlay(model, {
       onSend: () => done && done(true),
       onCancel: (why) => done && done(false, why),
     });
@@ -493,7 +539,7 @@
     try { el.blur(); } catch (_) { /* nada */ }
     const notes = ['Te avisamos antes de que escribas: hay páginas falsas que mandan cada tecla en cuanto la presionas'];
     if (res.rep.lab) notes.push('Laboratorio: este destino es tu propia máquina (127.0.0.1)');
-    NS.overlay.show({
+    showOverlay({
       state: 'block',
       title: 'ANTES DE ESCRIBIR',
       reason: res.rep.signal.reason,
