@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T19:34:58.445Z",
+  "at": "2026-11-30T19:53:19.474Z",
   "extensionId": "lgomdhphngidkmobiplohhdaembhnocp",
   "results": [
     {
@@ -68,6 +68,31 @@
       "detail": ""
     },
     {
+      "name": "target=_blank: aprobado, la ventana se abre y el dato llega",
+      "ok": true,
+      "detail": "ventana: sí, llegadas: 1"
+    },
+    {
+      "name": "target=_blank con form.submit() de la página: aprobado, la ventana se abre",
+      "ok": true,
+      "detail": "ventana: sí, llegadas: 1"
+    },
+    {
+      "name": "Iframe chico: el aviso aparece en la página principal, no dentro del marco",
+      "ok": true,
+      "detail": "principal: 1, marco: 0"
+    },
+    {
+      "name": "Iframe chico: Cancelar → nada llega y el aviso se cierra",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Iframe chico: «Enviar de todos modos» → llega",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "Modo sombra: no detiene",
       "ok": true,
       "detail": ""
@@ -90,7 +115,7 @@
     {
       "name": "fetch sin datos sensibles: costo por petición",
       "ok": true,
-      "detail": "3.4 ms promedio (incluye la red local)"
+      "detail": "3.7 ms promedio (incluye la red local)"
     }
   ],
   "redteam": [

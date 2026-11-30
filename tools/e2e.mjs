@@ -134,6 +134,71 @@ if (!only || only === 'enforce') {
   await page.close();
 }
 
+// ───────────────────────── F. Límites de uso (fase 1 del plan) ─────────────────────────
+if (!only || only === 'fase1') {
+  console.log('\nF. Formularios con target=_blank e iframes chicos');
+  await setMode(sw, 'enforce');
+  // Nota: aquí no se puede medir el bloqueador de ventanas (Chromium de Playwright no lo aplica). Estas dos
+  // pruebas cubren el flujo: la ventana se abre y el dato llega tras aprobar. Probar a mano en Chrome normal.
+  {
+    clearLog();
+    const page = await context.newPage();
+    await page.goto(`${BASE}/izquierda?blank=1`);
+    await sleep(200);
+    const popup = context.waitForEvent('page', { timeout: 4000 }).catch(() => null);
+    await page.click('button[type=submit]');
+    await sleep(1100);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    const opened = await popup;
+    await sleep(600);
+    check('target=_blank: aprobado, la ventana se abre y el dato llega', !!opened && arrivedFor('banorte-seguro.example.localhost').length === 1,
+      `ventana: ${opened ? 'sí' : 'no'}, llegadas: ${arrivedFor('banorte-seguro.example.localhost').length}`);
+    if (opened) await opened.close();
+    await page.close();
+  }
+  {
+    // La página envía con form.submit() sin gesto de la persona: el aviso aporta el gesto al aprobar
+    clearLog();
+    const page = await context.newPage();
+    await page.goto(`${BASE}/izquierda?blank=1`);
+    await sleep(200);
+    const popup = context.waitForEvent('page', { timeout: 4000 }).catch(() => null);
+    await page.evaluate(() => document.getElementById('f').submit());
+    await sleep(1100);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    const opened = await popup;
+    await sleep(600);
+    check('target=_blank con form.submit() de la página: aprobado, la ventana se abre', !!opened && arrivedFor('banorte-seguro.example.localhost').length === 1,
+      `ventana: ${opened ? 'sí' : 'no'}, llegadas: ${arrivedFor('banorte-seguro.example.localhost').length}`);
+    if (opened) await opened.close();
+    await page.close();
+  }
+  {
+    clearLog();
+    const page = await context.newPage();
+    await page.goto(`${BASE}/marco.html`);
+    await sleep(400);
+    const frame = page.frames().find((f) => f !== page.mainFrame());
+    await frame.click('button[type=submit]');
+    await sleep(900);
+    const inTop = await overlayCount(page);
+    const inFrame = await frame.locator('dnss-shield-overlay').count();
+    check('Iframe chico: el aviso aparece en la página principal, no dentro del marco', inTop === 1 && inFrame === 0, `principal: ${inTop}, marco: ${inFrame}`);
+    await page.keyboard.press('Escape');
+    await sleep(500);
+    check('Iframe chico: Cancelar → nada llega y el aviso se cierra', arrivedFor('banorte-seguro.example.localhost').length === 0 && (await overlayCount(page)) === 0);
+    await frame.click('button[type=submit]');
+    await sleep(1100);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await sleep(800);
+    check('Iframe chico: «Enviar de todos modos» → llega', arrivedFor('banorte-seguro.example.localhost').length === 1);
+    await page.close();
+  }
+}
+
 // ───────────────────────── C. Modo sombra ─────────────────────────
 if (!only || only === 'monitor') {
   console.log('\nC. Modo sombra');

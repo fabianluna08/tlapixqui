@@ -10,6 +10,8 @@
   corta sin volver a preguntar. No cuentan los contadores (0,1,2…), las banderas (0/1) ni el mismo valor repetido.
   Lógica en `extension/core/stream.js`, pruebas en `tests/stream.test.cjs`.
 - **Datos con Tranco** y filtro de imitadores en «populares» (`googll.store` llegó al puesto 2334).
+- **Avisos en iframes chicos:** se muestran en la página principal (relevo por el service worker), no dentro del marco.
+- **Política administrada desde el arranque:** se guarda un respaldo de la última política y rige mientras `storage.managed` responde; si el administrador la quita, el respaldo se vacía.
 
 ## Novedades v1.1
 
@@ -191,11 +193,11 @@ Díganlas antes de que se las pregunten.
 - **Un carácter por petición.** Si el kit manda cada tecla por separado, ninguna petición lleva el dato completo. Desde la v1.1.1 se reconoce el patrón por destino (ver Novedades) y se corta el flujo, pero hace falta ver 6 caracteres para reconocerlo: **esos primeros 5 sí salen** (en una CLABE, el banco y parte de la plaza). Un kit que mezcle caracteres de varios campos, que espacie las peticiones más de 15 s o que las reparta entre hosts distintos no se reconoce.
 - **Fuera de alcance del navegador:** service workers de la página, WebRTC, apps de escritorio.
 - **Una página puede robar un `fetch` limpio** de formas que aún no cubrimos (detenemos `iframe.contentWindow.fetch` y `frames[n].fetch`, pero un atacante adaptativo puede buscar otra puerta). El gancho MAIN es para kits no adaptativos; el mundo aislado sigue decidiendo.
-- **Formularios con `target="_blank"`:** al reenviar tras aprobar, el bloqueador de ventanas emergentes puede detenerlos.
-- **Avisos dentro de iframes chicos** se ven dentro del iframe.
+- **Formularios con `target="_blank"`:** tras aprobar, la ventana se abre y el dato llega (prueba e2e, incluso con `form.submit()` de la página). Lo que **no** se pudo medir es el bloqueador de ventanas real: el Chromium de Playwright no lo aplica. Falta probarlo a mano en Chrome, sobre todo con un iframe de otro origen (el gesto de aprobación ocurre en el marco superior).
+- ~~Avisos dentro de iframes chicos~~ → resuelto: en un marco menor de 560×420 el aviso se muestra en la página principal y la respuesta vuelve al marco de origen.
 - **Reputación no es en tiempo real:** listas con fecha (la del popup) y popularidad de Alexa histórica (regenérenla con Tranco: `npm run data`).
 - **Un dominio nuevo y sin señales** queda en «avisar», no en bloquear. Una CLABE ahí da 0.36.
-- **Política administrada:** Chrome tarda en entregarla al arrancar; durante esos primeros segundos rige la configuración local.
+- **Política administrada:** Chrome tarda en entregarla al arrancar. Desde la v1.1.1 rige el **último respaldo conocido** (guardado en `storage.local`) mientras llega; solo en el primerísimo arranque, sin respaldo todavía, rige la configuración local por esos segundos.
 - Probado en Chromium/Chrome (MV3). **Edge:** mismo motor y mismo paquete; guía, paquete y políticas en [`docs/edge.md`](docs/edge.md), con prueba en Edge real pendiente de correr (`npm run e2e:edge`). No en Firefox.
 
 ## Qué agregamos respecto al plan v2
