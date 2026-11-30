@@ -1,55 +1,56 @@
 {
-  "at": "2026-11-25T06:33:32.766Z",
+  "at": "2026-11-30T19:09:44.200Z",
   "sources": {},
   "openphishNoLists": {
     "n": 300,
     "bySignal": {
-      "unknown": 36,
-      "insecure": 15,
-      "hosting": 87,
-      "dga": 159,
+      "dga": 179,
+      "hosting": 76,
+      "insecure": 19,
+      "unknown": 23,
+      "popular": 1,
       "impersonation:contains": 1,
-      "popular": 2
+      "impersonation:typo": 1
     },
     "actions": {
       "clabe": {
-        "block": 160,
-        "warn": 138,
-        "pass": 2
+        "block": 181,
+        "warn": 118,
+        "pass": 1
       },
       "card": {
-        "block": 247,
-        "warn": 51,
-        "pass": 2
+        "block": 257,
+        "warn": 42,
+        "pass": 1
       }
     },
     "examples": {},
-    "specific": 262
+    "specific": 276
   },
   "phishdbNoLists": {
     "n": 30000,
     "bySignal": {
-      "unknown": 15091,
-      "impersonation:subdomain": 143,
+      "unknown": 15012,
+      "impersonation:subdomain": 144,
       "dga": 2957,
-      "hosting": 11224,
+      "hosting": 11223,
       "ip": 424,
       "impersonation:contains": 89,
-      "popular": 47,
+      "popular": 126,
       "idn": 7,
       "impersonation:typo": 17,
       "verified": 1
     },
     "actions": {
       "clabe": {
-        "block": 3630,
-        "warn": 26322,
-        "pass": 48
+        "block": 3631,
+        "warn": 26242,
+        "pass": 127
       },
       "card": {
         "block": 14854,
-        "warn": 15098,
-        "pass": 48
+        "warn": 15019,
+        "pass": 127
       }
     },
     "examples": {
@@ -90,10 +91,10 @@
         "amazon-clone-gray-psi.vercel.app"
       ],
       "popular": [
-        "benchmarkemail.com",
-        "esy.es",
-        "e-autopay.com",
-        "googlegroups.com"
+        "temporary.site",
+        "mncdn.com",
+        "neocities.org",
+        "tripod.com"
       ],
       "idn": [
         "xn--ntagran-6ya.com",
@@ -117,24 +118,24 @@
     "n": 4181,
     "bySignal": {
       "dga": 265,
-      "unknown": 1082,
-      "hosting": 156,
-      "impersonation:subdomain": 1812,
-      "impersonation:contains": 800,
+      "unknown": 1080,
+      "hosting": 152,
+      "impersonation:subdomain": 1808,
+      "impersonation:contains": 799,
       "impersonation:typo": 54,
-      "popular": 1,
+      "popular": 12,
       "verified": 11
     },
     "actions": {
       "clabe": {
-        "block": 2931,
-        "warn": 1238,
-        "pass": 12
+        "block": 2926,
+        "warn": 1232,
+        "pass": 23
       },
       "card": {
-        "block": 3087,
-        "warn": 1082,
-        "pass": 12
+        "block": 3078,
+        "warn": 1080,
+        "pass": 23
       }
     },
     "examples": {
@@ -175,7 +176,10 @@
         "aamazon-66.com"
       ],
       "popular": [
-        "tumblr.com"
+        "lnk.to",
+        "lnk.to",
+        "lnk.to",
+        "lnk.to"
       ],
       "verified": [
         "mercadolibre.com.bo",
@@ -184,7 +188,7 @@
         "mercadolibre.com.mx"
       ]
     },
-    "specific": 3087,
+    "specific": 3078,
     "sample": [
       "ghjhuji-bhuji-jnijj.s3.ap-south-1.amazonaws.com",
       "amazon.ase-aq.com",
@@ -256,8 +260,8 @@
   "legitNoLists": {
     "n": 40000,
     "bySignal": {
-      "unknown": 37794,
-      "popular": 954,
+      "unknown": 37976,
+      "popular": 772,
       "hosting": 1046,
       "idn": 96,
       "dga": 88,
@@ -269,13 +273,13 @@
     "actions": {
       "clabe": {
         "block": 99,
-        "warn": 38936,
-        "pass": 965
+        "warn": 39118,
+        "pass": 783
       },
       "card": {
         "block": 1145,
-        "warn": 37890,
-        "pass": 965
+        "warn": 38072,
+        "pass": 783
       }
     },
     "examples": {
@@ -287,9 +291,9 @@
       ],
       "popular": [
         "tumblr.com",
-        "wapka.mobi",
         "tumblr.com",
-        "tumblr.com"
+        "tumblr.com",
+        "mitel.io"
       ],
       "hosting": [
         "berry-blossoms.myshopify.com",
@@ -333,69 +337,73 @@
     "specific": 1241
   },
   "popularNoLists": {
-    "n": 9883,
+    "n": 10000,
     "bySignal": {
-      "popular": 9821,
-      "verified": 30,
-      "processor": 8,
-      "hosting": 19,
-      "idn": 1,
-      "gov": 4
+      "popular": 9950,
+      "verified": 20,
+      "processor": 11,
+      "exfil": 1,
+      "idn": 12,
+      "gov": 1,
+      "hosting": 5
     },
     "actions": {
       "clabe": {
-        "block": 0,
-        "warn": 20,
-        "pass": 9863
+        "block": 1,
+        "warn": 17,
+        "pass": 9982
       },
       "card": {
-        "block": 19,
-        "warn": 1,
-        "pass": 9863
+        "block": 6,
+        "warn": 12,
+        "pass": 9982
       }
     },
     "examples": {
       "popular": [
         "google.com",
-        "youtube.com",
-        "facebook.com",
-        "baidu.com"
+        "cloudflare.com",
+        "amazonaws.com",
+        "facebook.com"
       ],
       "verified": [
         "amazon.com",
-        "fedex.com",
         "mercadolivre.com.br",
-        "mercadolibre.com.ar"
+        "mercadolibre.com.ar",
+        "amazon.com.mx"
       ],
       "processor": [
-        "paypal.com",
         "shopify.com",
-        "squareup.com",
-        "stripe.com"
+        "paypal.com",
+        "stripe.com",
+        "stripe.network"
       ],
-      "hosting": [
-        "blogspot.in",
-        "blogspot.com.br",
-        "blogspot.jp",
-        "blogspot.com.eg"
+      "exfil": [
+        "ipinfo.io"
       ],
       "idn": [
-        "xn--igbhe7b5a3d5a.com"
+        "xn--12c1ezaww.com",
+        "xn--l3ca4b6dsc1b.com",
+        "xn--18-3qi3cza3b2a2dxc4b9a.com",
+        "xn--42cf7cgd7gxbd4m7c.cc"
       ],
       "gov": [
-        "sep.gob.mx",
-        "www.gob.mx",
-        "df.gob.mx",
-        "curp.gob.mx"
+        "www.gob.mx"
+      ],
+      "hosting": [
+        "blogspot.co.uk",
+        "blogspot.de",
+        "blogspot.ca",
+        "blogspot.com.es"
       ]
     },
-    "specific": 20
+    "specific": 18
   },
   "legitWithLists": {
     "n": 40000,
     "bySignal": {
-      "unknown": 37780,
-      "popular": 954,
+      "unknown": 37962,
+      "popular": 772,
       "hosting": 1046,
       "idn": 96,
       "dga": 88,
@@ -408,13 +416,13 @@
     "actions": {
       "clabe": {
         "block": 113,
-        "warn": 38922,
-        "pass": 965
+        "warn": 39104,
+        "pass": 783
       },
       "card": {
         "block": 1159,
-        "warn": 37876,
-        "pass": 965
+        "warn": 38058,
+        "pass": 783
       }
     },
     "examples": {
@@ -426,9 +434,9 @@
       ],
       "popular": [
         "tumblr.com",
-        "wapka.mobi",
         "tumblr.com",
-        "tumblr.com"
+        "tumblr.com",
+        "mitel.io"
       ],
       "hosting": [
         "berry-blossoms.myshopify.com",
@@ -530,40 +538,32 @@
     "entropyOnlyTpr": 0.0749
   },
   "dataBuild": {
-    "builtAt": "2026-11-25T06:33:32.139Z",
-    "psl": 10477,
+    "builtAt": "2026-11-30T19:09:38.785Z",
+    "psl": 10512,
     "popular": {
-      "n": 9883,
-      "source": "Alexa top-10k (instantánea histórica; regenerar con Tranco)"
+      "n": 10000,
+      "source": "Tranco"
     },
     "openphish": {
-      "hosts": 285,
-      "urls": 1,
-      "stats": {
-        "total": 300,
-        "kept": 299,
-        "hostOnly": 15,
-        "excluded": 0,
-        "invalid": 1,
-        "excludedExamples": []
-      },
-      "date": "2026-11-25T05:31:52.982Z"
+      "packaged": false,
+      "evalOnlyUrls": 300,
+      "reason": "Términos de OpenPhish: sin redistribución ni uso comercial"
     },
     "phishingDatabase": {
       "n": 391935,
       "stats": {
         "total": 392178,
         "kept": 391951,
-        "hostOnly": 49034,
+        "hostOnly": 48293,
         "excluded": 29,
         "invalid": 198,
         "excludedExamples": [
+          "amazon.ie",
           "angelfire.com",
           "apkpure.com",
           "aseg.gob.mx",
           "bio.link",
           "bit.ly",
-          "ccm.net",
           "dweb.link",
           "filesusr.com",
           "firebasestorage.googleapis.com",

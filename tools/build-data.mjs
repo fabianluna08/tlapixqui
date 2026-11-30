@@ -135,19 +135,45 @@ else {
 }
 const popular = [];
 const popularSet = new Set();
+// Tranco también se contamina: `googll.store` llegó al puesto 2334. Un candidato que ya está en la base de
+// phishing y es casi idéntico (1 letra) a un dominio mejor posicionado se descarta: sería un imitador
+// tratado como «sitio conocido». Los legítimos con phishing hospedado (amazon.ie) no se tocan.
+const phishRaw = new Set((readRaw(SOURCES.phishdb[0], false) || '').split('\n').map((l) => l.trim().toLowerCase()));
+function osa(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[a.length][b.length];
+}
+const officialLabels = new Set(NS.data.brands.flatMap((b) => b.domains.map((d) => d.split('.')[0])));
+const popularLabels = [];
+const popularLookalikes = [];
+function lookalikeOfPopular(reg) {
+  const label = reg.split('.')[0];
+  if (label.length < 6 || !phishRaw.has(reg) || officialLabels.has(label)) return null;
+  const near = popularLabels.find((o) => o !== label && Math.abs(o.length - label.length) <= 1 && osa(o, label) <= 1);
+  return near || null;
+}
 if (popularRaw) {
   for (const line of popularRaw.split('\n')) {
     const d = line.trim().split(',').pop().toLowerCase();
     if (!d) continue;
     const reg = NS.psl.registrable(url.domainToASCII(d) || d);
     if (!reg || popularSet.has(reg) || onHosting(reg)) continue;
+    const imitated = lookalikeOfPopular(reg);
+    if (imitated) { popularLookalikes.push(`${reg}≈${imitated}`); continue; }
     popularSet.add(reg);
     popular.push(reg);
+    if (popularLabels.length < 1000) popularLabels.push(reg.split('.')[0]);
     if (popular.length >= TOP_N) break;
   }
 }
 const popSize = writeData('popular.js', 'popular', { source: popularSource, date: mtimeISO(SOURCES.tranco[0]) || mtimeISO('top10k_alexa.txt'), list: popular.join(',') }, `Dominios populares (${popular.length})`);
 console.log(`Populares: ${popular.length} de ${popularSource} (${(popSize / 1024).toFixed(0)} KB)`);
+if (popularLookalikes.length) console.log(`  imitadores fuera de «populares»: ${popularLookalikes.join(', ')}`);
 
 // 3) Higiene común para feeds
 const stats = { total: 0, kept: 0, hostOnly: 0, excluded: 0, invalid: 0, excludedExamples: [] };

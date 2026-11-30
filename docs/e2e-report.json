@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-28T07:09:27.166Z",
+  "at": "2026-11-30T19:14:53.275Z",
   "extensionId": "lgomdhphngidkmobiplohhdaembhnocp",
   "results": [
     {
@@ -90,7 +90,7 @@
     {
       "name": "fetch sin datos sensibles: costo por petición",
       "ok": true,
-      "detail": "4.6 ms promedio (incluye la red local)"
+      "detail": "3.4 ms promedio (incluye la red local)"
     }
   ],
   "redteam": [
