@@ -18,11 +18,14 @@ function loadPlaywright() {
   throw new Error('Falta Playwright: npm i -D playwright && npx playwright install chromium');
 }
 
+// `--edge` (o BROWSER=edge) abre Microsoft Edge instalado en vez del Chromium de Playwright.
+export const USE_EDGE = process.argv.includes('--edge') || process.env.BROWSER === 'edge';
+
 export async function launch(opts = {}) {
   const { chromium } = loadPlaywright();
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dnss-'));
   const context = await chromium.launchPersistentContext(userDataDir, {
-    channel: 'chromium',
+    channel: USE_EDGE ? 'msedge' : 'chromium',
     headless: opts.headless !== false,
     viewport: opts.viewport || { width: 1280, height: 800 },
     recordVideo: opts.recordVideo,

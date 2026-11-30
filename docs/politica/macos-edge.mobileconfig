@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>com.microsoft.Edge.extensions.ID_DE_EDGE_ADDONS</string>
+      <key>PayloadIdentifier</key><string>mx.dnsshield.policy</string>
+      <key>PayloadUUID</key><string>6B1E3C1A-7D7E-4C5B-9F3A-2B6C0D1E2F30</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>mode</key><string>enforce</string>
+      <key>allowOverride</key><false/>
+      <key>thresholds</key><dict><key>block</key><real>0.5</real><key>warn</key><real>0.3</real></dict>
+      <key>allowDomains</key><array><string>intranet.miempresa.mx</string></array>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key><string>Tlapixqui</string>
+  <key>PayloadIdentifier</key><string>mx.dnsshield</string>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>9C0F7E52-3A1B-4E6D-8C2F-5A4B3C2D1E0F</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>
