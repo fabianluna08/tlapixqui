@@ -199,6 +199,72 @@ if (!only || only === 'fase1') {
   }
 }
 
+// ───────────────────────── G. Lista firmada (actualización diaria) ─────────────────────────
+if (!only || only === 'lista') {
+  console.log('\nG. Actualización firmada de la lista (verificación ECDSA en el service worker real)');
+  const { webcrypto: wc } = await import('node:crypto');
+  const { createRequire } = await import('node:module');
+  const CORE = createRequire(import.meta.url)('./lib/load-core.cjs').load();
+  const URL_LISTA = 'https://fabianluna08.github.io/tlapixqui/lista/lista.json';
+  const DOMINIO = 'solo-en-la-actualizacion.example';
+  // Llave de PRUEBA: la privada real no existe aquí. Se instala en el service worker como si fuera la empaquetada.
+  const pair = await wc.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const pub = await wc.subtle.exportKey('jwk', pair.publicKey);
+  const keyJwk = { kty: pub.kty, crv: pub.crv, x: pub.x, y: pub.y };
+  const packaged = CORE.data.threatFeed;
+  const builtAt = new Date(Date.parse(packaged.date) + 3600e3).toISOString();
+  const f = CORE.bloom.load(packaged);
+  CORE.bloom.add(f, DOMINIO);
+  const payload = JSON.stringify({ v: 1, builtAt, threatFeed: Object.assign({}, packaged, { date: builtAt, bits: CORE.bloom.toBase64(f.bits) }), popular: CORE.data.popular });
+  const sig = Buffer.from(await wc.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, pair.privateKey, Buffer.from(payload, 'utf8'))).toString('base64');
+  const good = JSON.stringify({ v: 1, kid: 'k1', payload, sig });
+  const tampered = JSON.stringify({ v: 1, kid: 'k1', payload: payload.replace('"source":"Phishing.Database', '"source":"Phishing.Databasf'), sig });
+
+  const lg = await launch({ headless: !args.includes('--headed') });
+  let served = good, hits = 0;
+  await lg.context.route(URL_LISTA, (route) => { hits++; return route.fulfill({ status: 200, body: served, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json', etag: '"t1"' } }); });
+  const evalUrl = (u) => lg.sw.evaluate((x) => handle({ type: 'evaluate', url: x }), u);
+  await lg.sw.evaluate((k) => { self.DNSShield.updateKeys = [{ kid: 'k1', jwk: k }]; }, keyJwk);
+
+  const before = await evalUrl(`https://${DOMINIO}/`);
+  check('Antes de actualizar, el dominio no está en ninguna lista', before.signal.id !== 'threat', before.signal.id);
+
+  served = tampered;
+  const bad = await lg.sw.evaluate(() => handle({ type: 'update-now' }));
+  const afterBad = await evalUrl(`https://${DOMINIO}/`);
+  check('Paquete con un byte cambiado: se rechaza por firma y no cambia nada', bad.result.ok === false && afterBad.signal.id !== 'threat', JSON.stringify(bad.result));
+
+  served = good;
+  const ok = await lg.sw.evaluate(() => handle({ type: 'update-now' }));
+  const afterOk = await evalUrl(`https://${DOMINIO}/`);
+  check('Paquete bien firmado: se verifica en Chrome real y la lista nueva rige', ok.result.ok === true && afterOk.signal.id === 'threat', JSON.stringify(ok.result) + ' ' + afterOk.signal.id);
+
+  const st = await lg.sw.evaluate(() => handle({ type: 'status' }));
+  check('El estado reporta la fecha del paquete aplicado', st.update.builtAt === builtAt && st.data.feed.date === builtAt, st.update.builtAt);
+  const stored = await lg.sw.evaluate(async () => { const r = await chrome.storage.local.get('listUpdate'); return typeof r.listUpdate === 'string' ? r.listUpdate.length : 0; });
+  check('El paquete verificado queda guardado para el próximo arranque', stored === good.length, String(stored));
+
+  // Popup: el interruptor refleja el estado y apagarlo detiene la descarga
+  const pop = await lg.context.newPage();
+  const errs = [];
+  pop.on('pageerror', (e) => errs.push(String(e)));
+  await pop.goto(`chrome-extension://${lg.extensionId}/popup/popup.html`);
+  await sleep(500);
+  const on = await pop.locator('#auto-update').isChecked();
+  const line = await pop.locator('#update-status').textContent();
+  check('Popup: el interruptor está activo y dice cuándo fue la última revisión', on && /Última revisión/.test(line), line);
+  await pop.screenshot({ path: path.join(process.env.SHOT_DIR || IMG, '_popup-lista.png'), fullPage: true }).catch(() => {});
+  await pop.locator('#auto-update').uncheck();
+  await sleep(500);
+  const after = await lg.sw.evaluate(async () => (await chrome.storage.local.get('settings')).settings || {});
+  const hitsBefore = hits;
+  served = good;
+  const skipped = await lg.sw.evaluate(() => handle({ type: 'update-now' }));
+  check('Popup: apagarlo guarda el ajuste y la extensión deja de pedir la lista', after.autoUpdate === false && skipped.result.skipped === 'desactivado' && hits === hitsBefore, JSON.stringify({ after: after.autoUpdate, skipped: skipped.result, nuevasPeticiones: hits - hitsBefore }));
+  check('Popup: sin errores de JavaScript', errs.length === 0, errs.join(' | '));
+  await lg.context.close();
+}
+
 // ───────────────────────── C. Modo sombra ─────────────────────────
 if (!only || only === 'monitor') {
   console.log('\nC. Modo sombra');

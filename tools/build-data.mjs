@@ -163,6 +163,7 @@ if (popularRaw) {
     if (!d) continue;
     const reg = NS.psl.registrable(url.domainToASCII(d) || d);
     if (!reg || popularSet.has(reg) || onHosting(reg)) continue;
+    if (!/^[a-z0-9][a-z0-9.-]*$/.test(reg)) continue; // basura de la fuente (p. ej. «_wildcard_.ph»): no es un hostname válido
     const imitated = lookalikeOfPopular(reg);
     if (imitated) { popularLookalikes.push(`${reg}≈${imitated}`); continue; }
     popularSet.add(reg);

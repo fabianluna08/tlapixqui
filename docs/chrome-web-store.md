@@ -73,7 +73,7 @@ TAMBIÉN
 • Para empresas: configurable por política (GPO, Intune, macOS, Linux)
 
 PRIVACIDAD
-Sin servidor y sin peticiones de red: todo se revisa en tu navegador. El dato completo nunca sale de la página; solo se guardan tus ajustes y un contador de totales en tu equipo.
+Sin servidor propio: todo se revisa en tu navegador. El dato completo nunca sale de la página; solo se guardan tus ajustes y un contador de totales en tu equipo. La única petición de red es la descarga diaria de la lista pública de phishing (archivo firmado, sin enviar nada tuyo); se puede apagar en el menú.
 
 Tlapixqui no está afiliado a ninguno de los bancos, empresas ni dependencias que menciona; sus nombres se usan solo para detectar imitaciones.
 ```
@@ -96,7 +96,7 @@ Tlapixqui no está afiliado a ninguno de los bancos, empresas ni dependencias qu
 | `activeTab` | Cuando la persona abre el menú de la extensión, leer el dominio de la pestaña actual para rellenar «Mis sitios» y que pueda marcarlo como de confianza o bloqueado con un clic. Solo se usa al abrir el menú. |
 | Permiso de host (scripts de contenido en `<all_urls>`) | El phishing puede estar en cualquier dominio, incluidos los recién creados, así que la revisión tiene que correr en todas las páginas. El script de contenido detecta datos sensibles en formularios y envíos (form, fetch, XHR, sendBeacon, WebSocket) antes de que salgan de la página y muestra el aviso. Se ejecuta al inicio del documento y en todos los marcos porque los kits de phishing envían desde iframes y con JavaScript. No lee ni guarda el historial y no hace peticiones de red. |
 
-**¿Usa código remoto?** No. Todo el código y los datos van dentro del paquete; la extensión no descarga ni ejecuta nada.
+**¿Usa código remoto?** No. Todo el **código** va dentro del paquete y la extensión nunca descarga ni ejecuta código. Desde la v1.1.1 descarga cada día un archivo de **datos** (la lista de dominios de phishing) desde `fabianluna08.github.io/tlapixqui/lista/lista.json`; solo lo acepta si su firma ECDSA verifica con la llave pública empaquetada, no lo ejecuta ni lo interpreta como código, y se puede apagar (menú o política `autoUpdate`). Declarar esto en el panel (pestaña Privacidad) **antes** de publicar esa versión.
 
 **Uso de datos:** aunque nada sale del navegador, **hay que declararlo**. Las preguntas frecuentes de Google
 (User Data FAQ, Q3) dicen: «Extensions are required to disclose how they handle user data, even when data is

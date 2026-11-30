@@ -21,6 +21,7 @@
     preWarn: true,                 // aviso antes de escribir en un campo sensible de un sitio riesgoso
     counters: true,                // contador local, solo totales
     showGreen: true,
+    autoUpdate: true,              // descargar cada día la lista pública de amenazas (firmada); sin esto, solo rige la empaquetada
   };
 
   const ENUMS = { mode: ['enforce', 'monitor', 'demo'] };
@@ -50,7 +51,7 @@
     for (const k of ['allowDomains', 'blockDomains', 'myAllow', 'myBlock']) {
       if (Array.isArray(p[k])) out[k] = p[k].filter((d) => typeof d === 'string' && d.length < 254).slice(0, 5000);
     }
-    for (const k of ['allowOverride', 'hookNetwork', 'counters', 'showGreen', 'preWarn', 'allowPersonalLists']) if (typeof p[k] === 'boolean') out[k] = p[k];
+    for (const k of ['allowOverride', 'hookNetwork', 'counters', 'showGreen', 'preWarn', 'allowPersonalLists', 'autoUpdate']) if (typeof p[k] === 'boolean') out[k] = p[k];
     return out;
   }
 

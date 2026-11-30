@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-30T19:53:19.474Z",
+  "at": "2026-11-30T20:10:02.831Z",
   "extensionId": "lgomdhphngidkmobiplohhdaembhnocp",
   "results": [
     {
@@ -89,6 +89,46 @@
     },
     {
       "name": "Iframe chico: «Enviar de todos modos» → llega",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Antes de actualizar, el dominio no está en ninguna lista",
+      "ok": true,
+      "detail": "unknown"
+    },
+    {
+      "name": "Paquete con un byte cambiado: se rechaza por firma y no cambia nada",
+      "ok": true,
+      "detail": "{\"ok\":false,\"error\":\"firma\"}"
+    },
+    {
+      "name": "Paquete bien firmado: se verifica en Chrome real y la lista nueva rige",
+      "ok": true,
+      "detail": "{\"ok\":true,\"status\":\"nuevo\"} threat"
+    },
+    {
+      "name": "El estado reporta la fecha del paquete aplicado",
+      "ok": true,
+      "detail": "2026-11-30T20:08:37.725Z"
+    },
+    {
+      "name": "El paquete verificado queda guardado para el próximo arranque",
+      "ok": true,
+      "detail": "1694505"
+    },
+    {
+      "name": "Popup: el interruptor está activo y dice cuándo fue la última revisión",
+      "ok": true,
+      "detail": "Última revisión hace un momento."
+    },
+    {
+      "name": "Popup: apagarlo guarda el ajuste y la extensión deja de pedir la lista",
+      "ok": true,
+      "detail": "{\"after\":false,\"skipped\":{\"skipped\":\"desactivado\"},\"nuevasPeticiones\":0}"
+    },
+    {
+      "name": "Popup: sin errores de JavaScript",
       "ok": true,
       "detail": ""
     },

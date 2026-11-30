@@ -10,6 +10,10 @@
   corta sin volver a preguntar. No cuentan los contadores (0,1,2…), las banderas (0/1) ni el mismo valor repetido.
   Lógica en `extension/core/stream.js`, pruebas en `tests/stream.test.cjs`.
 - **Datos con Tranco** y filtro de imitadores en «populares» (`googll.store` llegó al puesto 2334).
+- **Lista de amenazas firmada y diaria:** la extensión descarga cada día la lista pública (Phishing.Database + Tranco), la
+  verifica con una firma ECDSA P-256 y solo la usa si es más nueva que la que tiene; cualquier fallo deja la lista anterior.
+  Un workflow de GitHub la reconstruye y firma (`.github/workflows/lista-diaria.yml`). Se apaga en el menú o con
+  `autoUpdate: false`. Operación, llaves y rotación en [`docs/lista-firmada.md`](docs/lista-firmada.md).
 - **Avisos en iframes chicos:** se muestran en la página principal (relevo por el service worker), no dentro del marco.
 - **Política administrada desde el arranque:** se guarda un respaldo de la última política y rige mientras `storage.managed` responde; si el administrador la quita, el respaldo se vacía.
 
@@ -173,17 +177,18 @@ respetan. Guía completa en [`docs/probar-en-sitios-reales.md`](docs/probar-en-s
 
 ## Permisos, dichos con honestidad
 
-- Pide `storage` (política administrada y contador). No pide `webRequest`, `tabs` ni permisos de red.
+- Pide `storage` (política administrada y contador). No pide `webRequest`, `tabs`, `alarms` ni permisos de red.
 - Sí corre un content script en todos los sitios: Chrome lo muestra como «leer y cambiar tus datos en todos los sitios».
 - El dato completo nunca sale del content script: al service worker solo viaja el tipo y `····1234`.
-- No hace ninguna petición de red. Frase para el jurado: *«Pedimos lo mínimo para ver formularios, y nada sale del navegador».*
+- **Una sola petición de red:** la descarga diaria de la lista pública de amenazas (archivo firmado, sin cookies ni referer, sin nada de lo que escribes o visitas). Se apaga en el menú o con la política `autoUpdate`; apagada, no hay red. Frase para el jurado: *«Lo que escribes y visitas nunca sale del navegador; solo bajamos una lista pública, firmada»*.
 
 ## Política administrada (nivel 3)
 
 `chrome.storage.managed` con el esquema de `extension/managed_schema.json`. Ejemplos listos en
 `docs/politica/` para Windows (GPO/Intune), macOS (perfil de configuración) y Linux. Lo que fija el
 administrador gana y aparece con candado en el popup: modo, umbrales, sensibilidad por tipo, tipos activos,
-listas de dominios permitidos y bloqueados, y si se permite «Enviar de todos modos».
+listas de dominios permitidos y bloqueados, si se permite «Enviar de todos modos» y si se descarga la lista diaria
+(`autoUpdate`: apágala en redes sin salida a internet; sin ella rige la lista empaquetada).
 
 ## Limitaciones honestas
 
@@ -195,7 +200,7 @@ Díganlas antes de que se las pregunten.
 - **Una página puede robar un `fetch` limpio** de formas que aún no cubrimos (detenemos `iframe.contentWindow.fetch` y `frames[n].fetch`, pero un atacante adaptativo puede buscar otra puerta). El gancho MAIN es para kits no adaptativos; el mundo aislado sigue decidiendo.
 - **Formularios con `target="_blank"`:** tras aprobar, la ventana se abre y el dato llega (prueba e2e, incluso con `form.submit()` de la página). Lo que **no** se pudo medir es el bloqueador de ventanas real: el Chromium de Playwright no lo aplica. Falta probarlo a mano en Chrome, sobre todo con un iframe de otro origen (el gesto de aprobación ocurre en el marco superior).
 - ~~Avisos dentro de iframes chicos~~ → resuelto: en un marco menor de 560×420 el aviso se muestra en la página principal y la respuesta vuelve al marco de origen.
-- **Reputación no es en tiempo real:** listas con fecha (la del popup) y popularidad de Alexa histórica (regenérenla con Tranco: `npm run data`).
+- **Reputación casi en tiempo real, no en tiempo real:** la lista se actualiza una vez al día (firmada; ver Novedades). Entre dos actualizaciones, un phishing recién reportado no aparece; la fecha de la lista se ve en el popup.
 - **Un dominio nuevo y sin señales** queda en «avisar», no en bloquear. Una CLABE ahí da 0.36.
 - **Política administrada:** Chrome tarda en entregarla al arrancar. Desde la v1.1.1 rige el **último respaldo conocido** (guardado en `storage.local`) mientras llega; solo en el primerísimo arranque, sin respaldo todavía, rige la configuración local por esos segundos.
 - Probado en Chromium/Chrome (MV3). **Edge:** mismo motor y mismo paquete; guía, paquete y políticas en [`docs/edge.md`](docs/edge.md), con prueba en Edge real pendiente de correr (`npm run e2e:edge`). No en Firefox.

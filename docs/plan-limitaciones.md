@@ -10,7 +10,7 @@ Esfuerzo: **S** = una tarde · **M** = unos días · **L** = una a dos semanas.
 |---|---|---|---|
 | 1 ✔ | Rápidos y sin riesgo: #5 `target="_blank"`, #6 avisos en iframes, #9 política tardía | S + S + S | Defectos de uso reales, sin permisos nuevos |
 | 2 | Red de seguridad en la red: #3 y #4 con `webRequest` | L | Cierra de golpe «otra puerta» y los service workers |
-| 3 | Datos al día: #7 lista firmada y #8 dominios recién registrados | M + M | Es lo que más mueve la detección de phishing nuevo |
+| 3 ✔ | Datos al día: #7 lista firmada (hecho) y #8 dominios recién registrados (**descartado con datos**) | M + — | Es lo que más mueve la detección de phishing nuevo |
 | 4 | Cifrado y teclas sueltas: #1 y #2 | M + M | Lo más difícil; se apoya en la fase 2 |
 | 5 | Firefox | L | Ampliar alcance, no seguridad |
 
@@ -61,13 +61,24 @@ Esfuerzo: **S** = una tarde · **M** = unos días · **L** = una a dos semanas.
 **Idea:** mandar el aviso al **marco superior** (`chrome.tabs.sendMessage` con `frameId: 0`) y devolver la decisión al iframe origen. **Se mide:** e2e con iframe de 200×100 y botón visible. **S**
 
 ## 7. Reputación no es en tiempo real
-- **Actualización diaria firmada:** un workflow de GitHub Actions regenera `threats-feed` y `popular` cada día, lo **firma con Ed25519**, y la extensión descarga el paquete (≈1.5 MB, sin consultar sitio por sitio) y verifica la firma antes de usarlo. Los datos no son código: cumple la política de código remoto de la tienda.
-- Tranco con el filtro de imitadores ya incluido (v1.1.1). El popup muestra la fecha.
-**Se mide:** una lista alterada o con firma inválida se rechaza (prueba); la antigüedad máxima baja de ~30 días a ≤ 2. **M**
+**Estado (fase 3): hecho** — ver [`docs/lista-firmada.md`](lista-firmada.md).
+- Un workflow de GitHub reconstruye la lista cada día, la **firma con ECDSA P-256** (no Ed25519: el WebCrypto de Chrome solo lo trae desde la 137 y el mínimo soportado es la 116) y la publica en `gh-pages/lista/`.
+- La extensión la baja (≈1.24 MB comprimido), verifica la firma, exige que sea más nueva y que no sea < 50 % de la actual, y si algo falla sigue con la anterior. Se apaga en el menú o con `autoUpdate: false`.
+- **Pruebas:** 13 del núcleo (con pruebas de mutación: romper la firma, el rollback o la fecha futura hace fallar alguna), 10 con el service worker simulado y 8 en Chromium real (la verificación ECDSA corre en el service worker de verdad). Un hallazgo: una entrada basura de Tranco (`_wildcard_.ph`) no pasaba el validador; se corrigió en `build-data`, no relajando el cliente.
+- **Pendiente para publicarlo (no es código):** poner el secreto `UPDATE_SIGNING_KEY`, correr el workflow una vez, subir la versión de la extensión, **declarar la descarga en el panel de la tienda y publicar la política de privacidad nueva antes de la versión**.
 
 ## 8. Dominio nuevo y sin señales queda en «avisar»
-**Idea:** agregar un filtro de Bloom de **dominios recién registrados** (feeds públicos de NRD) a la actualización diaria; «registrado hace < 30 días» sube el riesgo del desconocido de 0.4 a ~0.6 sin consultar a nadie (nada sale del navegador).
-**Se mide:** CLABE en dominio nuevo pasa de 0.36 a bloqueo en el conjunto de prueba; falsos positivos sobre sitios legítimos recientes (revisar con Tranco). **M**
+**Estado (fase 3): descartado, con evidencia.** La idea era un filtro de dominios recién registrados (NRD) para subir el riesgo de un desconocido. Se midió antes de construirlo, con el feed gratuito de WhoisDS (términos: reutilizable, incluso comercialmente, sin licencia; **tope de 70,000 dominios por día**, es una muestra y no el total), 11 días = 766,294 dominios únicos:
+
+| Conjunto | En el NRD |
+|---|---|
+| Phishing.Database (290,575 dominios registrables) | 53 → **0.02 %** |
+| Tranco top 10k (legítimos) | 2 → **0.02 %** |
+| Tranco 10k–210k, 40 mil al azar (legítimos) | 7 → **0.02 %** |
+| OpenPhish, 273 dominios **frescos** | **0** (235 ya están en hosting de usuarios, que el motor marca; de los otros 38, ninguno) |
+
+La señal no separa phishing de legítimo: se quedaría en ruido. **No se implementa.** Dos reservas honestas: (1) el feed gratuito es una muestra con tope (no sé qué fracción del total), uno completo de pago podría comportarse distinto, pero no hay datos para afirmarlo; (2) la muestra fresca (273) es chica. Se reabre si hay una fuente completa y gratuita con licencia clara.
+**Corrección al plan original:** decía que con riesgo ~0.6 «una CLABE en un dominio nuevo pasa de 0.36 a bloqueo». Era un error de cuenta: 0.9 × 0.6 = 0.54, que sigue siendo aviso.
 
 ## 9. Política administrada tarda en llegar
 **Estado (fase 1): hecho.** Respaldo en `storage.local`; `tests/background-policy.test.cjs` (5 pruebas; 4 fallan sin el arreglo).

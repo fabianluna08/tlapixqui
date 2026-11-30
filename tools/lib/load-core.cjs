@@ -16,6 +16,8 @@ const CORE_ORDER = [
   'core/idn.js',
   'core/bloom.js',
   'core/stream.js',
+  'core/update-key.js',
+  'core/update.js',
 ];
 
 const BACKGROUND_DATA = [
