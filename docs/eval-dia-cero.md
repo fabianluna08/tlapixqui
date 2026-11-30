@@ -54,7 +54,7 @@ Filtro por nombre con los tokens de `extension/data/brands.js` y la misma distin
 
 Ningún dominio nuevo usa el nombre de una marca mexicana de la lista.
 
-**Referencia, no es día cero:** en `docs/evaluacion.md` (`tools/eval-real.cjs`), los 4,181 dominios con marca mexicana de *todo* el feed de Phishing.Database, evaluados también sin listas, dan CLABE bloqueada en 70.1%. Ese conjunto es phishing «viejo» (ya en listas) y su filtro cuenta los nombres cortos como subcadena (`amazonaws` entra como Amazon), así que no sustituye la cifra de día cero.
+**Referencia, no es día cero:** en `docs/evaluacion.md` (`tools/eval-real.cjs`), los 4,181 dominios con marca mexicana de *todo* el feed de Phishing.Database, evaluados también sin listas, dan CLABE bloqueada en 70.0%. Ese conjunto es phishing «viejo» (ya en listas) y su filtro cuenta los nombres cortos como subcadena (`amazonaws` entra como Amazon), así que no sustituye la cifra de día cero.
 
 ## 3b. Contraste: OpenPhish de hoy, solo heurísticas
 

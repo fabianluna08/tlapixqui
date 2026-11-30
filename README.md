@@ -58,7 +58,7 @@ riesgo = sensibilidad del dato × riesgo del destino
 | Control: los mismos ataques **sin** extensión | 19/19 llegan (los ataques sí funcionan) |
 | Kits de phishing reproducidos con la red interceptada | 3/3 sin fuga, aun aceptando el aviso ámbar |
 | Phishing real **sin usar listas** (30 mil dominios de Phishing.Database) | 49.5% con señal concreta; el resto pide confirmación |
-| Phishing que usa marcas mexicanas, sin listas | CLABE bloqueada en 70.1% |
+| Phishing que usa marcas mexicanas, sin listas | CLABE bloqueada en 70.0% |
 | Falsos positivos fuertes en 40 mil dominios legítimos | 0.2% |
 | Detector DGA (25 familias de malware) | 52.3% con 0.26% de falsos positivos (la entropía sola: 7.5%) |
 
