@@ -28,16 +28,19 @@ function daysSince(iso) {
   return Number.isFinite(t) ? Math.floor((Date.now() - t) / 86400000) : null;
 }
 
-function renderStale(d) {
+function renderStale(d, up) {
   const ages = [d.feed && daysSince(d.feed.date), d.openphish && daysSince(d.openphish.date)].filter((x) => x != null);
   const box = $('stale');
   if (!ages.length || Math.min(...ages) <= STALE_DAYS) { box.hidden = true; return; }
   const age = Math.min(...ages);
   box.textContent = '';
-  box.append(`⚠ Las listas de amenazas tienen ${fmt(age)} días. Los sitios de phishing nuevos no aparecen en ellas. Actualízalas con `);
-  const code = document.createElement('code');
-  code.textContent = 'npm run data';
-  box.append(code, ' y recarga la extensión.');
+  if (up && up.auto) {
+    box.append(`⚠ Las listas de amenazas tienen ${fmt(age)} días y no se han podido actualizar. Los sitios de phishing nuevos no aparecen en ellas. Se reintenta solo; si persiste, revisa tu conexión.`);
+  } else if (up) {
+    box.append(`⚠ Las listas de amenazas tienen ${fmt(age)} días y la actualización automática está apagada. Actívala abajo, en «Datos empaquetados».`);
+  } else {
+    box.append(`⚠ Las listas de amenazas tienen ${fmt(age)} días. Los sitios de phishing nuevos no aparecen en ellas.`);
+  }
   box.hidden = false;
 }
 
@@ -153,7 +156,8 @@ function render(st) {
   const c = st.counters || {};
   for (const k of ['checked', 'pass', 'warn', 'block', 'override', 'cancel', 'prewarn']) $('c-' + k).textContent = fmt(c[k]);
   renderLists(p);
-  renderStale(st.data);
+  renderStale(st.data, st.update);
+  renderUpdate(st);
   $('since').textContent = c.since ? 'desde ' + new Date(c.since).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) : '';
   const types = $('types');
   types.textContent = '';
@@ -174,6 +178,27 @@ function render(st) {
   $('data').innerHTML = items.map((i) => `<li>${i}</li>`).join('');
   $('version').textContent = 'v' + st.version;
 }
+
+function renderUpdate(st) {
+  const u = st.update || {};
+  const box = $('auto-update');
+  box.checked = !!u.auto;
+  box.disabled = (st.policy.managedKeys || []).includes('autoUpdate');
+  const line = $('update-status');
+  const ago = (t) => { const m = Math.floor((Date.now() - t) / 60000); return m < 2 ? 'hace un momento' : m < 90 ? `hace ${m} min` : m < 2880 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} días`; };
+  if (box.disabled) line.textContent = 'Lo fija tu administrador.';
+  else if (!u.auto) line.textContent = 'Apagado: solo rige la lista que trae la extensión.';
+  else if (u.lastError) line.textContent = 'No se pudo actualizar la última vez; se usa la lista que ya había. Se reintenta solo.';
+  else if (u.lastOk) line.textContent = 'Última revisión ' + ago(u.lastOk) + '.';
+  else line.textContent = 'Aún no se ha revisado.';
+  line.classList.toggle('err', !!u.lastError && !!u.auto);
+}
+
+document.getElementById('auto-update').addEventListener('change', async (e) => {
+  await send({ type: 'settings', settings: { autoUpdate: e.target.checked } });
+  if (e.target.checked) await send({ type: 'update-now' });
+  refresh();
+});
 
 async function refresh() {
   render(await send({ type: 'status' }));
