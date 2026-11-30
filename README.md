@@ -10,6 +10,7 @@
   corta sin volver a preguntar. No cuentan los contadores (0,1,2…), las banderas (0/1) ni el mismo valor repetido.
   Lógica en `extension/core/stream.js`, pruebas en `tests/stream.test.cjs`.
 - **Datos con Tranco** y filtro de imitadores en «populares» (`googll.store` llegó al puesto 2334).
+- **Red de seguridad en la red (`webRequest`):** el service worker mira todas las peticiones, también las de Web Workers y service workers de la página, donde el hook no llega. **Límite que no se puede esquivar en MV3: `webRequest` solo observa, no cancela, así que la 1.ª petición YA salió.** Lo que sí hace: detecta con los mismos detectores del hook (`core/netscan.js`), avisa «YA SALIÓ» en la página y corta lo que siga hacia ese destino con una regla de sesión limitada a la pestaña. Solo actúa en nivel de bloqueo (en aviso solo cuenta), respeta lo que la persona ya aprobó con el aviso del hook y se apaga con `networkNet: false`. En el Red Team: `fetch` desde un Worker y desde un service worker salen **1 de 6** (sin la extensión salen las 6).
 - **Lista de amenazas firmada y diaria:** la extensión descarga cada día la lista pública (Phishing.Database + Tranco), la
   verifica con una firma ECDSA P-256 y solo la usa si es más nueva que la que tiene; cualquier fallo deja la lista anterior.
   Un workflow de GitHub la reconstruye y firma (`.github/workflows/lista-diaria.yml`). Se apaga en el menú o con
@@ -69,7 +70,7 @@ riesgo = sensibilidad del dato × riesgo del destino
 |---|---|
 | Pruebas unitarias del motor | 16/16 |
 | Pruebas de punta a punta en Chromium con la extensión cargada | 16/16 |
-| Red Team: 21 técnicas de exfiltración, veredicto por llegada real al servidor | 20 detenidas; la que pasa (cifrado propio de la página) es un límite declarado |
+| Red Team: 23 técnicas de exfiltración, veredicto por llegada real al servidor | 20 detenidas. **No** se detienen 3, declaradas: cifrado propio de la página (llega) y `fetch` desde un Worker y desde un service worker (**sale la 1.ª petición de 6**; se detecta, se avisa y se corta el resto) |
 | Control: los mismos ataques **sin** extensión | 19/19 llegan (los ataques sí funcionan) |
 | Kits de phishing reproducidos con la red interceptada | 3/3 sin fuga, aun aceptando el aviso ámbar |
 | Phishing real **sin usar listas** (30 mil dominios de Phishing.Database) | 49.5% con señal concreta; el resto pide confirmación |
@@ -177,9 +178,10 @@ respetan. Guía completa en [`docs/probar-en-sitios-reales.md`](docs/probar-en-s
 
 ## Permisos, dichos con honestidad
 
-- Pide `storage` (política administrada y contador). No pide `webRequest`, `tabs`, `alarms` ni permisos de red.
+- Pide `storage` (política administrada y contador), `webRequest` y `declarativeNetRequestWithHostAccess` (red de seguridad, ver Novedades) y `host_permissions` en `<all_urls>`. No pide `tabs` ni `alarms`. Según la tabla oficial de Chrome, `webRequest` y `declarativeNetRequestWithHostAccess` no muestran advertencia de instalación; falta confirmar el efecto de `host_permissions` al subir a la tienda.
 - Sí corre un content script en todos los sitios: Chrome lo muestra como «leer y cambiar tus datos en todos los sitios».
 - El dato completo nunca sale del content script: al service worker solo viaja el tipo y `····1234`.
+- **Lee el contenido de las peticiones, en local:** la red de seguridad (`webRequest`) revisa el cuerpo de las peticiones de la pestaña para reconocer datos sensibles; no guarda ni envía nada de lo que lee.
 - **Una sola petición de red:** la descarga diaria de la lista pública de amenazas (archivo firmado, sin cookies ni referer, sin nada de lo que escribes o visitas). Se apaga en el menú o con la política `autoUpdate`; apagada, no hay red. Frase para el jurado: *«Lo que escribes y visitas nunca sale del navegador; solo bajamos una lista pública, firmada»*.
 
 ## Política administrada (nivel 3)
@@ -196,7 +198,8 @@ Díganlas antes de que se las pregunten.
 
 - **Cifrado por la página.** Si el kit cifra el dato (XOR, AES) antes de enviarlo, no hay forma de reconocerlo. El Red Team lo demuestra.
 - **Un carácter por petición.** Si el kit manda cada tecla por separado, ninguna petición lleva el dato completo. Desde la v1.1.1 se reconoce el patrón por destino (ver Novedades) y se corta el flujo, pero hace falta ver 6 caracteres para reconocerlo: **esos primeros 5 sí salen** (en una CLABE, el banco y parte de la plaza). Un kit que mezcle caracteres de varios campos, que espacie las peticiones más de 15 s o que las reparta entre hosts distintos no se reconoce.
-- **Fuera de alcance del navegador:** service workers de la página, WebRTC, apps de escritorio.
+- **Fuera de alcance:** WebRTC y apps de escritorio. Los service workers y Web Workers de la página ya los ve la red de seguridad, pero solo después de que sale la 1.ª petición (ver arriba).
+- **Red de seguridad: lo que NO cubre.** (1) La 1.ª petición sale siempre. (2) Peticiones en ráfaga paralela (varias a la vez, antes de que la regla exista) salen todas. (3) Cuerpos de más de 256 KB se ignoran: un atacante puede **rellenar** la petición para esquivar esta capa. (4) Los frames de un WebSocket (solo se ve el saludo) y WebRTC. (5) Datos cifrados por la página (ver límite del cifrado). (6) Lo que no sea el destino exacto: cambia de dominio y vuelve a salir una vez.
 - **Una página puede robar un `fetch` limpio** de formas que aún no cubrimos (detenemos `iframe.contentWindow.fetch` y `frames[n].fetch`, pero un atacante adaptativo puede buscar otra puerta). El gancho MAIN es para kits no adaptativos; el mundo aislado sigue decidiendo.
 - **Formularios con `target="_blank"`:** tras aprobar, la ventana se abre y el dato llega (prueba e2e, incluso con `form.submit()` de la página). Lo que **no** se pudo medir es el bloqueador de ventanas real: el Chromium de Playwright no lo aplica. Falta probarlo a mano en Chrome, sobre todo con un iframe de otro origen (el gesto de aprobación ocurre en el marco superior).
 - ~~Avisos dentro de iframes chicos~~ → resuelto: en un marco menor de 560×420 el aviso se muestra en la página principal y la respuesta vuelve al marco de origen.

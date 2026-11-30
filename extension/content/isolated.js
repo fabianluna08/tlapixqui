@@ -123,64 +123,10 @@
   }
 
   // ───────────────────────── lectura de cargas de red ─────────────────────────
-  function flattenJSON(v, prefix, out) {
-    if (out.length > 2000) return;
-    if (v == null) return;
-    if (typeof v === 'object') {
-      if (Array.isArray(v)) v.forEach((x, i) => flattenJSON(x, prefix + '[' + i + ']', out));
-      else for (const k of Object.keys(v)) flattenJSON(v[k], prefix ? prefix + '.' + k : k, out);
-    } else out.push({ name: prefix, value: String(v) });
-  }
-
-  function fieldsFromText(text) {
-    const t = text.trim();
-    if (!t) return { fields: [], raw: '' };
-    if ((t[0] === '{' || t[0] === '[')) {
-      try { const out = []; flattenJSON(JSON.parse(t), '', out); return { fields: out, raw: '' }; } catch (_) { /* no es JSON */ }
-    }
-    if (/^[^=&\s]+=[^&]*(&[^=&\s]+=[^&]*)*$/.test(t) && t.length < 200000) {
-      const out = [];
-      for (const part of t.split('&')) {
-        const i = part.indexOf('=');
-        out.push({ name: N.safeDecodeURIComponent(part.slice(0, i)) || part.slice(0, i), value: N.safeDecodeURIComponent(part.slice(i + 1)) || part.slice(i + 1) });
-      }
-      return { fields: out, raw: '' };
-    }
-    return { fields: [{ name: 'cuerpo', value: t }], raw: t };
-  }
-
-  function fieldsFromUrl(u) {
-    const out = [];
-    try {
-      const url = new URL(u, document.baseURI);
-      for (const [k, v] of url.searchParams) out.push({ name: k, value: v });
-      if (url.hash.length > 1) out.push({ name: '#', value: N.safeDecodeURIComponent(url.hash.slice(1)) || url.hash.slice(1) });
-      const path = N.safeDecodeURIComponent(url.pathname) || url.pathname;
-      if (/\d{6}|[A-Z]{4}\d{6}/i.test(path)) out.push({ name: 'ruta', value: path.replace(/\//g, ' ') });
-    } catch (_) { /* nada */ }
-    return out;
-  }
-
-  function requestFields(req) {
-    const fields = fieldsFromUrl(req.url);
-    const b = req.body || {};
-    if (b.type === 'text' && b.text) fields.push(...fieldsFromText(b.text).fields);
-    else if (b.type === 'form' && b.entries) for (const [k, v, t] of b.entries) fields.push({ name: k, value: v, type: t === 'password' ? 'password' : undefined });
-    return fields;
-  }
-
-  function scanRequest(req) {
-    const fields = requestFields(req);
-    const b = req.body || {};
-    const rawText = b.type === 'text' && b.text ? String(b.text) : '';
-    // Tarjeta en un envío de fondo: solo si la persona la escribió, si la llave o el texto hablan de tarjeta, o si
-    // alguien la disfrazó (base64, URL, dígitos de ancho completo, espacios invisibles): un ID de telemetría no se esconde.
-    const rawOf = new Map(fields.map((x) => [x.name, String(x.value == null ? '' : x.value)]));
-    const disguised = (f) => f.via.length > 0 || f.fields.some((n) => /[０-９​-‍⁠﻿­]/.test(rawOf.get(n) || ''));
-    return D.scanFields(fields, { taints: taints() }).filter((f) => f.type !== 'card' || typedCard(f.value) || disguised(f) ||
-      f.fields.some((n) => D.cardContext(n) || ((n === 'cuerpo' || n === 'ruta' || n === '#') && D.cardTextContext(rawText || req.url))) ||
-      (!f.fields.length && D.cardTextContext(rawText)));
-  }
+  // El escaneo de cargas vive en core/netscan.js (lo comparte la red de seguridad del service worker).
+  const fieldsFromUrl = (u) => NS.netscan.fieldsFromUrl(u, document.baseURI);
+  const requestFields = (req) => NS.netscan.requestFields(req, document.baseURI);
+  const scanRequest = (req) => NS.netscan.scanRequest(req, { base: document.baseURI, taints: taints(), typedCard });
 
   /** ¿Esta petición completa un flujo de un carácter por petición hacia el mismo host? */
   function streamFinding(req) {
@@ -225,6 +171,11 @@
         const handle = NS.overlay.show(msg.model, { onSend: () => reply('send'), onCancel: (why) => reply('cancel', why) });
         shown.set(key, handle);
         sendResponse({ ok: true });
+        return false;
+      }
+      if (msg.type === 'net-alert' && IS_TOP && msg.model) {
+        // Aviso de la red de seguridad: lo que la página mandó por un canal que no pudimos detener a tiempo.
+        NS.overlay.show(msg.model, { onSend() {}, onCancel() {} });
         return false;
       }
       if (msg.type === 'overlay-close' && IS_TOP) {
@@ -317,7 +268,7 @@
     render(g, (send) => {
       prompting = false;
       const demo = g.res.mode === 'demo';
-      chrome.runtime.sendMessage({ type: 'outcome', outcome: send ? (demo ? 'demo-send' : 'override') : 'cancel', action: g.res.decision.action }).catch(() => {});
+      chrome.runtime.sendMessage({ type: 'outcome', outcome: send ? (demo ? 'demo-send' : 'override') : 'cancel', action: g.res.decision.action, dest: g.ctxs[0].dest }).catch(() => {});
       settle(g, send && !demo, send ? 'user' : 'cancel');
       pump();
     });

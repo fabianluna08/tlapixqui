@@ -9,7 +9,7 @@ Esfuerzo: **S** = una tarde · **M** = unos días · **L** = una a dos semanas.
 | Fase | Qué | Esfuerzo | Por qué primero |
 |---|---|---|---|
 | 1 ✔ | Rápidos y sin riesgo: #5 `target="_blank"`, #6 avisos en iframes, #9 política tardía | S + S + S | Defectos de uso reales, sin permisos nuevos |
-| 2 | Red de seguridad en la red: #3 y #4 con `webRequest` | L | Cierra de golpe «otra puerta» y los service workers |
+| 2 ✔ | Red de seguridad en la red: #3 y #4 con `webRequest` (**parcial**: detecta y corta lo siguiente; no puede evitar la 1.ª petición) | L | Cierra de golpe «otra puerta» y los service workers |
 | 3 ✔ | Datos al día: #7 lista firmada (hecho) y #8 dominios recién registrados (**descartado con datos**) | M + — | Es lo que más mueve la detección de phishing nuevo |
 | 4 | Cifrado y teclas sueltas: #1 y #2 | M + M | Lo más difícil; se apoya en la fase 2 |
 | 5 | Firefox | L | Ampliar alcance, no seguridad |
@@ -37,20 +37,27 @@ Esfuerzo: **S** = una tarde · **M** = unos días · **L** = una a dos semanas.
 
 ## 3. Fuera del alcance del navegador (service workers, WebRTC)
 
-**Hoy:** el content script no ve un `fetch` hecho por un service worker que la página registró ni un `RTCDataChannel`.
-- **WebRTC:** envolver `RTCDataChannel.prototype.send` en el hook MAIN. **S**
-- **Service workers:** no se pueden envolver desde la página; se cubren con la **capa de red** (punto 4). **Depende de #4**
-- **Apps de escritorio y llamadas:** fuera de alcance de una extensión; se mantiene como límite declarado (honesto).
-**Se mide:** ataques `webrtc-datachannel` y `service-worker-fetch`.
+**Estado (fase 2): parcial.**
+- **Service workers y Web Workers: detectados, no impedidos.** La red de seguridad (punto 4) los ve; la 1.ª petición sale, el resto se corta y se avisa. Red Team: **sale 1 de 6** (sin la extensión salen las 6).
+- **WebRTC: sin hacer.** `RTCDataChannel` no pasa por `webRequest`. Pendiente: envolver `RTCDataChannel.prototype.send` en el hook MAIN (**S**).
+- **Apps de escritorio y llamadas:** fuera de alcance de una extensión; se mantiene como límite declarado.
 
 ## 4. «Otra puerta» para un `fetch` limpio
 
-**Hoy:** se detienen `iframe.contentWindow.fetch` y `frames[n]`; un atacante adaptativo busca otra.
-**Idea de fondo:** dejar de jugar al gato y al ratón en la página y agregar una **red de seguridad independiente de la API**: `chrome.webRequest.onBeforeRequest` con `requestBody` (observacional en MV3) en el service worker, que ve **cualquier** petición, también las de workers.
-- Detecta el contenido con el mismo motor; si lo encuentra y el destino es de bloqueo, agrega el host a una regla dinámica de `declarativeNetRequest` (corta lo siguiente) y avisa a la pestaña.
-- **Límite honesto:** en MV3 `webRequest` es sólo de observación; la primera petición ya salió. Por eso es una **red**, no la barrera principal (que sigue siendo el hook).
-- **Costo:** permiso `webRequest` + `<all_urls>` ya concedido; hay que revisar con la Chrome Web Store y actualizar la política de privacidad. Es el cambio más sensible de revisión.
-**Se mide:** ataque `puerta-nueva` (p. ej. `fetch` obtenido de un `<iframe srcdoc>` o de `Worker`) que hoy llegaría; con la red debe cortarse a partir de la 2.ª petición. **L**
+**Estado (fase 2): parcial, con un límite que no se puede quitar.** `chrome.webRequest.onBeforeRequest` con `requestBody` mira cualquier petición sin importar la API que la hizo (Workers, service workers, la puerta que un atacante adaptativo encuentre). **En MV3 `webRequest` solo observa: no puede cancelar.** Por eso:
+
+| | Hook de la página | Red de seguridad |
+|---|---|---|
+| Cuándo | **antes** de que salga el dato | **después** de que sale la 1.ª petición |
+| Qué logra | impide la fuga | convierte una fuga silenciosa en una detectada, avisa («YA SALIÓ») y corta lo que siga |
+| Qué no ve | Workers, service workers, otras puertas | ráfagas paralelas, cuerpos > 256 KB (se puede rellenar), WebSocket (solo el saludo), WebRTC |
+
+- Mismos detectores que el hook (`core/netscan.js`, compartido). Solo actúa en nivel de bloqueo; en aviso solo cuenta. Respeta lo que la persona aprobó con el aviso del hook (por pestaña y destino, 60 s). Se apaga con `networkNet: false`.
+- Corta con una regla de sesión (`declarativeNetRequest`): limitada a la pestaña si la hay; si la petición viene de un service worker (sin pestaña), cubre ese destino hasta cerrar el navegador.
+- **Permisos:** `webRequest`, `declarativeNetRequestWithHostAccess` y `host_permissions: <all_urls>`. Según la tabla oficial de Chrome (30-nov-2026) los dos primeros **no muestran advertencia** (`declarativeNetRequest` sin `WithHostAccess` sí: «Bloquear contenido en cualquier página», por eso no se usa). **No verificado:** el efecto de `host_permissions` sobre la advertencia; confirmarlo al subir a la tienda (si pide aceptar de nuevo, Chrome desactiva la extensión hasta que la persona acepte).
+- **Costo:** 0.5 ms por POST típico de 1 KB, 12 ms por 50 KB, 0 sin cuerpo ni query; en el service worker, no en la página.
+- **Pruebas:** 15 en el service worker simulado (4 mutaciones, cada una hace fallar una), 5 de paridad de escaneo y 9 en Chromium real (con control sin extensión). Hallazgo al refactorizar: borré por error dos bloques de `isolated.js` y las 61 pruebas unitarias **pasaron igual**; solo lo atrapó el e2e. Lección: el content script solo se prueba de verdad en Chromium.
+- **Pendiente:** si se quiere evitar la 1.ª petición hace falta bloquear en el camino, que MV3 solo permite a extensiones instaladas por política de empresa (`webRequestBlocking`). Es una vía posible para el despliegue empresarial.
 
 ## 5. `target="_blank"` bloqueado por el bloqueador de ventanas
 **Estado (fase 1):** no se reproduce en el flujo de aprobación (pruebas e2e: la ventana se abre y el dato llega). Queda **sin verificar** contra el bloqueador real: Playwright lo apaga y no se pudo activar aquí. Probar a mano en Chrome, con un iframe de otro origen. Si falla, aplicar la idea de abajo.
