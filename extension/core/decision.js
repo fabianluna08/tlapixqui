@@ -43,7 +43,8 @@
       top: top.f,
       topSensitivity: top.s,
       findings: scored.map((x) => Object.assign({}, x.f, { sensitivity: x.s, risk: x.risk })),
-      showGreen: action === 'pass' && !!rep.verified && policy.showGreen !== false,
+      // El aviso verde («envío revisado») es para datos reales; «texto tecla por tecla» y «contenido cifrado» son señales de patrón y solo confundirían
+      showGreen: action === 'pass' && !!rep.verified && policy.showGreen !== false && top.f.type !== 'stream' && top.f.type !== 'cifrado',
       canOverride: action !== 'block' || policy.allowOverride !== false,
       mode: policy.mode || 'enforce',
     };

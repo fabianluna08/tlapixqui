@@ -11,29 +11,35 @@ Esfuerzo: **S** = una tarde · **M** = unos días · **L** = una a dos semanas.
 | 1 ✔ | Rápidos y sin riesgo: #5 `target="_blank"`, #6 avisos en iframes, #9 política tardía | S + S + S | Defectos de uso reales, sin permisos nuevos |
 | 2 ✔ | Red de seguridad en la red: #3 y #4 con `webRequest` (**parcial**: detecta y corta lo siguiente; no puede evitar la 1.ª petición) | L | Cierra de golpe «otra puerta» y los service workers |
 | 3 ✔ | Datos al día: #7 lista firmada (hecho) y #8 dominios recién registrados (**descartado con datos**) | M + — | Es lo que más mueve la detección de phishing nuevo |
-| 4 | Cifrado y teclas sueltas: #1 y #2 | M + M | Lo más difícil; se apoya en la fase 2 |
+| 4 ✔ | Cifrado y teclas sueltas: #1 (parcial, por contexto) y #2 (1 tecla en vez de 5/18) | M + M | Lo más difícil; se apoya en la fase 2 |
 | 5 | Firefox | L | Ampliar alcance, no seguridad |
 
 ---
 
 ## 1. Cifrado por la página (XOR, AES)
 
-**Hoy:** el dato sale irreconocible. Es el único ataque del Red Team que llega.
-**Idea:** no intentar descifrar; mirar **antes** del cifrado y mirar **después** con otra señal.
-- **Antes:** en el hook MAIN envolver `btoa`, `TextEncoder.prototype.encode`, `crypto.subtle.encrypt/digest/sign` y `String.fromCharCode.apply`; pasar su entrada por los detectores y, si hay dato sensible y luego sale una petición opaca a ese destino, tratarla como hallazgo. Cubre AES/WebCrypto y casi todos los kits reales.
-- **Después:** carga opaca (alta entropía, base64 largo) **+** campo sensible con valor escrito por la persona **+** destino riesgoso → aviso. No bloquea nada sin las tres cosas juntas.
-**No cerrará:** un cifrado hecho con aritmética propia sobre `charCodeAt` (el XOR del Red Team) sin pasar por ninguna API envuelta. La señal «después» es la que lo atrapa; sin ella queda como límite declarado.
-**Se mide:** nuevos ataques `aes-webcrypto`, `xor-con-btoa` y `xor-puro`; los dos primeros deben detenerse, el tercero sólo con la señal combinada.
-**Riesgo:** falsos positivos con apps legítimas que cifran (banca real). Mitigación: sólo cuenta si el destino es gris o peor. **M**
+**Estado (fase 4): parcial, por contexto.** No se descifra nada ni se envuelve `btoa`/`crypto.subtle` (otro gancho en el mundo hostil, y el contexto ya cubre lo importante). Se acusa solo con **tres cosas juntas**: (1) bloque opaco en la petición (`NS.netscan.opaqueCandidates`: base64/hex de 16+ caracteres con algún dígito, que no es JWT ni UUID), (2) de tamaño compatible (`n … n+512` bytes) con un dato sensible que la página tiene **escrito en un campo ahora** o que la persona **tecleó** en los últimos 2 min (sobrevive a que el kit borre el campo), y (3) el riesgo del destino decide: `cifrado 0.7 × destino` → popular/desconocido **pasa**, imitación **bloquea**.
+- **Red Team:** `XOR sobre un campo escrito` y `AES-GCM (WebCrypto) sobre un campo` se **detienen antes de salir**. El `Cifrado XOR` original (dato solo como constante de JS) **sigue llegando**: sin dato en un campo no hay contexto. Es el único hueco de cifrado declarado.
+- **Pruebas:** 2 de reconocimiento de bloques, 1 de decisión por destino, ataques en Chromium real y un escenario con la persona tecleando de verdad y el kit borrando el campo (sin la memoria de lo tecleado, **sale**; con ella, se detiene: comprobado por mutación).
+- **Honestidad sobre falsos positivos:** el bloque opaco por sí solo es **muy común** (tokens, CSRF, ids de sesión). No se midió la tasa en navegación real; lo que la acota es que exige un dato sensible escrito **y** un destino riesgoso, y que a un destino desconocido o de confianza solo puede pasar. No hay corpus de tráfico real para medirlo; si se consigue, es lo primero que habría que medir.
+- **No cubre:** dato que nunca estuvo en un campo; campo borrado antes de teclear; la red de seguridad del service worker no aplica esta heurística (no ve el DOM).
 
 ## 2. Un carácter por petición
 
-**Hoy (v1.1.1):** se reconoce al 6.º carácter; los primeros 5 salen. No cubre mezcla de campos, pausas > 15 s ni reparto entre hosts.
-- **Bajar a 2–3 caracteres** cuando el flujo coincide con lo que la persona **tecleó de verdad** (`typedDigits` ya existe): si dos peticiones seguidas llevan exactamente los dos últimos dígitos tecleados en un campo sensible, se corta desde la 3.ª.
-- **Pausas:** tolerar pausas largas si hay correlación con el teclado (la persona escribe despacio).
-- **Reparto entre hosts y mezcla de campos:** agrupar por **dominio registrable** (no por host) y por **secuencia de pertenencia** al campo tecleado, no por nombre de parámetro.
-**Se mide:** ataques `teclazo-lento` (20 s entre teclas), `teclazo-hosts` (rota subdominios) y `teclazo-mezcla`; y «caracteres filtrados» baja de 5 a ≤ 2 en el caso base.
-**Riesgo:** correlación con teclado = más estado en el content script; hay que acotarlo y borrarlo (privacidad). **M**
+**Estado (fase 4): hecho en lo medible.** El content script guarda en memoria (nunca sale) las teclas de **confianza** de los últimos 10 s; una petición que lleva justo la tecla que acaba de pulsar cuenta como coincidencia (la ventana es por tecla, no entre peticiones). En un campo sensible (tarjeta, CLABE, contraseña…) bastan **2**; en otro, **4**. Se agrupa por dominio aproximado (`siteKey`, sin la lista de sufijos públicos).
+
+| Con alguien escribiendo la CLABE de verdad (Chromium) | Antes | Ahora |
+|---|---|---|
+| Tecleando normal | 5 de 18 | **1** |
+| Rotando el subdominio en cada tecla | 18 de 18 | **1** |
+| Rotando el nombre del parámetro | 18 de 18 | **1** |
+| Pausas de 16 s entre teclas | 5 de 5 | **1** |
+| Destino legítimo (el banco verdadero) | — | llegan las 18, **sin ningún aviso** |
+
+- **Sigue saliendo la 1.ª tecla**: hace falta verla para correlacionar.
+- **Pruebas:** 12 unitarias nuevas (incluidas falsos positivos: prefijos de búsqueda, paginación, latidos; y 5 mutaciones, una de ellas reveló un hueco de cobertura que se cerró) y 6 e2e.
+- **Falso positivo conocido:** un juego o editor que mande cada tecla pulsada a su servidor coincide con el patrón; solo molesta si ese servidor es riesgoso (a uno desconocido o de confianza pasa). El aviso verde de «envío revisado» ya no se muestra para señales de patrón (teclas, cifrado).
+- **No cubre:** una tecla que se manda desde un Worker (la red de seguridad no ve el teclado); teclas sin evento de confianza (pegado desde el portapapeles manda el valor completo, que sí lee el detector normal).
 
 ## 3. Fuera del alcance del navegador (service workers, WebRTC)
 

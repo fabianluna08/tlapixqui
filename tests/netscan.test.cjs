@@ -42,3 +42,35 @@ test('entradas raras no truenan', () => {
   for (const req of [{ url: 'no es url' }, { url: 'https://x.example/', body: {} }, { url: 'https://x.example/', body: { type: 'text', text: '' } }, { url: 'https://x.example/', body: { type: 'text', text: '{"a":' } }])
     assert.doesNotThrow(() => scan(req));
 });
+
+// ───────── bloques opacos (cifrado u ofuscación) ─────────
+const op = (value, name = 'p') => S.opaqueCandidates([{ name, value }]);
+const xor = (txt, k = 0x5a) => Buffer.from([...txt].map((c) => c.charCodeAt(0) ^ k)).toString('base64');
+
+test('opaco: reconoce lo que sale de un XOR, AES, hex y CryptoJS, con su tamaño ya decodificado', () => {
+  const x = op(xor(CLABE));
+  assert.equal(x.length, 1);
+  assert.equal(x[0].bytes, 18, 'un XOR conserva el largo: 18 bytes');
+  assert.equal(x[0].kind, 'base64');
+  const aes = require('node:crypto').randomBytes(46).toString('base64');
+  assert.equal(op(aes)[0].bytes, 46);
+  assert.deepEqual(op(require('node:crypto').randomBytes(24).toString('hex'))[0], { name: 'p', bytes: 24, kind: 'hex' });
+  const cj = 'U2FsdGVkX1+' + require('node:crypto').randomBytes(30).toString('base64').replace(/[=]/g, '');
+  assert.equal(op(cj)[0].kind, 'cryptojs');
+  assert.equal(op(Buffer.from(CLABE).toString('base64').replace(/=+$/, ''))[0].bytes, 18, 'sin relleno también');
+});
+
+test('opaco: lo que parece inocente a simple vista no cuenta', () => {
+  const noes = {
+    jwt: 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r_wW1gFWFOEjXk',
+    uuid: '123e4567-e89b-12d3-a456-426614174000',
+    'palabra larga': 'internacionalizacionabcdefg',
+    'solo números': '12345678901234567890',
+    corto: 'aB3dE5gH7jK9',
+    'con espacios': 'hola esto es un texto normal con 12 numeros',
+    vacío: '',
+  };
+  for (const [n, v] of Object.entries(noes)) assert.deepEqual(op(v), [], n);
+  assert.deepEqual(S.opaqueCandidates(null), []);
+  assert.deepEqual(S.opaqueCandidates([{ name: 'x' }, null]), []);
+});

