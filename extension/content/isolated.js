@@ -33,6 +33,7 @@
   const replayForms = new WeakSet();
   const approvals = new Map(); // host|tipo:hash → expira
   const recentPasswords = []; // [{el, value}] para rastrear contraseñas que salen por fetch/XHR
+  const streams = NS.stream.create(); // «un carácter por petición»: patrón por destino (core/stream.js)
 
   // ───────────────────────── utilidades ─────────────────────────
   const now = () => Date.now();
@@ -160,11 +161,17 @@
     return out;
   }
 
-  function scanRequest(req) {
+  function requestFields(req) {
     const fields = fieldsFromUrl(req.url);
     const b = req.body || {};
     if (b.type === 'text' && b.text) fields.push(...fieldsFromText(b.text).fields);
     else if (b.type === 'form' && b.entries) for (const [k, v, t] of b.entries) fields.push({ name: k, value: v, type: t === 'password' ? 'password' : undefined });
+    return fields;
+  }
+
+  function scanRequest(req) {
+    const fields = requestFields(req);
+    const b = req.body || {};
     const rawText = b.type === 'text' && b.text ? String(b.text) : '';
     // Tarjeta en un envío de fondo: solo si la persona la escribió, si la llave o el texto hablan de tarjeta, o si
     // alguien la disfrazó (base64, URL, dígitos de ancho completo, espacios invisibles): un ID de telemetría no se esconde.
@@ -174,6 +181,22 @@
       f.fields.some((n) => D.cardContext(n) || ((n === 'cuerpo' || n === 'ruta' || n === '#') && D.cardTextContext(rawText || req.url))) ||
       (!f.fields.length && D.cardTextContext(rawText)));
   }
+
+  /** ¿Esta petición completa un flujo de un carácter por petición hacia el mismo host? */
+  function streamFinding(req) {
+    if (!enabledType('stream')) return null;
+    const host = hostOf(req.url);
+    const hit = streams.feed(host, requestFields(req));
+    if (!hit) return null;
+    return {
+      denied: !!hit.denied,
+      finding: {
+        type: 'stream', value: 'stream|' + host + '|' + hit.field, masked: hit.count + ' teclas',
+        detail: `Campo «${hit.field}»: ${hit.count} peticiones de un carácter`, via: ['flujo'], fields: [hit.field],
+      },
+    };
+  }
+  const enabledType = (t) => !config.types || config.types[t] !== false;
 
   // ───────────────────────── decisión y avisos ─────────────────────────
   const groups = new Map();
@@ -191,6 +214,7 @@
     base64: () => 'El dato iba codificado en base64',
     url: () => 'El dato iba codificado dentro de la URL',
     rastreo: () => 'Es la contraseña que escribiste en esta página',
+    flujo: () => 'La página manda lo que escribes de a un carácter por petición: ninguna lleva el dato completo, pero juntas sí',
   };
 
   function groupKey(ctx) {
@@ -349,6 +373,16 @@
       try { req = JSON.parse(ev.detail); } catch (_) { return; }
       if (!config.hookNetwork) return;
       const findings = enabled(scanRequest(req));
+      const flow = streamFinding(req);
+      if (flow && flow.denied) { // la persona ya rechazó este flujo: se corta sin volver a preguntar
+        ev.preventDefault();
+        setTimeout(() => channel.dispatchEvent(new CustomEvent('dnss:res', { detail: JSON.stringify({ id: req.id, allow: false }) })), 0);
+        return;
+      }
+      if (flow && !isApproved(req.url, [flow.finding])) {
+        findings.push(flow.finding);
+        flow.watch = true;
+      }
       if (!findings.length || isApproved(req.url, findings)) return;
       if (req.sync) {
         // XHR síncrono: no podemos esperar a la persona. Se decide con lo que hay: detener y avisar.
@@ -359,7 +393,10 @@
       ev.preventDefault();
       enqueue({
         kind: req.kind, dest: req.url, findings,
-        resolve: (allow) => channel.dispatchEvent(new CustomEvent('dnss:res', { detail: JSON.stringify({ id: req.id, allow: !!allow }) })),
+        resolve: (allow) => {
+          if (!allow && flow && flow.watch) streams.deny(hostOf(req.url));
+          channel.dispatchEvent(new CustomEvent('dnss:res', { detail: JSON.stringify({ id: req.id, allow: !!allow }) }));
+        },
       });
     });
 

@@ -15,6 +15,7 @@ const CORE_ORDER = [
   'core/psl.js',
   'core/idn.js',
   'core/bloom.js',
+  'core/stream.js',
 ];
 
 const BACKGROUND_DATA = [
