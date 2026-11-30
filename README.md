@@ -2,6 +2,15 @@
 
 **Tu dato vale según a dónde va.** *Tlapixqui*, en náhuatl: «el que guarda».
 
+## Novedades v1.1.1
+
+- **Flujo «un carácter por petición»:** un mismo campo que llega a un mismo host como valores de un solo carácter,
+  6 o más veces seguidas, se trata como un dato sensible más (`Texto tecla por tecla 0.7 × riesgo del destino`).
+  Un sitio confiable pasa, uno gris avisa y una imitación se bloquea; si la persona cancela, el resto del flujo se
+  corta sin volver a preguntar. No cuentan los contadores (0,1,2…), las banderas (0/1) ni el mismo valor repetido.
+  Lógica en `extension/core/stream.js`, pruebas en `tests/stream.test.cjs`.
+- **Datos con Tranco** y filtro de imitadores en «populares» (`googll.store` llegó al puesto 2334).
+
 ## Novedades v1.1
 
 - **Aviso antes de escribir:** al enfocar un campo de tarjeta, CLABE, contraseña, CURP, RFC, NSS o INE en un
@@ -54,7 +63,7 @@ riesgo = sensibilidad del dato × riesgo del destino
 |---|---|
 | Pruebas unitarias del motor | 16/16 |
 | Pruebas de punta a punta en Chromium con la extensión cargada | 16/16 |
-| Red Team: 21 técnicas de exfiltración, veredicto por llegada real al servidor | 19 detenidas; las 2 que pasan son límites declarados |
+| Red Team: 21 técnicas de exfiltración, veredicto por llegada real al servidor | 20 detenidas; la que pasa (cifrado propio de la página) es un límite declarado |
 | Control: los mismos ataques **sin** extensión | 19/19 llegan (los ataques sí funcionan) |
 | Kits de phishing reproducidos con la red interceptada | 3/3 sin fuga, aun aceptando el aviso ámbar |
 | Phishing real **sin usar listas** (30 mil dominios de Phishing.Database) | 49.5% con señal concreta; el resto pide confirmación |
@@ -179,7 +188,7 @@ listas de dominios permitidos y bloqueados, y si se permite «Enviar de todos mo
 Díganlas antes de que se las pregunten.
 
 - **Cifrado por la página.** Si el kit cifra el dato (XOR, AES) antes de enviarlo, no hay forma de reconocerlo. El Red Team lo demuestra.
-- **Un carácter por petición.** Si el kit manda cada tecla por separado, ninguna petición lleva el dato completo. Bloquear el último dígito no sirve: el dígito verificador se puede calcular. Esto se resuelve por destino (v2 en red), no por contenido.
+- **Un carácter por petición.** Si el kit manda cada tecla por separado, ninguna petición lleva el dato completo. Desde la v1.1.1 se reconoce el patrón por destino (ver Novedades) y se corta el flujo, pero hace falta ver 6 caracteres para reconocerlo: **esos primeros 5 sí salen** (en una CLABE, el banco y parte de la plaza). Un kit que mezcle caracteres de varios campos, que espacie las peticiones más de 15 s o que las reparta entre hosts distintos no se reconoce.
 - **Fuera de alcance del navegador:** service workers de la página, WebRTC, apps de escritorio.
 - **Una página puede robar un `fetch` limpio** de formas que aún no cubrimos (detenemos `iframe.contentWindow.fetch` y `frames[n].fetch`, pero un atacante adaptativo puede buscar otra puerta). El gancho MAIN es para kits no adaptativos; el mundo aislado sigue decidiendo.
 - **Formularios con `target="_blank"`:** al reenviar tras aprobar, el bloqueador de ventanas emergentes puede detenerlos.

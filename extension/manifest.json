@@ -55,6 +55,7 @@
         "core/normalize.js",
         "core/detectors.js",
         "core/bloom.js",
+        "core/stream.js",
         "content/overlay.js",
         "content/isolated.js"
       ],
