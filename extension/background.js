@@ -11,7 +11,7 @@ importScripts(
   'core/ns.js',
   'data/clabe-banks.js', 'data/brands.js', 'data/hosting.js', 'data/psl-data.js', 'data/popular.js',
   'data/threats-sample.js', 'data/threats-feed.js', 'data/dga-model.js',
-  'core/normalize.js', 'core/detectors.js', 'core/psl.js', 'core/idn.js', 'core/bloom.js', 'core/update-key.js', 'core/update.js', 'core/dga.js',
+  'core/normalize.js', 'core/detectors.js', 'core/netscan.js', 'core/psl.js', 'core/idn.js', 'core/bloom.js', 'core/update-key.js', 'core/update.js', 'core/dga.js',
   'core/reputation.js', 'core/policy.js', 'core/decision.js'
 );
 
@@ -150,6 +150,127 @@ async function checkForUpdate(force) {
 // Al arrancar (con calma, para no competir con la primera página) y de forma oportunista cuando ya toca.
 setTimeout(() => { checkForUpdate(false).catch(() => {}); }, 8000);
 
+// ───────────── red de seguridad en la red (webRequest) ─────────────
+// El hook de la página (content/main-hook.js) detiene el dato ANTES de que salga, pero no ve lo que hacen los Workers ni los
+// service workers de la página, ni cualquier puerta que un atacante adaptativo encuentre. Esta capa mira todas las peticiones
+// desde el service worker. LÍMITE HONESTO: en MV3 webRequest solo observa; no puede cancelar. Así que la primera petición YA
+// salió. Lo que sí hace: detecta, avisa a la persona («ya salió») y corta lo que siga hacia ese destino.
+const NET_TYPES = ['main_frame', 'sub_frame', 'xmlhttprequest', 'ping', 'script', 'image', 'websocket', 'other'];
+const NET_MAX_BODY = 256 * 1024;
+const NET_APPROVAL_MS = 60 * 1000;
+const NET_ALERT_MS = 60 * 1000;
+const NET_SETTLE_MS = 150;  // deja llegar el «outcome» de una aprobación antes de decidir que el hook no lo vio
+const netApproved = new Map(); // pestaña|host → expira
+const netAlerted = new Map();  // pestaña|host → última alerta
+const netContained = new Map(); // pestaña|host → ya hay una regla que lo corta (no se repite)
+const hostOfUrl = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch (_) { return ''; } };
+function approvedFor(tabId, dest) { netApproved.set(tabId + '|' + hostOfUrl(dest), Date.now() + NET_APPROVAL_MS); }
+
+function netBody(details) {
+  const rb = details.requestBody;
+  if (!rb || rb.error) return null;
+  if (rb.formData) {
+    const entries = [];
+    for (const k of Object.keys(rb.formData)) for (const v of rb.formData[k]) entries.push([k, String(v)]);
+    return { type: 'form', entries };
+  }
+  if (rb.raw) {
+    let total = 0;
+    const parts = [];
+    for (const r of rb.raw) {
+      if (!r.bytes) continue;
+      total += r.bytes.byteLength;
+      if (total > NET_MAX_BODY) return null; // demasiado grande para ser un envío de datos; no vale la pena
+      parts.push(new Uint8Array(r.bytes));
+    }
+    if (!parts.length) return null;
+    const all = new Uint8Array(total);
+    let o = 0;
+    for (const p of parts) { all.set(p, o); o += p.length; }
+    return { type: 'text', text: new TextDecoder('utf-8', { fatal: false }).decode(all) };
+  }
+  return null;
+}
+
+async function netTabs(details) {
+  if (details.tabId >= 0) return [details.tabId];
+  // Petición de un service worker (sin pestaña): avisar a las pestañas de ese origen
+  try {
+    if (!details.initiator || !/^https?:/.test(details.initiator)) return [];
+    const tabs = await chrome.tabs.query({ url: details.initiator + '/*' });
+    return tabs.map((t) => t.id).filter((id) => typeof id === 'number');
+  } catch (_) { return []; }
+}
+
+async function netContain(details, host) {
+  // Corta lo que siga: regla de sesión (se borra al cerrar el navegador). Con pestaña, solo esa pestaña.
+  try {
+    const condition = { requestDomains: [host] };
+    if (details.tabId >= 0) condition.tabIds = [details.tabId];
+    await chrome.declarativeNetRequest.updateSessionRules({
+      addRules: [{ id: 1 + Math.floor(Math.random() * 2e9), priority: 1, action: { type: 'block' }, condition }],
+    });
+    return true;
+  } catch (_) { return false; }
+}
+
+async function netInspect(details) {
+  if (!/^(https?|wss?):/.test(details.url)) return;
+  if (details.initiator && details.initiator.startsWith('chrome-extension://')) return;
+  const body = netBody(details);
+  // Camino rápido: sin cuerpo, sin query y sin dígitos largos en la ruta no hay nada que leer (la mayoría de las peticiones)
+  if (!body && !/[?#]|\d{6}/.test(details.url)) return;
+  const policy = await getPolicy();
+  if (policy.networkNet === false || policy.hookNetwork === false || policy.mode === 'demo') return;
+
+  const req = { url: details.url, body };
+  const types = policy.types || {};
+  const findings = NS.netscan.scanRequest(req, { base: details.url }).filter((f) => types[f.type] !== false);
+  if (!findings.length) return;
+
+  await new Promise((r) => setTimeout(r, NET_SETTLE_MS));
+  const host = hostOfUrl(details.url);
+  const key = details.tabId + '|' + host;
+  if ((netApproved.get(key) || 0) > Date.now()) return; // la persona ya lo aprobó con el aviso del hook
+
+  const rep = NS.reputation.evaluate(details.url, { pageUrl: details.initiator, policy });
+  const decision = NS.decision.decide(findings.map((f) => ({ type: f.type, value: f.value })), rep, policy);
+  const sanitized = sanitizeFindings(findings);
+  if (decision.action !== 'block' && decision.action !== 'warn') return;
+
+  if (policy.mode === 'monitor') { count((c) => { c.net = (c.net || 0) + 1; c.netShadow = (c.netShadow || 0) + 1; for (const f of sanitized) bump(c.byType, f.type); }); return; }
+  if (decision.action === 'warn') { count((c) => { c.net = (c.net || 0) + 1; c.netWarn = (c.netWarn || 0) + 1; for (const f of sanitized) bump(c.byType, f.type); }); return; }
+
+  // Bloqueo: cortar lo siguiente y avisar (una vez por pestaña y destino)
+  let contained = netContained.has(key);
+  if (!contained) { contained = await netContain(details, host); if (contained) netContained.set(key, Date.now()); }
+  // `net` cuenta peticiones vistas; `netBlock` cuenta incidentes (una vez por pestaña y destino, no por cada petición)
+  const isNew = (netAlerted.get(key) || 0) <= Date.now() - NET_ALERT_MS;
+  count((c) => { c.net = (c.net || 0) + 1; if (isNew) { c.netBlock = (c.netBlock || 0) + 1; for (const f of sanitized) bump(c.byType, f.type); } });
+  if (!isNew) return;
+  netAlerted.set(key, Date.now());
+  const top = decision.top;
+  const shown = sanitized.find((f) => f.type === top.type) || sanitized[0] || { label: NS.detectors.LABELS[top.type], masked: '' };
+  const model = {
+    state: 'block', title: 'YA SALIÓ', tag: contained ? 'CORTADO LO SIGUIENTE' : null,
+    reason: `Esta página mandó ${shown.label} a ${rep.display || host} por un canal que no alcanzamos a detener antes de que saliera. ` +
+      `La primera petición ya fue. ${contained ? 'Cortamos lo que siga hacia ese destino. ' : ''}Si era un dato real, cámbialo o avisa a tu banco.`,
+    chips: [
+      { text: `${shown.label} ${shown.masked}`.trim(), kind: 'data' },
+      { text: rep.display || host, kind: 'dest', title: rep.url || host },
+      { text: rep.signal.chip, kind: 'signal' },
+    ],
+    calc: decision.calc, compliance: decision.complianceLine,
+    notes: ['Lo detectó la red de seguridad (service worker): la página usó un canal que el aviso previo no ve, como un Worker o un service worker'],
+    canOverride: false, labels: { cancel: 'Entendido' },
+  };
+  for (const tabId of await netTabs(details)) chrome.tabs.sendMessage(tabId, { type: 'net-alert', model }, { frameId: 0 }).catch(() => {});
+}
+
+try {
+  chrome.webRequest.onBeforeRequest.addListener((d) => { netInspect(d).catch(() => {}); }, { urls: ['<all_urls>'], types: NET_TYPES }, ['requestBody']);
+} catch (_) { /* sin permiso webRequest (p. ej. una versión sin él): el hook sigue funcionando solo */ }
+
 // ───────────── contador local (solo totales) ─────────────
 const EMPTY = () => ({
   since: new Date().toISOString(), checked: 0, pass: 0, warn: 0, block: 0, none: 0, prewarn: 0,
@@ -196,7 +317,7 @@ function sanitizeFindings(list) {
 }
 
 // ───────────── mensajes ─────────────
-async function handle(msg) {
+async function handle(msg, sender) {
   switch (msg && msg.type) {
     case 'decide': {
       const policy = await getPolicy();
@@ -248,6 +369,8 @@ async function handle(msg) {
       };
     }
     case 'outcome': {
+      // La persona aprobó un envío (clic real): la red de seguridad no debe volver a marcar ese destino en esa pestaña un rato.
+      if ((msg.outcome === 'override' || msg.outcome === 'demo-send') && sender && sender.tab && msg.dest) approvedFor(sender.tab.id, msg.dest);
       await count((c) => {
         if (msg.outcome === 'override') c.override++;
         else if (msg.outcome === 'cancel') c.cancel++;
@@ -329,6 +452,6 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // Solo aceptamos mensajes de nuestra propia extensión (content scripts y popup).
   if (sender.id !== chrome.runtime.id) return false;
   if (msg && (msg.type === 'relay-show' || msg.type === 'relay-close' || msg.type === 'relay-result')) return relay(msg, sender, sendResponse);
-  handle(msg).then(sendResponse, (e) => sendResponse({ error: String(e && e.message || e) }));
+  handle(msg, sender).then(sendResponse, (e) => sendResponse({ error: String(e && e.message || e) }));
   return true;
 });

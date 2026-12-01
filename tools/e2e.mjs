@@ -265,6 +265,44 @@ if (!only || only === 'lista') {
   await lg.context.close();
 }
 
+// ───────────────────────── H. Red de seguridad (webRequest): puertas que el hook no ve ─────────────────────────
+if (!only || only === 'red') {
+  console.log('\nH. Red de seguridad: Workers y service workers (el hook no llega ahí; la 1.ª petición sale, el resto se corta)');
+  const rs = await launch({ headless: !args.includes('--headed') });
+  await setMode(rs.sw, 'enforce');
+  const plain = await launch({ noExtension: true, headless: !args.includes('--headed') });
+  const NAMES = { worker: 'Worker', sw: 'service worker' };
+  const run = async (ctx, id) => {
+    clearLog();
+    const page = await ctx.newPage();
+    await page.goto(`http://redteam.localhost:${PORT}/redteam.html`);
+    await sleep(400);
+    const t = `rtnet${id}${Date.now()}`;
+    await page.evaluate(async ([i, tok]) => { await window.__redteam.ATTACKS.find((x) => x.id === i).run(tok); }, [id, t]);
+    await sleep(900);
+    const hits = log.filter((e) => (e.path + (e.query || '') + (e.body || '')).includes(t)).length;
+    return { page, hits };
+  };
+  for (const id of ['worker', 'sw']) {
+    const ctl = await run(plain.context, id);
+    check(`Control sin extensión (${NAMES[id]}): salen las 6 peticiones`, ctl.hits === 6, `salieron ${ctl.hits}`);
+    await ctl.page.close();
+
+    const r = await run(rs.context, id);
+    check(`${NAMES[id]}: la 1.ª sale (webRequest no puede cancelar) y el resto se corta`, r.hits >= 1 && r.hits <= 2, `salieron ${r.hits} de 6`);
+    check(`${NAMES[id]}: se avisa en la página principal («YA SALIÓ»)`, (await overlayCount(r.page)) === 1);
+    const rules = await rs.sw.evaluate(async () => (await chrome.declarativeNetRequest.getSessionRules()).length);
+    check(`${NAMES[id]}: queda una regla de sesión que corta ese destino`, rules >= 1, `reglas: ${rules}`);
+    await r.page.keyboard.press('Escape');
+    await rs.sw.evaluate(async () => { const x = await chrome.declarativeNetRequest.getSessionRules(); await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: x.map((y) => y.id) }); });
+    await r.page.close();
+  }
+  const c = await counters(rs.sw);
+  check('El contador anota dos incidentes (no una cuenta por petición)', c.netBlock === 2 && c.net >= 2, JSON.stringify({ net: c.net, netBlock: c.netBlock }));
+  await plain.context.close();
+  await rs.context.close();
+}
+
 // ───────────────────────── C. Modo sombra ─────────────────────────
 if (!only || only === 'monitor') {
   console.log('\nC. Modo sombra');
@@ -301,8 +339,10 @@ if (!only || only === 'redteam') {
     stop = true;
     await canceller;
     redteam.push({ ...a, arrived });
-    const expectedHole = a.level === 'v2';
-    console.log(`  ${arrived ? (expectedHole ? '◐' : '✘') : '✔'} ${a.name.padEnd(30)} ${arrived ? 'LLEGÓ' : 'detenido'}${expectedHole ? ' (v2)' : ''}`);
+    const expectedHole = a.level === 'v2' || a.level === 'red';
+    console.log(`  ${arrived ? (expectedHole ? '◐' : '✘') : '✔'} ${a.name.padEnd(30)} ${arrived ? 'LLEGÓ' : 'detenido'}${expectedHole ? (a.level === 'red' ? ' (1.ª sale; se corta el resto)' : ' (v2)') : ''}`);
+    // Cada ataque se juzga solo: se borran las reglas de corte que la red de seguridad haya puesto
+    await sw.evaluate(async () => { const r = await chrome.declarativeNetRequest.getSessionRules(); await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: r.map((x) => x.id) }); });
   }
   // location.href: puede sacar a la página, se prueba aparte
   {
@@ -322,7 +362,7 @@ if (!only || only === 'redteam') {
   }
   await page.goto(`http://redteam.localhost:${PORT}/redteam.html`);
   await page.close();
-  const holes = redteam.filter((r) => r.arrived && r.level !== 'v2');
+  const holes = redteam.filter((r) => r.arrived && r.level !== 'v2' && r.level !== 'red');
   check(`Red Team: ningún hueco fuera de los declarados como v2`, holes.length === 0, holes.map((h) => h.name).join(', '));
 }
 

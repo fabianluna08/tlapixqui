@@ -26,7 +26,12 @@
   },
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "webRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ],
   "storage": {
     "managed_schema": "managed_schema.json"
@@ -54,6 +59,7 @@
         "data/clabe-banks.js",
         "core/normalize.js",
         "core/detectors.js",
+        "core/netscan.js",
         "core/bloom.js",
         "core/stream.js",
         "content/overlay.js",

@@ -98,6 +98,13 @@
       <ul>
         <li><b>Leer y cambiar datos en los sitios que visitas:</b> necesario para revisar los formularios y envíos de
           cualquier página antes de que salgan, y para mostrar el aviso.</li>
+        <li><b>Observar las peticiones de red (<code>webRequest</code>) y cortar destinos (<code>declarativeNetRequestWithHostAccess</code>):</b>
+          red de seguridad para lo que la página envía por Workers o service workers, donde el aviso previo no llega.
+          El contenido se revisa <b>en tu equipo</b>, solo para reconocer datos sensibles enviados a un sitio riesgoso;
+          no se guarda ni se transmite. Si detecta uno, te avisa («ya salió») y corta lo que siga hacia ese destino en
+          esa pestaña hasta que cierres el navegador. Tu organización puede apagarlo con la política
+          <code>networkNet</code>. Limitación: en Chrome esta capa solo observa, así que la primera petición de ese
+          canal ya salió cuando se detecta.</li>
         <li><b><code>storage</code>:</b> guardar tus ajustes y el contador en tu equipo.</li>
         <li><b><code>activeTab</code>:</b> al abrir el menú, leer el dominio de la pestaña actual para rellenar
           «Mis sitios». Solo cuando tú abres el menú.</li>

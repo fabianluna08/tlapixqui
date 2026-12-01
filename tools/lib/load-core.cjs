@@ -12,6 +12,7 @@ const CORE_ORDER = [
   'data/hosting.js',
   'core/normalize.js',
   'core/detectors.js',
+  'core/netscan.js',
   'core/psl.js',
   'core/idn.js',
   'core/bloom.js',
