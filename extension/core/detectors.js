@@ -14,8 +14,8 @@
   const NS = root.DNSShield;
   const N = NS.normalize;
 
-  const LABELS = { card: 'Tarjeta', clabe: 'CLABE', curp: 'CURP', rfc: 'RFC', password: 'Contraseña', nss: 'NSS', ine: 'Clave de elector', stream: 'Texto tecla por tecla' };
-  const SENSITIVITY = { card: 1.0, clabe: 0.9, curp: 0.7, rfc: 0.6, password: 0.7, nss: 0.7, ine: 0.7, stream: 0.7 };
+  const LABELS = { card: 'Tarjeta', clabe: 'CLABE', curp: 'CURP', rfc: 'RFC', password: 'Contraseña', nss: 'NSS', ine: 'Clave de elector', stream: 'Texto tecla por tecla', cifrado: 'Contenido cifrado por la página' };
+  const SENSITIVITY = { card: 1.0, clabe: 0.9, curp: 0.7, rfc: 0.6, password: 0.7, nss: 0.7, ine: 0.7, stream: 0.7, cifrado: 0.7 };
   const COMPLIANCE = { card: 'PCI DSS', clabe: 'LFPDPPP', curp: 'LFPDPPP', rfc: 'LFPDPPP', password: 'LFPDPPP', nss: 'LFPDPPP', ine: 'LFPDPPP' };
 
   // ───────────────────────── Tarjeta ─────────────────────────

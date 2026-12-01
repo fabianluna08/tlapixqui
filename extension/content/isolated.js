@@ -128,17 +128,40 @@
   const requestFields = (req) => NS.netscan.requestFields(req, document.baseURI);
   const scanRequest = (req) => NS.netscan.scanRequest(req, { base: document.baseURI, taints: taints(), typedCard });
 
-  /** ¿Esta petición completa un flujo de un carácter por petición hacia el mismo host? */
+  // Teclas reales (eventos de confianza) de los últimos segundos. Solo en memoria y nunca salen de este script:
+  // sirven para reconocer una petición que lleva justo lo que la persona acaba de teclear.
+  const keys = []; // [{ ch, t, el, sensitive, used }]
+  function recordKey(ch, el) {
+    const t = now();
+    const last = keys[keys.length - 1];
+    if (last && last.ch === ch && last.el === el && t - last.t < 60) return; // keydown + input de la misma tecla
+    keys.push({ ch, t, el, sensitive: !!fieldKind(el), used: false });
+    while (keys.length > 64 || (keys.length && t - keys[0].t > 10000)) keys.shift();
+  }
+  const srcOf = (e) => (e.composedPath && e.composedPath()[0]) || e.target;
+  window.addEventListener('keydown', (e) => {
+    if (e.isTrusted && typeof e.key === 'string' && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) recordKey(e.key, srcOf(e));
+  }, true);
+  window.addEventListener('input', (e) => {
+    if (e.isTrusted && typeof e.data === 'string' && e.data.length === 1) recordKey(e.data, srcOf(e));
+  }, true);
+
+  /** ¿Esta petición completa un flujo de un carácter por petición (o lleva justo las teclas que se acaban de pulsar)? */
   function streamFinding(req) {
     if (!enabledType('stream')) return null;
     const host = hostOf(req.url);
-    const hit = streams.feed(host, requestFields(req));
+    const fields = requestFields(req);
+    // Las dos señales se alimentan siempre (cada una lleva su propia cuenta); gana la que llegue primero a su umbral
+    const byKeys = streams.feedCorrelated(host, fields, keys);
+    const byFlow = streams.feed(host, fields);
+    const hit = byKeys || byFlow;
     if (!hit) return null;
     return {
       denied: !!hit.denied,
       finding: {
         type: 'stream', value: 'stream|' + host + '|' + hit.field, masked: hit.count + ' teclas',
-        detail: `Campo «${hit.field}»: ${hit.count} peticiones de un carácter`, via: ['flujo'], fields: [hit.field],
+        detail: hit.correlated ? `${hit.count} peticiones con las teclas que acabas de pulsar` : `Campo «${hit.field}»: ${hit.count} peticiones de un carácter`,
+        via: [hit.correlated ? 'teclas' : 'flujo'], fields: [hit.field],
       },
     };
   }
@@ -195,6 +218,66 @@
     });
   } catch (_) { /* contexto invalidado */ }
 
+  // ───────────────────────── cifrado por la página (heurística de contexto) ─────────────────────────
+  // No se intenta descifrar nada. Se acusa solo con las TRES cosas juntas: (1) la petición lleva un bloque opaco (base64/hex),
+  // (2) de un tamaño compatible con un dato sensible que la página tiene escrito en un campo en este momento, y (3) después
+  // el riesgo del destino decide (a un sitio de confianza pasa; a un desconocido avisa o pasa; a una imitación se bloquea).
+  // Es una heurística: un token legítimo del mismo tamaño hacia un destino riesgoso también coincidiría.
+  // No ve nada si la página borra el campo antes de enviar, ni si el dato nunca estuvo en un campo (solo en una variable JS).
+  const OPAQUE_SLACK = 512; // IV, etiqueta, relleno, JSON alrededor del dato…
+  // Lo que la persona tecleó de verdad (eventos de confianza) en los últimos 2 min: sobrevive aunque la página borre el campo
+  // justo después de llamar a fetch(). Solo en memoria, nunca sale de este script.
+  const TYPED_TTL = 120 * 1000;
+  const typedSecrets = new Map(); // elemento → { type, n, t }
+  function noteTypedSecret(el) {
+    try {
+      const v = el.value;
+      const f = v && v.length >= 4 && v.length <= 200 ? D.scanFields([{ name: el.name || el.id || '', value: v, type: el.type }], {}) : [];
+      if (f.length) { typedSecrets.set(el, { type: f[0].type, n: String(f[0].value).length, t: now() }); if (typedSecrets.size > 20) typedSecrets.delete(typedSecrets.keys().next().value); }
+      else typedSecrets.delete(el);
+    } catch (_) { /* nada */ }
+  }
+  window.addEventListener('input', (e) => {
+    const src = srcOf(e);
+    if (e.isTrusted && src && (src.tagName === 'INPUT' || src.tagName === 'TEXTAREA')) noteTypedSecret(src);
+  }, true);
+  let secretsCache = { t: 0, list: [] };
+  function pageSecrets() {
+    const t = now();
+    if (t - secretsCache.t < 800) return secretsCache.list;
+    const fields = [];
+    try {
+      for (const el of document.querySelectorAll('input, textarea')) {
+        const type = String(el.type || '').toLowerCase();
+        if (['checkbox', 'radio', 'file', 'submit', 'button', 'reset', 'image'].includes(type)) continue;
+        const v = el.value;
+        if (v && v.length >= 4 && v.length <= 200) fields.push({ name: el.name || el.id || '', value: v, type });
+      }
+    } catch (_) { /* nada */ }
+    const list = D.scanFields(fields, {}).concat(taints()).map((f) => ({ type: f.type, n: String(f.value).length }));
+    for (const [el, r] of typedSecrets) { if (t - r.t > TYPED_TTL) typedSecrets.delete(el); else list.push({ type: r.type, n: r.n }); }
+    secretsCache = { t, list };
+    return list;
+  }
+
+  function opaqueFinding(req) {
+    if (!enabledType('cifrado')) return null;
+    const cands = NS.netscan.opaqueCandidates(requestFields(req));
+    if (!cands.length) return null;
+    const secrets = pageSecrets();
+    if (!secrets.length) return null;
+    for (const c of cands) {
+      const sec = secrets.find((x) => c.bytes >= x.n && c.bytes <= x.n + OPAQUE_SLACK);
+      if (!sec) continue;
+      return {
+        type: 'cifrado', value: 'cifrado|' + hostOf(req.url) + '|' + c.name, masked: c.bytes + ' bytes',
+        detail: `Campo «${c.name || 'cuerpo'}»: ${c.bytes} bytes ilegibles; la página tiene ${D.LABELS[sec.type]} escrito`,
+        via: ['opaco'], fields: [c.name || 'cuerpo'],
+      };
+    }
+    return null;
+  }
+
   // ───────────────────────── decisión y avisos ─────────────────────────
   const groups = new Map();
   const promptQueue = [];
@@ -212,6 +295,8 @@
     url: () => 'El dato iba codificado dentro de la URL',
     rastreo: () => 'Es la contraseña que escribiste en esta página',
     flujo: () => 'La página manda lo que escribes de a un carácter por petición: ninguna lleva el dato completo, pero juntas sí',
+    opaco: () => 'El contenido va cifrado u ofuscado, así que no se puede leer; la página tiene un dato sensible escrito y el destino es riesgoso',
+    teclas: () => 'Cada petición lleva justo la tecla que acabas de pulsar: la página te está copiando mientras escribes',
   };
 
   function groupKey(ctx) {
@@ -370,6 +455,7 @@
       try { req = JSON.parse(ev.detail); } catch (_) { return; }
       if (!config.hookNetwork) return;
       const findings = enabled(scanRequest(req));
+      if (!findings.length) { const hid = opaqueFinding(req); if (hid) findings.push(hid); }
       const flow = streamFinding(req);
       if (flow && flow.denied) { // la persona ya rechazó este flujo: se corta sin volver a preguntar
         ev.preventDefault();

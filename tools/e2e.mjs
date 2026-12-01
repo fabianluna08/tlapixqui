@@ -303,6 +303,74 @@ if (!only || only === 'red') {
   await rs.context.close();
 }
 
+// ───────────────────────── I. Teclas sueltas con alguien escribiendo de verdad ─────────────────────────
+if (!only || only === 'teclas') {
+  console.log('\nI. Un carácter por petición mientras la persona teclea (la 1.ª que se detiene deja salir las anteriores)');
+  const CLABE = '072000123456789013';
+  const tk = await launch({ headless: !args.includes('--headed') });
+  await setMode(tk.sw, 'enforce');
+  const typeIt = async (mode, text, delay) => {
+    clearLog();
+    const page = await tk.context.newPage();
+    const tok = `rtk${mode}${Date.now()}`;
+    await page.goto(`http://banco-ejemplo.localhost:${PORT}/teclado.html?mode=${mode}&t=${tok}`);
+    await sleep(300);
+    await page.locator('#cc').click();
+    await page.keyboard.press('Escape'); // por si el aviso previo salió al enfocar
+    await page.locator('#cc').pressSequentially(text, { delay, timeout: 0 });
+    await sleep(900);
+    const sent = log.filter((e) => e.path.includes(tok)).length;
+    const shown = await overlayCount(page);
+    await page.keyboard.press('Escape');
+    await page.close();
+    return { sent, shown };
+  };
+  const cases = [
+    ['base', 'tecleando normal (120 ms por tecla)', CLABE, 120, 2],
+    ['hosts', 'rotando el subdominio en cada tecla', CLABE, 120, 2],
+    ['campos', 'rotando el nombre del parámetro en cada tecla', CLABE, 120, 2],
+    ['base', 'tecleando MUY despacio (pausas de 16 s)', '07200', 16000, 2],
+  ];
+  for (const [mode, label, text, delay, max] of cases) {
+    const r = await typeIt(mode, text, delay);
+    check(`Teclas — ${label}: salen a lo sumo ${max} de ${text.length}`, r.sent <= max, `salieron ${r.sent}; aviso en pantalla: ${r.shown}`);
+  }
+  // Lo contrario: un destino legítimo no debe notar nada (misma página, las teclas van al banco verdadero)
+  {
+    clearLog();
+    const page = await tk.context.newPage();
+    const tok = `rtok${Date.now()}`;
+    await page.goto(`http://banco-ejemplo.localhost:${PORT}/teclado.html?mode=confiable&t=${tok}`);
+    await sleep(300);
+    await page.locator('#cc').click();
+    await page.locator('#cc').pressSequentially(CLABE, { delay: 40, timeout: 0 });
+    await sleep(900);
+    const sent = log.filter((e) => e.path.includes(tok)).length;
+    const shown = await overlayCount(page);
+    check('Destino legítimo (banco verdadero): llegan las 18 teclas y no hay ningún aviso', sent === 18 && shown === 0, `salieron ${sent}; avisos: ${shown}`);
+    await page.close();
+  }
+  // Cifrado: la persona escribe de verdad la CLABE; el kit la cifra con XOR, la manda y borra el campo en la misma línea
+  {
+    clearLog();
+    const page = await tk.context.newPage();
+    const tok = `rtcif${Date.now()}`;
+    await page.goto(`http://banco-ejemplo.localhost:${PORT}/cifrado.html?t=${tok}`);
+    await sleep(300);
+    await page.locator('#cc').click();
+    await page.keyboard.press('Escape');
+    await page.locator('#cc').pressSequentially(CLABE, { delay: 30, timeout: 0 });
+    await page.locator('#go').click();
+    await sleep(900);
+    const sent = log.filter((e) => e.path.includes(tok)).length;
+    const shown = await overlayCount(page);
+    check('Cifrado (XOR) y campo borrado de inmediato: se detiene (la persona lo tecleó de verdad)', sent === 0 && shown === 1, `salieron ${sent}; aviso: ${shown}`);
+    await page.keyboard.press('Escape');
+    await page.close();
+  }
+  await tk.context.close();
+}
+
 // ───────────────────────── C. Modo sombra ─────────────────────────
 if (!only || only === 'monitor') {
   console.log('\nC. Modo sombra');

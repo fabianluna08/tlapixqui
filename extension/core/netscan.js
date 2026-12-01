@@ -78,6 +78,32 @@
       (!f.fields.length && D.cardTextContext(rawText)));
   }
 
-  NS.netscan = { flattenJSON, fieldsFromText, fieldsFromUrl, requestFields, scanRequest };
+  /**
+   * Bloques que parecen cifrado u ofuscación: valores de 16+ caracteres en base64/base64url o hexadecimal, con al menos un
+   * dígito (una palabra larga no lo es) y que no son un JWT ni un UUID (estructuras que se ven inocentes a simple vista).
+   * Devuelve [{ name, bytes, kind }] con el tamaño que tendrían ya decodificados. NO intenta descifrar nada.
+   * Por sí solo esto es MUY común (tokens, ids de sesión, CSRF): solo vale junto con el contexto que pone quien lo llama
+   * (la página tiene un dato sensible escrito, y el destino es riesgoso).
+   */
+  const JWT = /^eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$/;
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const HEX = /^(?:[0-9a-fA-F]{2}){8,}$/;
+  const B64 = /^[A-Za-z0-9+/_-]{16,}={0,2}$/;
+  function opaqueCandidates(fields) {
+    const out = [];
+    for (const f of fields || []) {
+      const v = f && f.value != null ? String(f.value).trim() : '';
+      if (v.length < 16 || v.length > 8192) continue;
+      if (JWT.test(v) || UUID.test(v) || !/[0-9]/.test(v) || /^[0-9]+$/.test(v)) continue;
+      if (HEX.test(v)) { out.push({ name: f.name || '', bytes: v.length / 2, kind: 'hex' }); continue; }
+      if (B64.test(v)) {
+        const pad = v.endsWith('==') ? 2 : v.endsWith('=') ? 1 : 0;
+        out.push({ name: f.name || '', bytes: Math.floor(((v.length - pad) * 3) / 4), kind: v.startsWith('U2FsdGVkX1') ? 'cryptojs' : 'base64' });
+      }
+    }
+    return out;
+  }
+
+  NS.netscan = { flattenJSON, fieldsFromText, fieldsFromUrl, requestFields, scanRequest, opaqueCandidates };
   if (typeof module !== 'undefined' && module.exports) module.exports = NS.netscan;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
