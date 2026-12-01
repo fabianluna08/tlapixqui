@@ -73,7 +73,7 @@ TAMBIÉN
 • Para empresas: configurable por política (GPO, Intune, macOS, Linux)
 
 PRIVACIDAD
-Sin servidor y sin peticiones de red: todo se revisa en tu navegador. El dato completo nunca sale de la página; solo se guardan tus ajustes y un contador de totales en tu equipo.
+Sin servidor propio: todo se revisa en tu navegador. El dato completo nunca sale de la página; solo se guardan tus ajustes y un contador de totales en tu equipo. La única petición de red es la descarga diaria de la lista pública de phishing (archivo firmado, sin enviar nada tuyo); se puede apagar en el menú.
 
 Tlapixqui no está afiliado a ninguno de los bancos, empresas ni dependencias que menciona; sus nombres se usan solo para detectar imitaciones.
 ```
@@ -94,9 +94,14 @@ Tlapixqui no está afiliado a ninguno de los bancos, empresas ni dependencias qu
 |---|---|
 | `storage` | Guardar en el equipo los ajustes de la persona (modo de protección, sitios de confianza y bloqueados) y un contador local de totales. Además, leer la política administrada (`storage.managed`) cuando una organización configura la extensión. Nada se envía fuera del navegador. |
 | `activeTab` | Cuando la persona abre el menú de la extensión, leer el dominio de la pestaña actual para rellenar «Mis sitios» y que pueda marcarlo como de confianza o bloqueado con un clic. Solo se usa al abrir el menú. |
+| `webRequest` | Red de seguridad: observar (sin poder cancelar ni modificar) las peticiones que la página hace por canales donde el script de contenido no llega: Web Workers y service workers de la página. Se lee el contenido localmente, solo para reconocer datos sensibles (tarjeta, CLABE, CURP…) enviados a un sitio riesgoso; nada se guarda ni se envía. Si encuentra uno, avisa a la persona y corta lo que siga hacia ese destino. Se puede apagar con la política `networkNet: false`. |
+| `declarativeNetRequestWithHostAccess` | Solo para cortar, con una regla de sesión (se borra al cerrar el navegador) y limitada a la pestaña, las peticiones siguientes hacia un destino que acaba de recibir un dato sensible. No bloquea contenido de forma general; las reglas las crea la extensión únicamente tras esa detección. |
+| `host_permissions` (`<all_urls>`) | Necesario para que `webRequest` y la regla de corte funcionen en cualquier destino (el phishing puede estar en cualquier dominio). Es el mismo alcance que ya tienen los scripts de contenido. |
 | Permiso de host (scripts de contenido en `<all_urls>`) | El phishing puede estar en cualquier dominio, incluidos los recién creados, así que la revisión tiene que correr en todas las páginas. El script de contenido detecta datos sensibles en formularios y envíos (form, fetch, XHR, sendBeacon, WebSocket) antes de que salgan de la página y muestra el aviso. Se ejecuta al inicio del documento y en todos los marcos porque los kits de phishing envían desde iframes y con JavaScript. No lee ni guarda el historial y no hace peticiones de red. |
 
-**¿Usa código remoto?** No. Todo el código y los datos van dentro del paquete; la extensión no descarga ni ejecuta nada.
+> **Antes de subir la versión con la red de seguridad:** `webRequest` y `declarativeNetRequestWithHostAccess` **no muestran advertencia de instalación** según la tabla oficial de permisos de Chrome (verificado el 30 de noviembre de 2026). Lo que esa tabla **no dice** es si agregar `host_permissions: ["<all_urls>"]` cambia la advertencia respecto a los scripts de contenido en `<all_urls>` que ya existen. Confírmalo al subir el borrador: si el panel anuncia permisos nuevos o advierte que los usuarios tendrán que volver a aceptar, evalúa antes de publicar, porque Chrome **desactiva la extensión** hasta que la persona acepte.
+
+**¿Usa código remoto?** No. Todo el **código** va dentro del paquete y la extensión nunca descarga ni ejecuta código. Desde la v1.1.1 descarga cada día un archivo de **datos** (la lista de dominios de phishing) desde `fabianluna08.github.io/tlapixqui/lista/lista.json`; solo lo acepta si su firma ECDSA verifica con la llave pública empaquetada, no lo ejecuta ni lo interpreta como código, y se puede apagar (menú o política `autoUpdate`). Declarar esto en el panel (pestaña Privacidad) **antes** de publicar esa versión.
 
 **Uso de datos:** aunque nada sale del navegador, **hay que declararlo**. Las preguntas frecuentes de Google
 (User Data FAQ, Q3) dicen: «Extensions are required to disclose how they handle user data, even when data is
@@ -138,7 +143,7 @@ La extensión no hace peticiones de red; todo se evalúa en el navegador.
 
 ## Después de la aprobación
 
-1. El ID cambia: el de desarrollo (`lgomdhphngidkmobiplohhdaembhnocp`, fijo por la `key` del manifest) no sirve para la versión de la tienda. Reemplazarlo por el ID de la tienda en `docs/politica/windows-chrome.reg`, `linux-chrome.json` y `macos-chrome.mobileconfig`, y en el README.
+1. **Hecho:** el ID de la tienda es `ifpbebfoljajphnekdgmmdbkaomjdmgg` y ya está en `docs/politica/*-chrome.*` y en el README. El ID cambia: el de desarrollo (`lgomdhphngidkmobiplohhdaembhnocp`, fijo por la `key` del manifest) no sirve para la versión de la tienda. Reemplazarlo por el ID de la tienda en `docs/politica/windows-chrome.reg`, `linux-chrome.json` y `macos-chrome.mobileconfig`, y en el README.
 2. Cada versión nueva: subir `version` en `extension/manifest.json`, correr `npm run store` y subir el zip en el panel. Cada actualización pasa por revisión.
 
 ## Riesgos que conviene saber

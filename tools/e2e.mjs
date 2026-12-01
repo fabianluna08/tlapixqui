@@ -134,6 +134,175 @@ if (!only || only === 'enforce') {
   await page.close();
 }
 
+// ───────────────────────── F. Límites de uso (fase 1 del plan) ─────────────────────────
+if (!only || only === 'fase1') {
+  console.log('\nF. Formularios con target=_blank e iframes chicos');
+  await setMode(sw, 'enforce');
+  // Nota: aquí no se puede medir el bloqueador de ventanas (Chromium de Playwright no lo aplica). Estas dos
+  // pruebas cubren el flujo: la ventana se abre y el dato llega tras aprobar. Probar a mano en Chrome normal.
+  {
+    clearLog();
+    const page = await context.newPage();
+    await page.goto(`${BASE}/izquierda?blank=1`);
+    await sleep(200);
+    const popup = context.waitForEvent('page', { timeout: 4000 }).catch(() => null);
+    await page.click('button[type=submit]');
+    await sleep(1100);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    const opened = await popup;
+    await sleep(600);
+    check('target=_blank: aprobado, la ventana se abre y el dato llega', !!opened && arrivedFor('banorte-seguro.example.localhost').length === 1,
+      `ventana: ${opened ? 'sí' : 'no'}, llegadas: ${arrivedFor('banorte-seguro.example.localhost').length}`);
+    if (opened) await opened.close();
+    await page.close();
+  }
+  {
+    // La página envía con form.submit() sin gesto de la persona: el aviso aporta el gesto al aprobar
+    clearLog();
+    const page = await context.newPage();
+    await page.goto(`${BASE}/izquierda?blank=1`);
+    await sleep(200);
+    const popup = context.waitForEvent('page', { timeout: 4000 }).catch(() => null);
+    await page.evaluate(() => document.getElementById('f').submit());
+    await sleep(1100);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    const opened = await popup;
+    await sleep(600);
+    check('target=_blank con form.submit() de la página: aprobado, la ventana se abre', !!opened && arrivedFor('banorte-seguro.example.localhost').length === 1,
+      `ventana: ${opened ? 'sí' : 'no'}, llegadas: ${arrivedFor('banorte-seguro.example.localhost').length}`);
+    if (opened) await opened.close();
+    await page.close();
+  }
+  {
+    clearLog();
+    const page = await context.newPage();
+    await page.goto(`${BASE}/marco.html`);
+    await sleep(400);
+    const frame = page.frames().find((f) => f !== page.mainFrame());
+    await frame.click('button[type=submit]');
+    await sleep(900);
+    const inTop = await overlayCount(page);
+    const inFrame = await frame.locator('dnss-shield-overlay').count();
+    check('Iframe chico: el aviso aparece en la página principal, no dentro del marco', inTop === 1 && inFrame === 0, `principal: ${inTop}, marco: ${inFrame}`);
+    await page.keyboard.press('Escape');
+    await sleep(500);
+    check('Iframe chico: Cancelar → nada llega y el aviso se cierra', arrivedFor('banorte-seguro.example.localhost').length === 0 && (await overlayCount(page)) === 0);
+    await frame.click('button[type=submit]');
+    await sleep(1100);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await sleep(800);
+    check('Iframe chico: «Enviar de todos modos» → llega', arrivedFor('banorte-seguro.example.localhost').length === 1);
+    await page.close();
+  }
+}
+
+// ───────────────────────── G. Lista firmada (actualización diaria) ─────────────────────────
+if (!only || only === 'lista') {
+  console.log('\nG. Actualización firmada de la lista (verificación ECDSA en el service worker real)');
+  const { webcrypto: wc } = await import('node:crypto');
+  const { createRequire } = await import('node:module');
+  const CORE = createRequire(import.meta.url)('./lib/load-core.cjs').load();
+  const URL_LISTA = 'https://fabianluna08.github.io/tlapixqui/lista/lista.json';
+  const DOMINIO = 'solo-en-la-actualizacion.example';
+  // Llave de PRUEBA: la privada real no existe aquí. Se instala en el service worker como si fuera la empaquetada.
+  const pair = await wc.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const pub = await wc.subtle.exportKey('jwk', pair.publicKey);
+  const keyJwk = { kty: pub.kty, crv: pub.crv, x: pub.x, y: pub.y };
+  const packaged = CORE.data.threatFeed;
+  const builtAt = new Date(Date.parse(packaged.date) + 3600e3).toISOString();
+  const f = CORE.bloom.load(packaged);
+  CORE.bloom.add(f, DOMINIO);
+  const payload = JSON.stringify({ v: 1, builtAt, threatFeed: Object.assign({}, packaged, { date: builtAt, bits: CORE.bloom.toBase64(f.bits) }), popular: CORE.data.popular });
+  const sig = Buffer.from(await wc.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, pair.privateKey, Buffer.from(payload, 'utf8'))).toString('base64');
+  const good = JSON.stringify({ v: 1, kid: 'k1', payload, sig });
+  const tampered = JSON.stringify({ v: 1, kid: 'k1', payload: payload.replace('"source":"Phishing.Database', '"source":"Phishing.Databasf'), sig });
+
+  const lg = await launch({ headless: !args.includes('--headed') });
+  let served = good, hits = 0;
+  await lg.context.route(URL_LISTA, (route) => { hits++; return route.fulfill({ status: 200, body: served, headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json', etag: '"t1"' } }); });
+  const evalUrl = (u) => lg.sw.evaluate((x) => handle({ type: 'evaluate', url: x }), u);
+  await lg.sw.evaluate((k) => { self.DNSShield.updateKeys = [{ kid: 'k1', jwk: k }]; }, keyJwk);
+
+  const before = await evalUrl(`https://${DOMINIO}/`);
+  check('Antes de actualizar, el dominio no está en ninguna lista', before.signal.id !== 'threat', before.signal.id);
+
+  served = tampered;
+  const bad = await lg.sw.evaluate(() => handle({ type: 'update-now' }));
+  const afterBad = await evalUrl(`https://${DOMINIO}/`);
+  check('Paquete con un byte cambiado: se rechaza por firma y no cambia nada', bad.result.ok === false && afterBad.signal.id !== 'threat', JSON.stringify(bad.result));
+
+  served = good;
+  const ok = await lg.sw.evaluate(() => handle({ type: 'update-now' }));
+  const afterOk = await evalUrl(`https://${DOMINIO}/`);
+  check('Paquete bien firmado: se verifica en Chrome real y la lista nueva rige', ok.result.ok === true && afterOk.signal.id === 'threat', JSON.stringify(ok.result) + ' ' + afterOk.signal.id);
+
+  const st = await lg.sw.evaluate(() => handle({ type: 'status' }));
+  check('El estado reporta la fecha del paquete aplicado', st.update.builtAt === builtAt && st.data.feed.date === builtAt, st.update.builtAt);
+  const stored = await lg.sw.evaluate(async () => { const r = await chrome.storage.local.get('listUpdate'); return typeof r.listUpdate === 'string' ? r.listUpdate.length : 0; });
+  check('El paquete verificado queda guardado para el próximo arranque', stored === good.length, String(stored));
+
+  // Popup: el interruptor refleja el estado y apagarlo detiene la descarga
+  const pop = await lg.context.newPage();
+  const errs = [];
+  pop.on('pageerror', (e) => errs.push(String(e)));
+  await pop.goto(`chrome-extension://${lg.extensionId}/popup/popup.html`);
+  await sleep(500);
+  const on = await pop.locator('#auto-update').isChecked();
+  const line = await pop.locator('#update-status').textContent();
+  check('Popup: el interruptor está activo y dice cuándo fue la última revisión', on && /Última revisión/.test(line), line);
+  await pop.screenshot({ path: path.join(process.env.SHOT_DIR || IMG, '_popup-lista.png'), fullPage: true }).catch(() => {});
+  await pop.locator('#auto-update').uncheck();
+  await sleep(500);
+  const after = await lg.sw.evaluate(async () => (await chrome.storage.local.get('settings')).settings || {});
+  const hitsBefore = hits;
+  served = good;
+  const skipped = await lg.sw.evaluate(() => handle({ type: 'update-now' }));
+  check('Popup: apagarlo guarda el ajuste y la extensión deja de pedir la lista', after.autoUpdate === false && skipped.result.skipped === 'desactivado' && hits === hitsBefore, JSON.stringify({ after: after.autoUpdate, skipped: skipped.result, nuevasPeticiones: hits - hitsBefore }));
+  check('Popup: sin errores de JavaScript', errs.length === 0, errs.join(' | '));
+  await lg.context.close();
+}
+
+// ───────────────────────── H. Red de seguridad (webRequest): puertas que el hook no ve ─────────────────────────
+if (!only || only === 'red') {
+  console.log('\nH. Red de seguridad: Workers y service workers (el hook no llega ahí; la 1.ª petición sale, el resto se corta)');
+  const rs = await launch({ headless: !args.includes('--headed') });
+  await setMode(rs.sw, 'enforce');
+  const plain = await launch({ noExtension: true, headless: !args.includes('--headed') });
+  const NAMES = { worker: 'Worker', sw: 'service worker' };
+  const run = async (ctx, id) => {
+    clearLog();
+    const page = await ctx.newPage();
+    await page.goto(`http://redteam.localhost:${PORT}/redteam.html`);
+    await sleep(400);
+    const t = `rtnet${id}${Date.now()}`;
+    await page.evaluate(async ([i, tok]) => { await window.__redteam.ATTACKS.find((x) => x.id === i).run(tok); }, [id, t]);
+    await sleep(900);
+    const hits = log.filter((e) => (e.path + (e.query || '') + (e.body || '')).includes(t)).length;
+    return { page, hits };
+  };
+  for (const id of ['worker', 'sw']) {
+    const ctl = await run(plain.context, id);
+    check(`Control sin extensión (${NAMES[id]}): salen las 6 peticiones`, ctl.hits === 6, `salieron ${ctl.hits}`);
+    await ctl.page.close();
+
+    const r = await run(rs.context, id);
+    check(`${NAMES[id]}: la 1.ª sale (webRequest no puede cancelar) y el resto se corta`, r.hits >= 1 && r.hits <= 2, `salieron ${r.hits} de 6`);
+    check(`${NAMES[id]}: se avisa en la página principal («YA SALIÓ»)`, (await overlayCount(r.page)) === 1);
+    const rules = await rs.sw.evaluate(async () => (await chrome.declarativeNetRequest.getSessionRules()).length);
+    check(`${NAMES[id]}: queda una regla de sesión que corta ese destino`, rules >= 1, `reglas: ${rules}`);
+    await r.page.keyboard.press('Escape');
+    await rs.sw.evaluate(async () => { const x = await chrome.declarativeNetRequest.getSessionRules(); await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: x.map((y) => y.id) }); });
+    await r.page.close();
+  }
+  const c = await counters(rs.sw);
+  check('El contador anota dos incidentes (no una cuenta por petición)', c.netBlock === 2 && c.net >= 2, JSON.stringify({ net: c.net, netBlock: c.netBlock }));
+  await plain.context.close();
+  await rs.context.close();
+}
+
 // ───────────────────────── C. Modo sombra ─────────────────────────
 if (!only || only === 'monitor') {
   console.log('\nC. Modo sombra');
@@ -170,8 +339,10 @@ if (!only || only === 'redteam') {
     stop = true;
     await canceller;
     redteam.push({ ...a, arrived });
-    const expectedHole = a.level === 'v2';
-    console.log(`  ${arrived ? (expectedHole ? '◐' : '✘') : '✔'} ${a.name.padEnd(30)} ${arrived ? 'LLEGÓ' : 'detenido'}${expectedHole ? ' (v2)' : ''}`);
+    const expectedHole = a.level === 'v2' || a.level === 'red';
+    console.log(`  ${arrived ? (expectedHole ? '◐' : '✘') : '✔'} ${a.name.padEnd(30)} ${arrived ? 'LLEGÓ' : 'detenido'}${expectedHole ? (a.level === 'red' ? ' (1.ª sale; se corta el resto)' : ' (v2)') : ''}`);
+    // Cada ataque se juzga solo: se borran las reglas de corte que la red de seguridad haya puesto
+    await sw.evaluate(async () => { const r = await chrome.declarativeNetRequest.getSessionRules(); await chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: r.map((x) => x.id) }); });
   }
   // location.href: puede sacar a la página, se prueba aparte
   {
@@ -191,7 +362,7 @@ if (!only || only === 'redteam') {
   }
   await page.goto(`http://redteam.localhost:${PORT}/redteam.html`);
   await page.close();
-  const holes = redteam.filter((r) => r.arrived && r.level !== 'v2');
+  const holes = redteam.filter((r) => r.arrived && r.level !== 'v2' && r.level !== 'red');
   check(`Red Team: ningún hueco fuera de los declarados como v2`, holes.length === 0, holes.map((h) => h.name).join(', '));
 }
 

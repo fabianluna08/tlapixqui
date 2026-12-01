@@ -14,15 +14,17 @@
     <img src="icons/icon-96.png" width="36" height="36" alt="">
     <div>
       <h1>Política de privacidad</h1>
-      <p class="tag">Tlapixqui · extensión de Chrome y app web · actualizada el 27 de noviembre de 2026</p>
+      <p class="tag">Tlapixqui · extensión de Chrome y app web · actualizada el 30 de noviembre de 2026</p>
     </div>
   </header>
   <main class="policy">
     <section class="box">
       <h2>En resumen</h2>
       <p><b>Tlapixqui lee y procesa datos sensibles solo dentro de tu equipo, para protegerlos. No los transmite,
-        no los guarda, no los vende y no los comparte.</b> No tiene servidor propio y no hace peticiones de red:
-        todo se revisa dentro de tu navegador o tu teléfono, y el dato se descarta al terminar la revisión.</p>
+        no los guarda, no los vende y no los comparte.</b> No tiene servidor propio: todo se revisa dentro de tu navegador
+        o tu teléfono, y el dato se descarta al terminar la revisión. La extensión hace <b>una sola</b> petición de red:
+        descargar, una vez al día, la lista pública de dominios de phishing (ver «Actualización de la lista de
+        amenazas»). Esa petición no lleva nada de lo que escribes ni de lo que visitas, y puedes apagarla.</p>
     </section>
 
     <section class="box">
@@ -63,6 +65,27 @@
     </section>
 
     <section class="box">
+      <h2>Actualización de la lista de amenazas (extensión)</h2>
+      <p>Para reconocer sitios de phishing nuevos, la extensión descarga una vez al día un archivo público con la lista
+        de dominios de amenazas (<code>fabianluna08.github.io/tlapixqui/lista/lista.json</code>, alojado en GitHub Pages).</p>
+      <ul>
+        <li><b>Qué envía:</b> solo la petición HTTPS para bajar ese archivo. Sin cookies, sin encabezado de origen
+          (<i>referer</i>) y sin ningún identificador tuyo. <b>No envía lo que escribes, ni las páginas que visitas,
+          ni tus ajustes, ni tu contador.</b></li>
+        <li><b>Qué ve el servidor:</b> como en cualquier descarga, GitHub puede registrar datos técnicos de la conexión
+          (por ejemplo, tu dirección IP y la hora). Tlapixqui no recibe esos datos ni tiene forma de consultarlos
+          (consulta la política de privacidad de GitHub).</li>
+        <li><b>Qué se descarga:</b> solo datos, nunca código. El archivo va firmado digitalmente y la extensión solo lo
+          usa si la firma verifica con la llave pública que trae empaquetada; si algo no cuadra, sigue con la lista
+          que ya tenía.</li>
+        <li><b>Cómo apagarlo:</b> en el menú de la extensión, «Actualizar la lista cada día». Si tu organización
+          administra la extensión, puede fijarlo con la política <code>autoUpdate</code>. Apagado, la extensión no hace
+          ninguna petición de red y usa solo la lista que trae el paquete.</li>
+      </ul>
+      <p>El archivo descargado se guarda en el almacenamiento local de Chrome y se borra al desinstalar la extensión.</p>
+    </section>
+
+    <section class="box">
       <h2>App web para el teléfono</h2>
       <p>La app que revisa enlaces de SMS y WhatsApp funciona igual: el mensaje que compartes o pegas se revisa en tu
         teléfono, sin internet, y se borra de la dirección y del historial de la app. No se envía a ningún servidor.
@@ -75,6 +98,13 @@
       <ul>
         <li><b>Leer y cambiar datos en los sitios que visitas:</b> necesario para revisar los formularios y envíos de
           cualquier página antes de que salgan, y para mostrar el aviso.</li>
+        <li><b>Observar las peticiones de red (<code>webRequest</code>) y cortar destinos (<code>declarativeNetRequestWithHostAccess</code>):</b>
+          red de seguridad para lo que la página envía por Workers o service workers, donde el aviso previo no llega.
+          El contenido se revisa <b>en tu equipo</b>, solo para reconocer datos sensibles enviados a un sitio riesgoso;
+          no se guarda ni se transmite. Si detecta uno, te avisa («ya salió») y corta lo que siga hacia ese destino en
+          esa pestaña hasta que cierres el navegador. Tu organización puede apagarlo con la política
+          <code>networkNet</code>. Limitación: en Chrome esta capa solo observa, así que la primera petición de ese
+          canal ya salió cuando se detecta.</li>
         <li><b><code>storage</code>:</b> guardar tus ajustes y el contador en tu equipo.</li>
         <li><b><code>activeTab</code>:</b> al abrir el menú, leer el dominio de la pestaña actual para rellenar
           «Mis sitios». Solo cuando tú abres el menú.</li>

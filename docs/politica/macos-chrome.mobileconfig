@@ -5,7 +5,7 @@
   <key>PayloadContent</key>
   <array>
     <dict>
-      <key>PayloadType</key><string>com.google.Chrome.extensions.lgomdhphngidkmobiplohhdaembhnocp</string>
+      <key>PayloadType</key><string>com.google.Chrome.extensions.ifpbebfoljajphnekdgmmdbkaomjdmgg</string>
       <key>PayloadIdentifier</key><string>mx.dnsshield.policy</string>
       <key>PayloadUUID</key><string>6B1E3C1A-7D7E-4C5B-9F3A-2B6C0D1E2F30</string>
       <key>PayloadVersion</key><integer>1</integer>

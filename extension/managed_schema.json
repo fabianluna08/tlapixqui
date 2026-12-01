@@ -81,6 +81,14 @@
       "title": "Contador local (solo totales)",
       "type": "boolean"
     },
+    "networkNet": {
+      "title": "Red de seguridad: revisar también las peticiones que la página hace por canales que el hook no ve (Workers, service workers)",
+      "type": "boolean"
+    },
+    "autoUpdate": {
+      "title": "Descargar cada día la lista pública de amenazas (firmada). Desactívalo en redes sin salida a internet",
+      "type": "boolean"
+    },
     "showGreen": {
       "title": "Mostrar aviso verde en destinos verificados",
       "type": "boolean"

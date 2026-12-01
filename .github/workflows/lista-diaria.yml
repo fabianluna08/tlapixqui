@@ -1,0 +1,54 @@
+# Reconstruye la lista de amenazas cada día, la firma y la publica en la rama gh-pages (carpeta lista/).
+# La extensión la descarga de https://fabianluna08.github.io/tlapixqui/lista/lista.json y la verifica con la llave pública
+# empaquetada. Requiere el secreto UPDATE_SIGNING_KEY (la llave PRIVADA, en JWK). Ver docs/lista-firmada.md.
+name: Lista diaria firmada
+
+on:
+  schedule:
+    - cron: '17 5 * * *'   # todos los días, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lista-diaria
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Regenerar los datos (Phishing.Database, Tranco, PSL)
+        run: node tools/build-data.mjs --raw ./rawdata --fetch
+
+      - name: Traer el paquete publicado antes (para las reglas de publicación)
+        run: |
+          mkdir -p previous
+          curl -fsS -o previous/lista.json https://fabianluna08.github.io/tlapixqui/lista/lista.json || echo "No hay paquete anterior (primera publicación)"
+
+      - name: Construir y firmar
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: node tools/build-update.mjs --out dist/lista --previous previous/lista.json
+
+      - name: Publicar en gh-pages/lista
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git worktree add ../pages origin/gh-pages --detach
+          mkdir -p ../pages/lista
+          cp dist/lista/lista.json dist/lista/lista-info.json ../pages/lista/
+          cd ../pages
+          git add lista
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Lista firmada $(date -u +%F)"
+          git push origin HEAD:gh-pages

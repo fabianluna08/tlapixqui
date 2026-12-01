@@ -33,6 +33,7 @@
   const replayForms = new WeakSet();
   const approvals = new Map(); // host|tipo:hash → expira
   const recentPasswords = []; // [{el, value}] para rastrear contraseñas que salen por fetch/XHR
+  const streams = NS.stream.create(); // «un carácter por petición»: patrón por destino (core/stream.js)
 
   // ───────────────────────── utilidades ─────────────────────────
   const now = () => Date.now();
@@ -122,58 +123,77 @@
   }
 
   // ───────────────────────── lectura de cargas de red ─────────────────────────
-  function flattenJSON(v, prefix, out) {
-    if (out.length > 2000) return;
-    if (v == null) return;
-    if (typeof v === 'object') {
-      if (Array.isArray(v)) v.forEach((x, i) => flattenJSON(x, prefix + '[' + i + ']', out));
-      else for (const k of Object.keys(v)) flattenJSON(v[k], prefix ? prefix + '.' + k : k, out);
-    } else out.push({ name: prefix, value: String(v) });
-  }
+  // El escaneo de cargas vive en core/netscan.js (lo comparte la red de seguridad del service worker).
+  const fieldsFromUrl = (u) => NS.netscan.fieldsFromUrl(u, document.baseURI);
+  const requestFields = (req) => NS.netscan.requestFields(req, document.baseURI);
+  const scanRequest = (req) => NS.netscan.scanRequest(req, { base: document.baseURI, taints: taints(), typedCard });
 
-  function fieldsFromText(text) {
-    const t = text.trim();
-    if (!t) return { fields: [], raw: '' };
-    if ((t[0] === '{' || t[0] === '[')) {
-      try { const out = []; flattenJSON(JSON.parse(t), '', out); return { fields: out, raw: '' }; } catch (_) { /* no es JSON */ }
-    }
-    if (/^[^=&\s]+=[^&]*(&[^=&\s]+=[^&]*)*$/.test(t) && t.length < 200000) {
-      const out = [];
-      for (const part of t.split('&')) {
-        const i = part.indexOf('=');
-        out.push({ name: N.safeDecodeURIComponent(part.slice(0, i)) || part.slice(0, i), value: N.safeDecodeURIComponent(part.slice(i + 1)) || part.slice(i + 1) });
-      }
-      return { fields: out, raw: '' };
-    }
-    return { fields: [{ name: 'cuerpo', value: t }], raw: t };
+  /** ¿Esta petición completa un flujo de un carácter por petición hacia el mismo host? */
+  function streamFinding(req) {
+    if (!enabledType('stream')) return null;
+    const host = hostOf(req.url);
+    const hit = streams.feed(host, requestFields(req));
+    if (!hit) return null;
+    return {
+      denied: !!hit.denied,
+      finding: {
+        type: 'stream', value: 'stream|' + host + '|' + hit.field, masked: hit.count + ' teclas',
+        detail: `Campo «${hit.field}»: ${hit.count} peticiones de un carácter`, via: ['flujo'], fields: [hit.field],
+      },
+    };
   }
+  const enabledType = (t) => !config.types || config.types[t] !== false;
 
-  function fieldsFromUrl(u) {
-    const out = [];
+  // ───────────────────────── aviso: en un iframe chico se muestra en el marco superior ─────────────────────────
+  const IS_TOP = window === window.top;
+  const tooSmall = () => !IS_TOP && (window.innerWidth < 560 || window.innerHeight < 420);
+  const relays = new Map();   // id → handlers, para los avisos que pedimos al marco superior
+  let relaySeq = 0;
+  const shown = new Map();    // (marco superior) clave frame:id → aviso abierto en nombre de un iframe
+
+  function showOverlay(model, handlers) {
+    if (!tooSmall()) return NS.overlay.show(model, handlers);
+    const id = ++relaySeq;
+    relays.set(id, handlers);
+    const local = () => { if (relays.delete(id)) NS.overlay.show(model, handlers); };
     try {
-      const url = new URL(u, document.baseURI);
-      for (const [k, v] of url.searchParams) out.push({ name: k, value: v });
-      if (url.hash.length > 1) out.push({ name: '#', value: N.safeDecodeURIComponent(url.hash.slice(1)) || url.hash.slice(1) });
-      const path = N.safeDecodeURIComponent(url.pathname) || url.pathname;
-      if (/\d{6}|[A-Z]{4}\d{6}/i.test(path)) out.push({ name: 'ruta', value: path.replace(/\//g, ' ') });
-    } catch (_) { /* nada */ }
-    return out;
+      chrome.runtime.sendMessage({ type: 'relay-show', id, model }).then((r) => { if (!r || !r.ok) local(); }).catch(local);
+    } catch (_) { local(); }
+    return { close() { if (relays.delete(id)) { try { chrome.runtime.sendMessage({ type: 'relay-close', id }).catch(() => {}); } catch (_) { /* nada */ } } } };
   }
 
-  function scanRequest(req) {
-    const fields = fieldsFromUrl(req.url);
-    const b = req.body || {};
-    if (b.type === 'text' && b.text) fields.push(...fieldsFromText(b.text).fields);
-    else if (b.type === 'form' && b.entries) for (const [k, v, t] of b.entries) fields.push({ name: k, value: v, type: t === 'password' ? 'password' : undefined });
-    const rawText = b.type === 'text' && b.text ? String(b.text) : '';
-    // Tarjeta en un envío de fondo: solo si la persona la escribió, si la llave o el texto hablan de tarjeta, o si
-    // alguien la disfrazó (base64, URL, dígitos de ancho completo, espacios invisibles): un ID de telemetría no se esconde.
-    const rawOf = new Map(fields.map((x) => [x.name, String(x.value == null ? '' : x.value)]));
-    const disguised = (f) => f.via.length > 0 || f.fields.some((n) => /[０-９​-‍⁠﻿­]/.test(rawOf.get(n) || ''));
-    return D.scanFields(fields, { taints: taints() }).filter((f) => f.type !== 'card' || typedCard(f.value) || disguised(f) ||
-      f.fields.some((n) => D.cardContext(n) || ((n === 'cuerpo' || n === 'ruta' || n === '#') && D.cardTextContext(rawText || req.url))) ||
-      (!f.fields.length && D.cardTextContext(rawText)));
-  }
+  try {
+    chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+      if (sender.id !== chrome.runtime.id || !msg) return false;
+      if (msg.type === 'overlay-show' && IS_TOP) {
+        const key = msg.frame + ':' + msg.id;
+        const reply = (result, why) => { shown.delete(key); chrome.runtime.sendMessage({ type: 'relay-result', id: msg.id, frame: msg.frame, result, why }).catch(() => {}); };
+        const handle = NS.overlay.show(msg.model, { onSend: () => reply('send'), onCancel: (why) => reply('cancel', why) });
+        shown.set(key, handle);
+        sendResponse({ ok: true });
+        return false;
+      }
+      if (msg.type === 'net-alert' && IS_TOP && msg.model) {
+        // Aviso de la red de seguridad: lo que la página mandó por un canal que no pudimos detener a tiempo.
+        NS.overlay.show(msg.model, { onSend() {}, onCancel() {} });
+        return false;
+      }
+      if (msg.type === 'overlay-close' && IS_TOP) {
+        const key = msg.frame + ':' + msg.id;
+        const h = shown.get(key);
+        shown.delete(key);
+        if (h && h.close) h.close();
+        return false;
+      }
+      if (msg.type === 'relay-result') {
+        const h = relays.get(msg.id);
+        relays.delete(msg.id);
+        if (h) { if (msg.result === 'send') h.onSend && h.onSend(); else h.onCancel && h.onCancel(msg.why); }
+        return false;
+      }
+      return false;
+    });
+  } catch (_) { /* contexto invalidado */ }
 
   // ───────────────────────── decisión y avisos ─────────────────────────
   const groups = new Map();
@@ -191,6 +211,7 @@
     base64: () => 'El dato iba codificado en base64',
     url: () => 'El dato iba codificado dentro de la URL',
     rastreo: () => 'Es la contraseña que escribiste en esta página',
+    flujo: () => 'La página manda lo que escribes de a un carácter por petición: ninguna lleva el dato completo, pero juntas sí',
   };
 
   function groupKey(ctx) {
@@ -247,7 +268,7 @@
     render(g, (send) => {
       prompting = false;
       const demo = g.res.mode === 'demo';
-      chrome.runtime.sendMessage({ type: 'outcome', outcome: send ? (demo ? 'demo-send' : 'override') : 'cancel', action: g.res.decision.action }).catch(() => {});
+      chrome.runtime.sendMessage({ type: 'outcome', outcome: send ? (demo ? 'demo-send' : 'override') : 'cancel', action: g.res.decision.action, dest: g.ctxs[0].dest }).catch(() => {});
       settle(g, send && !demo, send ? 'user' : 'cancel');
       pump();
     });
@@ -288,7 +309,7 @@
       toast: state === 'pass' && mode !== 'demo',
       autoCloseMs: state === 'pass' ? (mode === 'demo' ? 8000 : 4500) : 0,
     };
-    NS.overlay.show(model, {
+    showOverlay(model, {
       onSend: () => done && done(true),
       onCancel: (why) => done && done(false, why),
     });
@@ -349,6 +370,16 @@
       try { req = JSON.parse(ev.detail); } catch (_) { return; }
       if (!config.hookNetwork) return;
       const findings = enabled(scanRequest(req));
+      const flow = streamFinding(req);
+      if (flow && flow.denied) { // la persona ya rechazó este flujo: se corta sin volver a preguntar
+        ev.preventDefault();
+        setTimeout(() => channel.dispatchEvent(new CustomEvent('dnss:res', { detail: JSON.stringify({ id: req.id, allow: false }) })), 0);
+        return;
+      }
+      if (flow && !isApproved(req.url, [flow.finding])) {
+        findings.push(flow.finding);
+        flow.watch = true;
+      }
       if (!findings.length || isApproved(req.url, findings)) return;
       if (req.sync) {
         // XHR síncrono: no podemos esperar a la persona. Se decide con lo que hay: detener y avisar.
@@ -359,7 +390,10 @@
       ev.preventDefault();
       enqueue({
         kind: req.kind, dest: req.url, findings,
-        resolve: (allow) => channel.dispatchEvent(new CustomEvent('dnss:res', { detail: JSON.stringify({ id: req.id, allow: !!allow }) })),
+        resolve: (allow) => {
+          if (!allow && flow && flow.watch) streams.deny(hostOf(req.url));
+          channel.dispatchEvent(new CustomEvent('dnss:res', { detail: JSON.stringify({ id: req.id, allow: !!allow }) }));
+        },
       });
     });
 
@@ -456,7 +490,7 @@
     try { el.blur(); } catch (_) { /* nada */ }
     const notes = ['Te avisamos antes de que escribas: hay páginas falsas que mandan cada tecla en cuanto la presionas'];
     if (res.rep.lab) notes.push('Laboratorio: este destino es tu propia máquina (127.0.0.1)');
-    NS.overlay.show({
+    showOverlay({
       state: 'block',
       title: 'ANTES DE ESCRIBIR',
       reason: res.rep.signal.reason,

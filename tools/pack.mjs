@@ -19,7 +19,9 @@ function walk(dir, base = dir) {
 
 // --store: paquete para la Chrome Web Store. La tienda rechaza manifests con «key» (ella asigna el ID),
 // así que se quita en la copia empaquetada; el manifest del repo la conserva para el ID fijo en desarrollo.
-const STORE = process.argv.includes('--store');
+// --edge: igual que --store, para Microsoft Edge Add-ons (también asigna su propio ID).
+const EDGE = process.argv.includes('--edge');
+const STORE = process.argv.includes('--store') || EDGE;
 function contents(name) {
   if (name === 'manifest.json' && STORE) {
     const m = JSON.parse(fs.readFileSync(path.join(EXT, name), 'utf8'));
@@ -59,6 +61,6 @@ const end = Buffer.alloc(22);
 end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10);
 end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
-const out = path.join(ROOT, 'dist', `tlapixqui-${STORE ? 'chrome-web-store' : 'extension'}-v${version}.zip`);
+const out = path.join(ROOT, 'dist', `tlapixqui-${EDGE ? 'edge-addons' : STORE ? 'chrome-web-store' : 'extension'}-v${version}.zip`);
 fs.writeFileSync(out, Buffer.concat([...locals, cd, end]));
 console.log(`${path.relative(ROOT, out)} — ${files.length} archivos, ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);

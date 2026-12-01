@@ -1,0 +1,15 @@
+{
+  "3rdparty": {
+    "extensions": {
+      "ID_DE_EDGE_ADDONS": {
+        "mode": "enforce",
+        "allowOverride": false,
+        "thresholds": { "block": 0.5, "warn": 0.3 },
+        "types": { "card": true, "clabe": true, "curp": true, "rfc": true, "password": true },
+        "allowDomains": ["intranet.miempresa.mx", "erp.miempresa.mx"],
+        "blockDomains": ["dominio-bloqueado.example"],
+        "counters": true
+      }
+    }
+  }
+}
