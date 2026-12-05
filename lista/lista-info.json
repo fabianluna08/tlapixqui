@@ -1,8 +1,8 @@
 {
-  "builtAt": "2026-12-04T05:59:32.641Z",
+  "builtAt": "2026-12-05T14:25:42.023Z",
   "kid": "k1",
   "domains": 391935,
   "popular": 10000,
-  "bytes": 1694431,
-  "sha256": "169a9aaf5310d99dd8bd5614e0edbbd3707741b04c5f42bf098bc64e0b216b57"
+  "bytes": 1694425,
+  "sha256": "f1553031bb02a742a95f79c8204f5ccc9225d73492f2d778916c69c6e9a858ec"
 }
